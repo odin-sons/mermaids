@@ -1,5 +1,9 @@
 # Mermaids
 
+[![CI](https://github.com/odin-sons/mermaids/actions/workflows/ci.yml/badge.svg)](https://github.com/odin-sons/mermaids/actions/workflows/ci.yml)
+[![Publish](https://github.com/odin-sons/mermaids/actions/workflows/publish.yml/badge.svg)](https://github.com/odin-sons/mermaids/actions/workflows/publish.yml)
+[![VirusTotal](https://img.shields.io/badge/VirusTotal-scanned_every_release-blue?logo=virustotal)](https://github.com/odin-sons/mermaids/releases/latest)
+
 <details name="mermaids-language" open>
 <summary>English</summary>
 
