@@ -1,0 +1,136 @@
+name: Publish
+
+on:
+  push:
+    tags: ['v*.*.*']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publish-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    uses: ./.github/workflows/ci.yml
+
+  scan:
+    needs: build
+    outputs:
+      sha256: ${{ steps.scan.outputs.sha256 }}
+      report: ${{ steps.scan.outputs.report_url }}
+    runs-on: windows-latest
+    timeout-minutes: 15
+    env:
+      ZIP: release/${{ needs.build.outputs.zip }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: mermaids-release
+          path: release
+      - name: Check publishing credentials
+        env:
+          HAS_THUNDERSTORE: ${{ secrets.THUNDERSTORE_API_TOKEN != '' }}
+          HAS_HEXIUM: ${{ secrets.HEXIUM_API_TOKEN != '' }}
+        run: |
+          if ($env:HAS_THUNDERSTORE -ne 'true' -or $env:HAS_HEXIUM -ne 'true') {
+            throw 'Set THUNDERSTORE_API_TOKEN and HEXIUM_API_TOKEN before publishing'
+          }
+      - name: Scan release archive with VirusTotal
+        id: scan
+        env:
+          VIRUSTOTAL_API_KEY: ${{ secrets.VIRUSTOTAL_API_KEY }}
+        run: ./.github/scripts/scan.ps1 -ZipPath $env:ZIP
+
+  thunderstore:
+    needs: [build, scan]
+    runs-on: windows-latest
+    timeout-minutes: 15
+    env:
+      ZIP: release/${{ needs.build.outputs.zip }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: mermaids-release
+          path: release
+      - name: Verify the scanned ZIP
+        env:
+          SCANNED_SHA256: ${{ needs.scan.outputs.sha256 }}
+        run: |
+          if ((Get-FileHash -LiteralPath $env:ZIP -Algorithm SHA256).Hash -ne $env:SCANNED_SHA256) {
+            throw 'Release archive differs from the scanned ZIP'
+          }
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          dotnet-version: 9.0.x
+      - name: Install Thunderstore CLI
+        run: dotnet tool install --global tcli --version 0.2.4
+      - name: Publish scanned archive to Thunderstore
+        env:
+          THUNDERSTORE_API_TOKEN: ${{ secrets.THUNDERSTORE_API_TOKEN }}
+        run: tcli publish --file $env:ZIP --token $env:THUNDERSTORE_API_TOKEN
+
+  hexium:
+    needs: [build, scan, thunderstore]
+    runs-on: windows-latest
+    timeout-minutes: 15
+    env:
+      ZIP: release/${{ needs.build.outputs.zip }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: mermaids-release
+          path: release
+      - name: Verify the scanned ZIP
+        env:
+          SCANNED_SHA256: ${{ needs.scan.outputs.sha256 }}
+        run: |
+          if ((Get-FileHash -LiteralPath $env:ZIP -Algorithm SHA256).Hash -ne $env:SCANNED_SHA256) {
+            throw 'Release archive differs from the scanned ZIP'
+          }
+      - name: Publish scanned archive to Hexium
+        env:
+          HEXIUM_API_TOKEN: ${{ secrets.HEXIUM_API_TOKEN }}
+        run: ./.github/scripts/hexium.ps1 -ZipPath $env:ZIP
+
+  github-release:
+    needs: [build, scan, hexium]
+    permissions:
+      contents: write
+    runs-on: windows-latest
+    timeout-minutes: 15
+    env:
+      ZIP: release/${{ needs.build.outputs.zip }}
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: mermaids-release
+          path: release
+      - name: Verify the scanned ZIP
+        env:
+          SCANNED_SHA256: ${{ needs.scan.outputs.sha256 }}
+        run: |
+          if ((Get-FileHash -LiteralPath $env:ZIP -Algorithm SHA256).Hash -ne $env:SCANNED_SHA256) {
+            throw 'Release archive differs from the scanned ZIP'
+          }
+      - name: Create GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPORT: ${{ needs.scan.outputs.report }}
+        run: |
+          Add-Content release/notes.md @"
+
+          ---
+          [Thunderstore](https://thunderstore.io/c/valheim/p/Odin_Sons/Mermaids/) · [Hexium](https://valheim.hexium.gg/mods/Odin_Sons/Mermaids) · [VirusTotal]($env:REPORT)
+          "@
+          gh release create $env:GITHUB_REF_NAME $env:ZIP --repo $env:GITHUB_REPOSITORY --verify-tag --title $env:GITHUB_REF_NAME --notes-file release/notes.md

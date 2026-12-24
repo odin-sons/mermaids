@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><TargetFramework>net9.0</TargetFramework><OutputType>Exe</OutputType></PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../src/Networking/PeerVersion.cs" Link="PeerVersion.cs" />
+    <Compile Remove="probe/**/*.cs" />
+    <Compile Include="../src/Integrations/BreathApi.cs" Link="BreathApi.cs" />
+    <Compile Include="../src/Abilities/Summons.cs" Link="Summons.cs" />
+    <Compile Include="../src/Rules.cs" Link="Rules.cs" />
+    <Compile Include="../src/Presentation/SoundBank.cs" Link="SoundBank.cs" />
+    <None Include="../src/model/rewards.bin.gz" Link="rewards.bin.gz" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="../src/audio/Sounds.bin" Link="Sounds.bin" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

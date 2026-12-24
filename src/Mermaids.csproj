@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <RootNamespace>Siren</RootNamespace>
+    <Version>1.0.0</Version>
+    <PackageLicenseExpression>GPL-3.0-or-later</PackageLicenseExpression>
+  </PropertyGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="model/siren.bin.gz" WithCulture="false" LogicalName="Siren" />
+    <EmbeddedResource Include="model/rewards.bin.gz" WithCulture="false" LogicalName="Siren.Rewards" />
+    <EmbeddedResource Include="audio/Sounds.bin" LogicalName="Siren.Sounds" />
+  </ItemGroup>
+  <Target Name="PrepareStoreReadme" AfterTargets="Build" Condition="'$(Configuration)' == 'Release'">
+    <PropertyGroup>
+      <StoreReadme>$([System.IO.File]::ReadAllText('$(MSBuildProjectDirectory)/../README.md').Replace('](media/', '](https://raw.githubusercontent.com/odin-sons/mermaids/HEAD/media/'))</StoreReadme>
+    </PropertyGroup>
+    <WriteLinesToFile File="../.local/README-Thunderstore.md" Lines="$([MSBuild]::Escape($(StoreReadme)))" Overwrite="true" WriteOnlyWhenDifferent="true" />
+  </Target>
+</Project>

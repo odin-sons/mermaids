@@ -1,0 +1,26 @@
+<Project>
+  <PropertyGroup>
+    <BaseOutputPath>$(MSBuildThisFileDirectory).local/bin/$(MSBuildProjectName)/</BaseOutputPath>
+    <BaseIntermediateOutputPath>$(MSBuildThisFileDirectory).local/obj/$(MSBuildProjectName)/</BaseIntermediateOutputPath>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(MSBuildProjectName)' != 'Tests'">
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <DisableImplicitFrameworkReferences>true</DisableImplicitFrameworkReferences>
+    <NoStdLib>true</NoStdLib>
+    <LangVersion>latest</LangVersion>
+    <Managed>$(GamePath)/valheim_Data/Managed</Managed>
+    <BepInExPath Condition="'$(BepInExPath)' == ''">$(GamePath)/BepInEx</BepInExPath>
+  </PropertyGroup>
+
+  <ItemGroup Condition="'$(MSBuildProjectName)' != 'Tests'">
+    <Reference Private="false" Include="$(Managed)/UnityEngine*.dll;$(Managed)/assembly_valheim.dll;$(Managed)/assembly_utils.dll;$(Managed)/assembly_guiutils.dll;$(Managed)/SoftReferenceableAssets.dll" />
+    <Reference Private="false" Include="$(Managed)/mscorlib.dll;$(Managed)/netstandard.dll;$(Managed)/System.dll;$(Managed)/System.Core.dll;$(Managed)/System.Runtime.dll" />
+    <Reference Private="false" Include="$(BepInExPath)/core/BepInEx.dll;$(BepInExPath)/core/0Harmony.dll" />
+  </ItemGroup>
+
+  <Target Name="CheckGameReferences" BeforeTargets="ResolveAssemblyReferences" Condition="'$(MSBuildProjectName)' != 'Tests'">
+    <Error Condition="!Exists('$(Managed)/assembly_valheim.dll')" Text="Set GamePath to the Valheim installation directory." />
+    <Error Condition="!Exists('$(BepInExPath)/core/BepInEx.dll')" Text="Set BepInExPath to the BepInEx directory containing core/." />
+  </Target>
+</Project>

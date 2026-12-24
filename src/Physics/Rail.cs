@@ -1,0 +1,98 @@
+using UnityEngine;
+
+namespace Siren
+{
+    internal static class Rail
+    {
+        // Find the upper edge of the continuous outer hull, ignoring trigger volumes.
+        internal static Vector3 Out(Transform frame, Vector3 left, Vector3 right, float side) =>
+            Mathf.Abs(right.x - left.x) > .3f
+                ? -frame.forward * Mathf.Sign(right.x - left.x)
+                : frame.right * side;
+
+        internal static bool Find(
+            Ship ship,
+            Vector3 from,
+            out Vector3 left,
+            out Vector3 right,
+            out float side
+        )
+        {
+            var frame = ship.transform;
+            var box = ship.m_floatCollider;
+            var center = box.transform.TransformPoint(box.center);
+            center -= frame.up * Vector3.Dot(center - frame.position, frame.up);
+            var local = frame.InverseTransformDirection(from - center);
+            side = local.x < 0 ? -1 : 1;
+            var outward = frame.right * side;
+            var along = frame.forward * side;
+            var hull = ship.GetComponent<Rigidbody>();
+            var parts = ship.GetComponentsInChildren<Collider>();
+            float width = box.size.x * .5f;
+            float mid = local.z * side;
+            bool Trace(float z, out Vector3 result)
+            {
+                result = default;
+                float high = -1;
+                Vector3 start = center + along * z + outward * (width + 1);
+                for (float h = -.35f; h < 2.1f; h += .025f)
+                {
+                    var ray = new Ray(start + frame.up * h, -outward);
+                    float best = 1 + width * .84f;
+                    bool found = false;
+                    foreach (var c in parts)
+                    {
+                        if (
+                            !c.enabled
+                            || c.isTrigger
+                            || c.attachedRigidbody != hull
+                            || !c.Raycast(ray, out var hit, best)
+                        )
+                            continue;
+                        best = hit.distance;
+                        result = hit.point;
+                        high = h;
+                        found = true;
+                    }
+                    if (!found && high > 0)
+                        break;
+                }
+                if (high < 0)
+                    return false;
+                var top = new Ray(result + frame.up * .08f - outward * .025f, -frame.up);
+                float min = .13f;
+                bool ok = false;
+                foreach (var c in parts)
+                    if (
+                        c.enabled
+                        && !c.isTrigger
+                        && c.attachedRigidbody == hull
+                        && c.Raycast(top, out var hit, min)
+                        && Vector3.Dot(hit.normal, frame.up) > .5f
+                    )
+                    {
+                        result = hit.point;
+                        min = hit.distance;
+                        ok = true;
+                    }
+                result = frame.InverseTransformPoint(result);
+                return ok;
+            }
+            bool Pair(float center, out Vector3 a, out Vector3 b)
+            {
+                b = default;
+                return Trace(center - .21f, out a)
+                    && Trace(center + .21f, out b)
+                    && Mathf.Abs(a.y - b.y) < .12f
+                    && (a - b).sqrMagnitude < .21f;
+            }
+            float extent = Rules.RailLimit(box.size.z);
+            if (Pair(Mathf.Clamp(mid, -extent, extent), out left, out right))
+                return true;
+            for (float d = extent - .32f; d > .1f; d -= .32f)
+                if (Mathf.Abs(mid) > d && Pair(Mathf.Sign(mid) * d, out left, out right))
+                    return true;
+            return Pair(0, out left, out right);
+        }
+    }
+}

@@ -1,0 +1,80 @@
+name: CI
+
+on:
+  push:
+    branches: ['**']
+  pull_request:
+  workflow_call:
+    outputs:
+      zip:
+        value: ${{ jobs.build.outputs.zip }}
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    outputs:
+      zip: ${{ steps.package.outputs.zip }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          dotnet-version: 9.0.x
+      - name: Check C# formatting
+        run: dotnet format whitespace . --folder --include src tests --exclude src/third-party --verify-no-changes
+      - name: Run rule and audio tests
+        run: dotnet run --project tests/Tests.csproj -c Release
+
+      - name: Fetch Valheim dedicated server and BepInEx references
+        shell: pwsh
+        run: |
+          $ProgressPreference = 'SilentlyContinue'
+          $tools = "$env:RUNNER_TEMP/mermaids"
+          New-Item -ItemType Directory -Path $tools | Out-Null
+          Invoke-WebRequest https://steamcdn-a.akamaihd.net/client/installer/steamcmd.zip -OutFile "$tools/steamcmd.zip"
+          Expand-Archive "$tools/steamcmd.zip" "$tools/steam"
+          $server = "$tools/server"
+          $managed = "$server/valheim_server_Data/Managed"
+          # SteamCMD may exit after its initial self-update.
+          foreach ($attempt in 1..3) {
+            & "$tools/steam/steamcmd.exe" +force_install_dir $server +login anonymous +app_update 896660 +quit
+            if ($LASTEXITCODE -eq 0 -and (Test-Path "$managed/assembly_valheim.dll")) { break }
+            if ($attempt -eq 3) { throw 'SteamCMD could not install Valheim dedicated server' }
+          }
+          Invoke-WebRequest https://thunderstore.io/package/download/denikson/BepInExPack_Valheim/5.4.2333/ -OutFile "$tools/bep.zip"
+          if ((Get-FileHash "$tools/bep.zip").Hash -ne '5DD24CCBCAA9260F714B200F23C4C15547E2AA5F06906CAFCC0DEE56DB1BF716') {
+            throw 'Unexpected BepInExPack digest'
+          }
+          Expand-Archive "$tools/bep.zip" "$tools/bep"
+          "MANAGED_DIR=$managed" >> $env:GITHUB_ENV
+          "BEP_DIR=$tools/bep/BepInExPack_Valheim/BepInEx" >> $env:GITHUB_ENV
+
+      - name: Build standard plugin
+        run: dotnet build src/Mermaids.csproj -c Release "-p:Managed=$env:MANAGED_DIR" "-p:BepInExPath=$env:BEP_DIR"
+
+      - name: Check Harmony targets against Valheim
+        run: ./.github/scripts/check-harmony.ps1 -Managed $env:MANAGED_DIR -BepInEx $env:BEP_DIR
+
+      - name: Install Thunderstore CLI
+        run: dotnet tool install --global tcli --version 0.2.4
+      - name: Validate version, notes and package
+        id: package
+        run: |
+          if ($env:GITHUB_REF_TYPE -eq 'tag') {
+            ./.github/scripts/package.ps1 -Tag $env:GITHUB_REF_NAME
+          } else {
+            ./.github/scripts/package.ps1
+          }
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: mermaids-release
+          path: .local/release/
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 14
