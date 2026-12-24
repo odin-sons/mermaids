@@ -36,3 +36,6 @@ target = "CHANGELOG.md"
 [publish]
 repository = "https://thunderstore.io"
 communities = ["valheim"]
+
+[publish.categories]
+valheim = ["mods", "enemies", "client-side", "server-side", "ai-generated"]

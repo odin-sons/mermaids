@@ -33,9 +33,9 @@ All three drops roll independently. Their chances and quantities do not scale wi
 
 ### Installation
 
-1. Install [BepInExPack for Valheim](https://github.com/AzumattDev/BepInEx) (`denikson-BepInExPack_Valheim`). Remove any old `Siren.dll` or `SkaraOcean.dll` before upgrading.
+1. Install [BepInExPack for Valheim](https://github.com/AzumattDev/BepInEx) (`denikson-BepInExPack_Valheim`).
 2. Install **Mermaids** through your mod manager or copy `Mermaids.dll` to `BepInEx/plugins/`. In multiplayer, the server and every client must run the same Mermaids version. The check runs before world entry even without ConditionalConfigSync.
-3. Start the game or server once to create `BepInEx/config/Odin_Sons.Mermaids.cfg`. If this file is missing, Mermaids imports settings from `Odin_Sons.Siren.cfg` in the same folder. Existing biome choices are preserved.
+3. Start the game or server once to create `BepInEx/config/Odin_Sons.Mermaids.cfg`.
 
 With passive enemies enabled, the Siren retaliates against her attacker and loses track after 30 seconds without seeing or hearing them. Rocking still affects the entire ship.
 
@@ -105,9 +105,9 @@ The author uses **fogrew** on all social platforms. For detailed logs, set `Log 
 
 ### Установка
 
-1. Установите [BepInExPack for Valheim](https://github.com/AzumattDev/BepInEx) (`denikson-BepInExPack_Valheim`). При обновлении удалите старые `Siren.dll` и `SkaraOcean.dll`, если они есть.
+1. Установите [BepInExPack for Valheim](https://github.com/AzumattDev/BepInEx) (`denikson-BepInExPack_Valheim`).
 2. Установите **Mermaids** через менеджер модов или скопируйте `Mermaids.dll` в `BepInEx/plugins/`. Для сетевой игры версии Mermaids на сервере и у всех игроков должны совпадать. Проверка выполняется до входа в мир даже без ConditionalConfigSync.
-3. Запустите игру или сервер один раз. Мод создаст файл `BepInEx/config/Odin_Sons.Mermaids.cfg`. Если этого файла ещё нет, мод перенесёт настройки из `Odin_Sons.Siren.cfg` в той же папке. Выбранные ранее биомы сохранятся.
+3. Запустите игру или сервер один раз. Мод создаст файл `BepInEx/config/Odin_Sons.Mermaids.cfg`.
 
 В мирах с пассивными врагами сирена отвечает напавшему на неё игроку. Если она не видит и не слышит его 30 секунд, то прекращает преследование. Раскачивание по-прежнему действует на весь корабль.
 
