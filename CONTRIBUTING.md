@@ -47,3 +47,5 @@ Set these GitHub Actions secrets before tagging a release.
 3. To verify locally after building Release, install TCLI with `dotnet tool install --global tcli --version 0.2.4` and run `./.github/scripts/package.ps1 -Tag vX.Y.Z` in PowerShell 7 with the actual version. Inspect .local/release/. No upload occurs.
 4. Only when ready to publish, push a `vX.Y.Z` tag pointing to the reviewed commit. The tag runs CI again. A clean VirusTotal scan of the exact ZIP is required before Thunderstore, Hexium and GitHub Releases run in order. GitHub uses its automatic token with write access only in the final job.
 5. If a later job fails, check the stores for a completed submission and re-run only failed jobs in the same workflow run. Do not move a released tag or overwrite a published version.
+
+After the Hexium upload, [Hexium metadata](.github/workflows/hexium-metadata.yml) sets the install location to both client and server and replaces the editable tags. Maintain the tag list in that workflow. To update the existing listing without uploading a ZIP, run **Actions → Hexium metadata → Run workflow** on `main`. Manage the license on Hexium separately.

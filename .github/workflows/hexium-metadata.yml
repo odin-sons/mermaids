@@ -1,0 +1,38 @@
+name: Hexium metadata
+
+on:
+  workflow_dispatch:
+  workflow_call:
+    secrets:
+      HEXIUM_API_TOKEN:
+        required: true
+
+permissions: {}
+
+jobs:
+  update:
+    if: github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Set and verify the Mermaids install location and tags
+        shell: pwsh
+        env:
+          HEXIUM_API_TOKEN: ${{ secrets.HEXIUM_API_TOKEN }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          if (!$env:HEXIUM_API_TOKEN) { throw 'Missing HEXIUM_API_TOKEN' }
+          $uri = 'https://valheim.hexium.gg/api/mod/Odin_Sons/Mermaids/set-metadata'
+          $metadata = @{
+            install_location = 'both'
+            categories = @('Enemies', 'Creatures', 'Combat', 'Mechanics', 'Open Source')
+          }
+          $headers = @{ Authorization = "Bearer $env:HEXIUM_API_TOKEN" }
+          $result = Invoke-RestMethod -Method Post -Uri $uri -Headers $headers -ContentType 'application/json' -Body ($metadata | ConvertTo-Json -Compress)
+          if ($result.namespace -cne 'Odin_Sons' -or $result.name -cne 'Mermaids' -or $result.install_location -ne $metadata.install_location) {
+            throw 'Hexium did not confirm the expected package and install location'
+          }
+          foreach ($tag in $metadata.categories) {
+            if ($tag -notin $result.categories) { throw "Hexium did not confirm the tag $tag" }
+          }
+          Write-Host "Mermaids runs on both client and server. Tags: $($result.categories -join ', ')"

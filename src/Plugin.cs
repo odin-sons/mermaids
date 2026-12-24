@@ -5,7 +5,6 @@ using UnityEngine;
 namespace Siren
 {
     [BepInPlugin(Id, "Mermaids", "1.0.0")]
-    [BepInIncompatibility("Odin_Sons.Siren")]
     [BepInDependency(
         ConditionalConfigSyncAPI.ConfigSync.PluginGuid,
         BepInDependency.DependencyFlags.SoftDependency

@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Removed the compatibility warning for the former development plugin ID `Odin_Sons.Siren`. Existing settings still migrate from `Odin_Sons.Siren.cfg`.
+
 ## [1.0.0]
 
 Initial release of Mermaids.

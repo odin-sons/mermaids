@@ -103,6 +103,12 @@ jobs:
           HEXIUM_API_TOKEN: ${{ secrets.HEXIUM_API_TOKEN }}
         run: ./.github/scripts/hexium.ps1 -ZipPath $env:ZIP
 
+  hexium-metadata:
+    needs: hexium
+    uses: ./.github/workflows/hexium-metadata.yml
+    secrets:
+      HEXIUM_API_TOKEN: ${{ secrets.HEXIUM_API_TOKEN }}
+
   github-release:
     needs: [build, scan, hexium]
     permissions:
