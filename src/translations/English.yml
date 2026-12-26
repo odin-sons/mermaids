@@ -141,7 +141,7 @@ mermaids_config_tail_enabled_desc: "Sweep nearby swimmers with the tail."
 mermaids_config_tail_push: "Tail - Push"
 mermaids_config_tail_push_desc: "Tail knockback. The native swimming impulse uses three times this value."
 mermaids_config_tail_radius: "Tail - Radius"
-mermaids_config_tail_radius_desc: "Maximum sweep distance in metres. Values above 1.85 are capped at physical reach."
+mermaids_config_tail_radius_desc: "Strike range in metres. Beyond 1.85 m, hits may land without visible contact."
 
 # Wail
 mermaids_config_wail_cooldown: "Wail - Cooldown"

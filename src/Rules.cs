@@ -303,16 +303,14 @@ namespace Siren
                 Math.Sqrt(2 * Math.Abs(gravity) * (Math.Min(1.6f, Math.Max(0, railHeight)) + .27f));
 
         // The animated fluke reaches about 1.4 m from the root, plus the swimmer's body radius.
-        internal const float TailLimit = 1.85f;
-
-        internal static float TailReach(float configured) => Math.Min(configured, TailLimit);
+        internal const float DefaultTailRadius = 1.85f;
 
         internal static bool TailContact(
             float distance,
             float range,
             float alignment,
             float height
-        ) => distance <= TailReach(range) && alignment >= .64f && Math.Abs(height) <= 1.05f;
+        ) => distance <= range && alignment >= .64f && Math.Abs(height) <= 1.05f;
 
         internal static float ContactWeight(float seconds) =>
             Smooth(seconds / .24f) * Smooth((Release * .001f - seconds) / .30f);

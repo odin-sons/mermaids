@@ -79,9 +79,7 @@ namespace Siren
                 Diagnostics.Write("Encounter diagnostics enabled");
             if (!Settings.Song.Value)
                 Log.LogInfo("Song - Enabled is off. Shore and rail lures are disabled.");
-            Log.LogInfo(
-                $"Tail reach configuredM={Settings.TailRange.Value:F2} effectiveM={Rules.TailReach(Settings.TailRange.Value):F2}"
-            );
+            Log.LogInfo($"Tail reach configuredM={Settings.TailRange.Value:F2}");
         }
 
         void OnDestroy() => Cleanup();

@@ -155,7 +155,7 @@ namespace Siren
                     Flat(delta).normalized,
                     z.GetVec3(NetworkState.SweepDir, transform.forward)
                 );
-                float limit = Rules.TailReach(Settings.TailRange.Value);
+                float limit = Settings.TailRange.Value;
                 bool contact =
                     Swimmer(player)
                     && Rules.TailContact(delta.magnitude, limit, alignment, delta.y)

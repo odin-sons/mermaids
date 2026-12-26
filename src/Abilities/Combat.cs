@@ -332,7 +332,7 @@ namespace Siren
                 && !ContactBlocked(p)
                 && now >= z.GetLong(NetworkState.Dive)
                 && WaterHabitat.Depth(p.transform.position) > 3.15f;
-            float reach = Rules.TailReach(Settings.TailRange.Value);
+            float reach = Settings.TailRange.Value;
             bool tail =
                 diff <= 1.05f
                 && now >= z.GetLong(NetworkState.NoTail)

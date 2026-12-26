@@ -141,7 +141,7 @@ mermaids_config_tail_enabled_desc: "Бить хвостом по пловцам 
 mermaids_config_tail_push: "Хвост - Отталкивание"
 mermaids_config_tail_push_desc: "Сила отталкивания хвостом. В воде игра получает утроенное значение."
 mermaids_config_tail_radius: "Хвост - Радиус, м"
-mermaids_config_tail_radius_desc: "Фактическая дальность ограничена длиной хвоста до 1,85 м."
+mermaids_config_tail_radius_desc: "Дальность удара в метрах. Свыше 1,85 м возможны попадания без видимого касания."
 
 # Wail
 mermaids_config_wail_cooldown: "Призыв - Перезарядка, с"

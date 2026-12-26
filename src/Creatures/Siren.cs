@@ -974,7 +974,7 @@ namespace Siren
                 && !Aboard(target)
                 && Submerged(target) > .08f
                 && (
-                    nearest <= Rules.TailReach(Settings.TailRange.Value)
+                    nearest <= Settings.TailRange.Value
                     || z.GetLong(NetworkState.Song) > 0 && nearest <= Settings.SongRadius.Value
                 )
             )

@@ -62,6 +62,8 @@ Edit the `[Siren]` section of the config file while the game or server is stoppe
 | `Song - Enabled` | `true` | Enables shore, combat and rail songs, including the pull on boats. Braking during rocking depends on `Song - ShipAttraction` alone. |
 | `Song - Radius` | `18` | Song range in metres. |
 | `Rock - Enabled` | `true` | Set to `false` to disable ship rocking. |
+| `Tail - Push` | `12` | Higher values push swimmers farther away. Set to `0` to keep damage without knockback. |
+| `Tail - Radius` | `1.85` | Strike range in metres. Above 1.85 m, hits can reach beyond the visible tail. |
 | `Wail - Prefabs` | `Leech:3` | Creature names and counts, for example `Leech:3, Serpent:1`. |
 | `Wail - MaxCreatures` | `4` | Limit per call, including nearby wild creatures. |
 
@@ -134,6 +136,8 @@ The author uses **fogrew** on all social platforms. For detailed logs, set `Log 
 | `Song - Enabled` | `true` | Включает пение на берегу, в бою и у борта, включая притягивание кораблей. Торможение при раскачивании регулирует отдельно `Song - ShipAttraction`. |
 | `Song - Radius` | `18` | Радиус действия пения в метрах. |
 | `Rock - Enabled` | `true` | Значение `false` отключает раскачивание корабля. |
+| `Tail - Push` | `12` | Чем больше значение, тем дальше удар отбрасывает пловца. При `0` остаётся только урон. |
+| `Tail - Radius` | `1.85` | Дальность удара в метрах. При значениях выше 1,85 м хвост может задеть пловца за пределами анимации. |
 | `Wail - Prefabs` | `Leech:3` | Имена и количество существ, например `Leech:3, Serpent:1`. |
 | `Wail - MaxCreatures` | `4` | Предел за один призыв с учётом диких существ поблизости. |
 

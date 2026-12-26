@@ -643,8 +643,13 @@ class Tests
             );
         }
         Check(
-            !Rules.TailContact(3.4f, 3.4f, 1, 0) && !Rules.TailContact(1.86f, 6, 1, 0),
-            "legacy radius capped"
+            Rules.TailContact(3.4f, 3.4f, 1, 0) && Rules.TailContact(6, 6, 1, 0),
+            "custom tail radius extends beyond the animation"
+        );
+        Check(
+            !Rules.TailContact(1.86f, Rules.DefaultTailRadius, 1, 0)
+                && !Rules.TailContact(3.41f, 3.4f, 1, 0),
+            "tail misses beyond the configured radius"
         );
         Check(!Rules.TailContact(1.4f, 1.3f, 1, 0), "shorter custom radius respected");
         Check(
