@@ -1,21 +1,38 @@
 # Changelog
 
+This changelog is inspired by [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Mermaids follows [Semantic Versioning 2.0.0](https://semver.org/).
+
 ## [1.1.0] - In development
 
-- ✨ **22 new translations** In-game text and Configuration Manager now support 24 languages.
+**Manual upgrades** require [ValheimModding-YamlDotNet](https://thunderstore.io/c/valheim/p/ValheimModding/YamlDotNet/). Copy its `plugins` contents into `BepInEx/plugins/` on the server and each client. Mod managers handle this automatically.
 
+Mermaids now supports 24 languages, custom translations and a wider range of tail strikes.
+
+### Added
+
+- ✨ **22 new translations** In-game text and Configuration Manager now support 24 languages.
+- ✨ **Custom translations** Add or override text in `BepInEx/config/Mermaids.<Language>.yml`.
+
+### Changed
+
+- 🔄 **New dependency** Mermaids now uses the shared `ValheimModding-YamlDotNet` package to load translations.
 - 🔄 **Tail strike range** Hits now use the full configured radius. Keep 1.85 m to match the animation.
 
-- Mermaids now requires ValheimModding-YamlDotNet on clients and servers. Mod managers install it automatically.
-- Added YAML translations for creatures, items, effects and Configuration Manager. Players can add a language or override individual lines in `BepInEx/config/Mermaids.<Language>.yml`.
-- Removed an obsolete compatibility warning from the mod listing.
+### Removed
 
-## [1.0.0]
+- 🗑️ **Compatibility warning** Removed an outdated warning from the mod listing.
 
-Initial release of Mermaids.
+## [1.0.0](https://github.com/odin-sons/mermaids/releases/tag/v1.0.0) - 2026-12-24
 
-- Added the Siren to the Swamp and Mistlands, with optional Ocean spawns.
-- Added songs, nets, underwater grabs, ship rocking and overboard attacks. Players can use handholds and parries to resist attacks.
-- Added the Siren Tail trophy, the Siren Necklace trinket with Second Wind, silver necklaces, amber pearls, bloodbags and rubies.
-- Added configurable abilities, summons, audio and English and Russian localization.
-- Added multiplayer support with matching versions required on the server and all clients. ConditionalConfigSync is optional.
+Mermaids introduces the Siren, whose song draws swimmers and sailors into danger. Defeat her to claim her tail or a necklace that grants Second Wind.
+
+### Added
+
+- ✨ **Siren encounters** Sirens spawn in the Swamp and Mistlands. Ocean spawns are optional.
+- ✨ **Underwater attacks** Sirens lure swimmers with song, cast nets and drag victims underwater.
+- ✨ **Ship attacks** Sirens rock ships and pull sailors overboard. Hold on or parry to stay aboard.
+- ✨ **Siren rewards** Collect the Siren Tail trophy or equip the Siren Necklace trinket for Second Wind.
+- ✨ **Other loot** Sirens can also drop silver necklaces, amber pearls, bloodbags and rubies.
+- ✨ **Siren settings** Customize abilities, summons and audio.
+- ✨ **Language support** Play in English or Russian.
+- ✨ **Multiplayer support** The server and all clients must run the same mod version. ConditionalConfigSync is optional.

@@ -36,9 +36,67 @@ Keep the embedded dictionaries in `src/translations/` in sync. Use unique `merma
 
 The vendored [LocalizationManager v1.3](https://github.com/blaxxun-boop/LocalizationManager/tree/1bf7659b84dc9336572ff3300b61780893de78de) uses Valheim's language change event and a Harmony delegate for the private AddWord method. The Mermaids adaptation reads only `Mermaids.<Language>.yml` from the BepInEx config directory and overlays known keys on embedded translations. The Thunderstore dependency `ValheimModding-YamlDotNet-16.3.1` supplies YamlDotNet 16.3.0 at runtime. Keep `YamlDotNetVersion` in Directory.Build.props aligned with the upstream library in the shared package. Ship only Mermaids.dll in the plugins folder.
 
+## Versioning
+
+Mermaids follows [Semantic Versioning 2.0.0](https://semver.org/). Choose the release version by comparing all planned changes with the latest published release. Use the highest required bump and reset all lower components to zero.
+
+The public API covers the BepInEx plugin ID, documented configuration keys and their accepted values and meanings, translation override filenames and keys, and prefab IDs used in saved worlds and inventories. Compatible upgrades must keep existing saves and settings usable, either directly or through automatic migration. Internal C# types, Harmony patches and network messages are implementation details.
+
+| Bump | When to use it | Example from 1.0.0 |
+| --- | --- | --- |
+| MAJOR | An incompatible change to the public API | 2.0.0 removes a saved item ID without migration. |
+| MINOR | A backward-compatible feature or public API deprecation | 1.1.0 adds languages and local YAML overrides. |
+| PATCH | Backward-compatible fixes only | 1.0.1 corrects a tooltip or fixes a crash. |
+
+Assess dependency changes by their effect on the public API. Document any manual upgrade steps in the changelog. Adding YamlDotNet for translations fits the 1.1.0 feature release.
+
+Multiplayer requires the same Mermaids version on the server and every client, including the patch number. Update them together.
+
+## Changelog
+
+### Writing an entry
+
+On a feature branch, you may draft entries under `## [Unreleased]` in [CHANGELOG.md](CHANGELOG.md) or add them directly to the target version. Before merging into `release/X.Y.Z`, move any draft entries into `## [X.Y.Z]` and remove the draft heading. Reuse the version section if it already exists.
+
+**Release branches and `main` must never contain `## [Unreleased]`, even when empty.**
+
+Use `## [X.Y.Z] - In development` until the release is finalized. Keep the newest version first.
+
+Add one bullet per change. Start with a type emoji and a **two- or three-word summary** in bold. Describe the effect on players or server admins in **120 characters or fewer**. Only the text after the bold summary counts toward this limit.
+
+Example from version 1.0.0
+
+```markdown
+- ✨ **Siren encounters** Sirens spawn in the Swamp and Mistlands. Ocean spawns are optional.
+```
+
+| Emoji | Release heading |
+| --- | --- |
+| ⚠️ | Breaking changes |
+| ✨ | Added |
+| 🔄 | Changed |
+| ⏳ | Deprecated |
+| 🐛 | Fixed |
+| 🗑️ | Removed |
+| 🔒 | Security |
+
+Use **Deprecated** for features that still work but are scheduled for removal. Name the replacement and explain how to migrate before removal.
+
+### Preparing release notes
+
+Before merging a release branch into `main`, finalize the version section on the release branch. Replace `In development` with the release date in `YYYY-MM-DD` format. Link the version to the GitHub comparison between the previous and current release tags. Link the first version to its GitHub release.
+
+```markdown
+## [1.1.0](https://github.com/odin-sons/mermaids/compare/v1.0.0...v1.1.0) - YYYY-MM-DD
+```
+
+1. Open with one short paragraph summarizing the release. Mention any required upgrade action first.
+2. Group entries by type under the `###` headings listed above. Put `### Breaking changes` first when applicable. Omit empty sections.
+3. For each breaking change, explain who is affected and what to do before upgrading. Include backup, migration and verification steps where needed to prevent breakage or data loss. Use separate numbered steps for longer instructions.
+
 ## Release workflow
 
-Create a release branch such as `release/1.1.0` from `main`. Branch features from that release branch and merge them back into it. Merge the reviewed release into `main` before tagging.
+Choose the [release version](#versioning) and create a branch such as `release/1.1.0` from `main`. Branch features from that release branch and merge them back into it. Merge the reviewed release into `main` before tagging.
 
 Pushes to branches and pull requests run CI without publishing credentials. CI runs the console tests, downloads Valheim dedicated server references through anonymous SteamCMD, verifies the BepInExPack checksum, builds Release and validates the TCLI archive. The `mermaids-release` artifact contains the installable ZIP and draft notes. Only the standard configuration is published.
 
@@ -50,7 +108,7 @@ Set these GitHub Actions secrets before tagging a release.
 | `THUNDERSTORE_API_TOKEN` | Publish as Odin_Sons on Thunderstore |
 | `HEXIUM_API_TOKEN` | Publish as Odin_Sons on Hexium |
 
-1. Keep pending changes under `## [Unreleased]` in CHANGELOG.md. For release, create a nonempty `## [X.Y.Z]` section.
+1. Prepare the [versioned changelog](#changelog) on the release branch before requesting merge approval.
 2. Match the numeric version in src/Mermaids.csproj, the BepInPlugin attribute in src/Plugin.cs and thunderstore.toml. Use three components without suffixes.
 3. To verify locally after building Release, install TCLI with `dotnet tool install --global tcli --version 0.2.4` and run `./.github/scripts/package.ps1 -Tag vX.Y.Z` in PowerShell 7 with the actual version. Inspect .local/release/. No upload occurs.
 4. Only when ready to publish, push a `vX.Y.Z` tag pointing to the reviewed commit. The tag runs CI again. A clean VirusTotal scan of the exact ZIP is required before Thunderstore, Hexium and GitHub Releases run in order. GitHub uses its automatic token with write access only in the final job.
