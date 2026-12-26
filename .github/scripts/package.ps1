@@ -24,6 +24,9 @@ try {
     if (Compare-Object $expected $zip.Entries.FullName -CaseSensitive) { throw 'Unexpected ZIP contents' }
     $reader = [IO.StreamReader]::new($zip.GetEntry('manifest.json').Open())
     try { $manifest = $reader.ReadToEnd() | ConvertFrom-Json } finally { $reader.Dispose() }
+    if (!($manifest.dependencies -cmatch '^ValheimModding-YamlDotNet-\d+\.\d+\.\d+$')) {
+        throw 'Missing ValheimModding-YamlDotNet dependency'
+    }
     if ($manifest.name -cne 'Mermaids' -or $manifest.namespace -cne 'Odin_Sons' -or $manifest.version_number -cne $version) {
         throw 'thunderstore.toml does not match the project'
     }

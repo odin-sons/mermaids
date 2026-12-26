@@ -2,6 +2,7 @@
 
 ## [1.1.0] - In development
 
+- Mermaids now requires ValheimModding-YamlDotNet on clients and servers. Mod managers install it automatically.
 - Added YAML translations for creatures, items, effects and Configuration Manager. Players can add a language or override individual lines in `BepInEx/config/Mermaids.<Language>.yml`.
 - Removed an obsolete compatibility warning from the mod listing.
 

@@ -7,6 +7,10 @@ namespace Siren
 {
     [BepInPlugin(Id, "Mermaids", "1.0.0")]
     [BepInDependency(
+        "com.ValheimModding.YamlDotNetDetector",
+        BepInDependency.DependencyFlags.SoftDependency
+    )]
+    [BepInDependency(
         ConditionalConfigSyncAPI.ConfigSync.PluginGuid,
         BepInDependency.DependencyFlags.SoftDependency
     )]

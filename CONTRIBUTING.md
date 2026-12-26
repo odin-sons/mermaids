@@ -16,7 +16,7 @@ dotnet build src/Mermaids.csproj -c Release -p:GamePath="D:/Games/Valheim" -p:Be
 
 After a Release build, run `./.github/scripts/check-harmony.ps1 -Managed "D:/Games/Valheim/valheim_Data/Managed" -BepInEx "D:/Profiles/Test/BepInEx"` in PowerShell 7 to validate patch signatures. Test matching, missing and mismatched versions in both directions before shipping multiplayer changes.
 
-Copy `.local/bin/Mermaids/Release/netstandard2.1/Mermaids.dll` into the test profile's `BepInEx/plugins`. The plugin embeds the compressed rig and animations from `src/model/siren.bin.gz`, the item meshes and icons from `src/model/rewards.bin.gz` and the sound bank from `src/audio/Sounds.bin`. All resources are embedded.
+Install [ValheimModding-YamlDotNet](https://thunderstore.io/c/valheim/p/ValheimModding/YamlDotNet/) in the test profile. Copy `.local/bin/Mermaids/Release/netstandard2.1/Mermaids.dll` into the test profile's `BepInEx/plugins`. The plugin embeds the compressed rig and animations from `src/model/siren.bin.gz`, the item meshes and icons from `src/model/rewards.bin.gz` and the sound bank from `src/audio/Sounds.bin`. All resources are embedded.
 
 ## Verify changes
 
@@ -34,7 +34,7 @@ Build Release first. This generates `.local/README-Thunderstore.md` from README.
 
 Keep the embedded dictionaries in `src/translations/` in sync. Use unique `mermaids_` keys without a leading dollar sign. For each setting, add a label and a description using the lowercased group and key with spaces replaced by underscores, for example `mermaids_config_song_radius` and `mermaids_config_song_radius_desc`. Keep the BepInEx identifiers stable. The English description also supplies the generated config comment.
 
-The vendored [LocalizationManager v1.3](https://github.com/blaxxun-boop/LocalizationManager/tree/1bf7659b84dc9336572ff3300b61780893de78de) uses Valheim's language change event and a Harmony delegate for the private AddWord method. The Mermaids adaptation reads only `Mermaids.<Language>.yml` from the BepInEx config directory and overlays known keys on embedded translations. ILRepack merges YamlDotNet into Mermaids.dll at build time.
+The vendored [LocalizationManager v1.3](https://github.com/blaxxun-boop/LocalizationManager/tree/1bf7659b84dc9336572ff3300b61780893de78de) uses Valheim's language change event and a Harmony delegate for the private AddWord method. The Mermaids adaptation reads only `Mermaids.<Language>.yml` from the BepInEx config directory and overlays known keys on embedded translations. The Thunderstore dependency `ValheimModding-YamlDotNet-16.3.1` supplies YamlDotNet 16.3.0 at runtime. Keep `YamlDotNetVersion` in Directory.Build.props aligned with the upstream library in the shared package. Ship only Mermaids.dll in the plugins folder.
 
 ## Release workflow
 

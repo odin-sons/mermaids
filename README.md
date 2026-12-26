@@ -33,7 +33,7 @@ All three drops roll independently. Their chances and quantities do not scale wi
 
 ### Installation
 
-1. Install [BepInExPack for Valheim](https://github.com/AzumattDev/BepInEx) (`denikson-BepInExPack_Valheim`).
+1. Install [BepInExPack for Valheim](https://github.com/AzumattDev/BepInEx) and [ValheimModding-YamlDotNet](https://thunderstore.io/c/valheim/p/ValheimModding/YamlDotNet/) on the server and each client. Mod managers install both dependencies automatically. For a manual installation, copy the contents of the YamlDotNet package’s `plugins` folder into `BepInEx/plugins/`.
 2. Install **Mermaids** through your mod manager or copy `Mermaids.dll` to `BepInEx/plugins/`. In multiplayer, the server and every client must run the same Mermaids version. The check runs before world entry even without ConditionalConfigSync.
 3. Start the game or server once to create `BepInEx/config/Odin_Sons.Mermaids.cfg`.
 
@@ -117,7 +117,7 @@ The author uses **fogrew** on all social platforms. For detailed logs, set `Log 
 
 ### Установка
 
-1. Установите [BepInExPack for Valheim](https://github.com/AzumattDev/BepInEx) (`denikson-BepInExPack_Valheim`).
+1. Установите [BepInExPack for Valheim](https://github.com/AzumattDev/BepInEx) и [ValheimModding-YamlDotNet](https://thunderstore.io/c/valheim/p/ValheimModding/YamlDotNet/) на сервер и все клиенты. При ручной установке скопируйте содержимое папки `plugins` из пакета YamlDotNet в `BepInEx/plugins/`.
 2. Установите **Mermaids** через менеджер модов или скопируйте `Mermaids.dll` в `BepInEx/plugins/`. Для сетевой игры версии Mermaids на сервере и у всех игроков должны совпадать. Проверка выполняется до входа в мир даже без ConditionalConfigSync.
 3. Запустите игру или сервер один раз. Мод создаст файл `BepInEx/config/Odin_Sons.Mermaids.cfg`.
 
