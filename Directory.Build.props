@@ -1,5 +1,7 @@
 <Project>
   <PropertyGroup>
+    <!-- Match the upstream library shipped by ValheimModding-YamlDotNet. -->
+    <YamlDotNetVersion>16.3.0</YamlDotNetVersion>
     <BaseOutputPath>$(MSBuildThisFileDirectory).local/bin/$(MSBuildProjectName)/</BaseOutputPath>
     <BaseIntermediateOutputPath>$(MSBuildThisFileDirectory).local/obj/$(MSBuildProjectName)/</BaseIntermediateOutputPath>
   </PropertyGroup>

@@ -10,9 +10,9 @@ $game = [Mono.Cecil.AssemblyDefinition]::ReadAssembly((Resolve-Path "$Managed/as
 $mod = [Mono.Cecil.AssemblyDefinition]::ReadAssembly((Resolve-Path $Plugin).Path)
 $count = 0
 try {
-    if ($mod.MainModule.AssemblyReferences.Name -contains 'YamlDotNet' -or
-        !$mod.MainModule.GetType('YamlDotNet.Serialization.DeserializerBuilder')) {
-        throw 'Mermaids.dll must include YamlDotNet internally'
+    if ($mod.MainModule.AssemblyReferences.Name -notcontains 'YamlDotNet' -or
+        $mod.MainModule.GetType('YamlDotNet.Serialization.DeserializerBuilder')) {
+        throw 'Mermaids.dll must reference the shared YamlDotNet assembly'
     }
     foreach ($language in 'English','Russian') {
         if ($mod.MainModule.Resources.Name -cnotcontains "Siren.translations.$language.yml") {
