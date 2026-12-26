@@ -2,6 +2,8 @@
 
 ## [1.1.0] - In development
 
+- ✨ **22 new translations** In-game text and Configuration Manager now support 24 languages.
+
 - 🔄 **Tail strike range** Hits now use the full configured radius. Keep 1.85 m to match the animation.
 
 - Mermaids now requires ValheimModding-YamlDotNet on clients and servers. Mod managers install it automatically.

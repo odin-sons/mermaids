@@ -9,7 +9,19 @@ static class TranslationTests
     {
         var english = Localizer.English;
         var russian = Localizer.LoadTranslationFromAssembly("Russian");
-        check(english.Keys.Order().SequenceEqual(russian.Keys.Order()), "translation key parity");
+        const string prefix = ".translations.";
+        foreach (var resource in typeof(Localizer).Assembly.GetManifestResourceNames())
+        {
+            var start = resource.IndexOf(prefix, StringComparison.Ordinal);
+            if (start < 0 || !resource.EndsWith(".yml", StringComparison.Ordinal))
+                continue;
+            var language = resource[(start + prefix.Length)..^4];
+            var translation = Localizer.LoadTranslationFromAssembly(language);
+            check(
+                translation != null && english.Keys.Order().SequenceEqual(translation.Keys.Order()),
+                $"translation key parity for {language}"
+            );
+        }
         var settings = english.Keys.Where(k =>
             k.StartsWith("mermaids_config_") && !k.EndsWith("_desc")
         );
@@ -32,12 +44,12 @@ static class TranslationTests
                 "partial override"
             );
             File.WriteAllText(
-                Path.Combine(dir.FullName, "Mermaids.German.yml"),
-                "mermaids_siren: Sirene"
+                Path.Combine(dir.FullName, "Mermaids.TestLanguage.yml"),
+                "mermaids_siren: Custom"
             );
-            texts = Localizer.ReadTranslations("German", dir.FullName, warnings.Add);
+            texts = Localizer.ReadTranslations("TestLanguage", dir.FullName, warnings.Add);
             check(
-                texts["mermaids_siren"] == "Sirene" && texts[radius] == english[radius],
+                texts["mermaids_siren"] == "Custom" && texts[radius] == english[radius],
                 "new language"
             );
             check(warnings.Count == 0, "valid overrides");

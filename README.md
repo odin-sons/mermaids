@@ -7,7 +7,7 @@
 <details name="mermaids-language" open>
 <summary>English</summary>
 
-**Mermaids** adds the **Siren** to Valheim. She attacks swimmers and ship crews and can drag players underwater. The mod supports solo and multiplayer games, with English and Russian text.
+**Mermaids** adds the **Siren** to Valheim. She attacks swimmers and ship crews and can drag players underwater.
 
 [![Watch the Mermaids trailer on YouTube (38 seconds, English and Russian audio)](media/trailer-en.jpg)](https://www.youtube.com/watch?v=znh6Jxjg8kw)
 
@@ -41,15 +41,58 @@ With passive enemies enabled, the Siren retaliates against her attacker and lose
 
 ### Translations
 
-Mermaids follows the language selected in Valheim. English and Russian are included in the DLL, including setting names and tooltips in Configuration Manager. The keys and comments in the generated `.cfg` stay in English.
+Mermaids uses your Valheim language for in-game text and Configuration Manager settings and tooltips.
 
-To add a language, copy the [English template](https://github.com/odin-sons/mermaids/blob/main/src/translations/English.yml) to `BepInEx/config/Mermaids.German.yml`, replacing `German` with the language name used by Valheim. Keep the keys unchanged, translate the values and restart the game. Each player can use a different file.
+<details>
+<summary>Supported languages (24)</summary>
+
+- [English](https://github.com/odin-sons/mermaids/blob/main/src/translations/English.yml) (original)
+- [Русский](https://github.com/odin-sons/mermaids/blob/main/src/translations/Russian.yml) (original)
+- [Čeština](https://github.com/odin-sons/mermaids/blob/main/src/translations/Czech.yml) (AI-assisted)
+- [Dansk](https://github.com/odin-sons/mermaids/blob/main/src/translations/Danish.yml) (AI-assisted)
+- [Deutsch](https://github.com/odin-sons/mermaids/blob/main/src/translations/German.yml) (AI-assisted)
+- [Español](https://github.com/odin-sons/mermaids/blob/main/src/translations/Spanish.yml) (AI-assisted)
+- [Français](https://github.com/odin-sons/mermaids/blob/main/src/translations/French.yml) (AI-assisted)
+- [Italiano](https://github.com/odin-sons/mermaids/blob/main/src/translations/Italian.yml) (AI-assisted)
+- [Magyar](https://github.com/odin-sons/mermaids/blob/main/src/translations/Hungarian.yml) (AI-assisted)
+- [Nederlands](https://github.com/odin-sons/mermaids/blob/main/src/translations/Dutch.yml) (AI-assisted)
+- [Norsk bokmål](https://github.com/odin-sons/mermaids/blob/main/src/translations/Norwegian.yml) (AI-assisted)
+- [Polski](https://github.com/odin-sons/mermaids/blob/main/src/translations/Polish.yml) (AI-assisted)
+- [Português do Brasil](https://github.com/odin-sons/mermaids/blob/main/src/translations/Portuguese_Brazilian.yml) (AI-assisted)
+- [Português de Portugal](https://github.com/odin-sons/mermaids/blob/main/src/translations/Portuguese_European.yml) (AI-assisted)
+- [Suomi](https://github.com/odin-sons/mermaids/blob/main/src/translations/Finnish.yml) (AI-assisted)
+- [Svenska](https://github.com/odin-sons/mermaids/blob/main/src/translations/Swedish.yml) (AI-assisted)
+- [Türkçe](https://github.com/odin-sons/mermaids/blob/main/src/translations/Turkish.yml) (AI-assisted)
+- [Ελληνικά](https://github.com/odin-sons/mermaids/blob/main/src/translations/Greek.yml) (AI-assisted)
+- [Українська](https://github.com/odin-sons/mermaids/blob/main/src/translations/Ukrainian.yml) (AI-assisted)
+- [ไทย](https://github.com/odin-sons/mermaids/blob/main/src/translations/Thai.yml) (AI-assisted)
+- [한국어](https://github.com/odin-sons/mermaids/blob/main/src/translations/Korean.yml) (AI-assisted)
+- [简体中文](https://github.com/odin-sons/mermaids/blob/main/src/translations/Chinese.yml) (AI-assisted)
+- [繁體中文](https://github.com/odin-sons/mermaids/blob/main/src/translations/Chinese_Trad.yml) (AI-assisted)
+- [日本語](https://github.com/odin-sons/mermaids/blob/main/src/translations/Japanese.yml) (AI-assisted)
+
+Valheim uses one Spanish translation for Spain and Latin America.
+
+</details>
+
+**Can you review a translation in your language?** Check whether the wording sounds natural and matches the terms Valheim uses. Even one item name or tooltip helps.
+
+[Send a correction, share a review or add a language](https://github.com/odin-sons/mermaids/issues/new?template=translation.yml) or message **fogrew** directly. You can write in your own language and paste the text or a screenshot. No YAML editing is required.
+
+<details>
+<summary>Customize translations for a local installation</summary>
+
+The keys and comments in the generated `.cfg` stay in English.
+
+To add a language, copy the [English template](https://github.com/odin-sons/mermaids/blob/main/src/translations/English.yml) to `BepInEx/config/Mermaids.Romanian.yml`, replacing `Romanian` with the language name used by Valheim. Keep the keys unchanged, translate the values and restart the game. Each player can use a different file.
 
 For a partial override, include just the lines you want to change. Missing keys use the bundled translation for your language and then English. For example, this single line in `Mermaids.English.yml` renames the creature.
 
 ```yaml
 mermaids_siren: "Sea Siren"
 ```
+
+</details>
 
 ### Configuration
 
@@ -64,7 +107,8 @@ Edit the `[Siren]` section of the config file while the game or server is stoppe
 | `Rock - Enabled` | `true` | Set to `false` to disable ship rocking. |
 | `Tail - Push` | `12` | Higher values push swimmers farther away. Set to `0` to keep damage without knockback. |
 | `Tail - Radius` | `1.85` | Strike range in metres. Above 1.85 m, hits can reach beyond the visible tail. |
-| `Wail - Prefabs` | `Leech:3` | Creature names and counts, for example `Leech:3, Serpent:1`. |
+| `Wail - Prefabs` | `Leech:3` | Use exact prefab names, e.g. `Leech:3, Serpent:1`. In Valheim's console, type `spawn Lee` and press Tab to complete the name without running the command. |
+| `Wail - SpawnIfMissing` | `true` | Checks each entry separately. With `Leech:3`, even one nearby leech prevents new leeches from spawning. |
 | `Wail - MaxCreatures` | `4` | Limit per call, including nearby wild creatures. |
 
 The file also contains faction, damage, cooldown and individual attack settings. Audio levels are local to each player. Set a volume to `0` to mute that sound.
@@ -93,7 +137,7 @@ The author uses **fogrew** on all social platforms. For detailed logs, set `Log 
 <details name="mermaids-language">
 <summary>Русский</summary>
 
-**Mermaids** добавляет в Valheim нового водного противника — **сирену**. Она атакует пловцов и экипажи кораблей и может утащить игрока под воду. Мод поддерживает одиночную и сетевую игру. Языки интерфейса — русский и английский.
+**Mermaids** добавляет в Valheim нового водного противника — **сирену**. Она атакует пловцов и экипажи кораблей и может утащить игрока под воду.
 
 [![Смотреть трейлер Mermaids на YouTube (38 секунд, русская и английская озвучка)](media/trailer-ru.jpg)](https://www.youtube.com/watch?v=znh6Jxjg8kw)
 
@@ -138,7 +182,8 @@ The author uses **fogrew** on all social platforms. For detailed logs, set `Log 
 | `Rock - Enabled` | `true` | Значение `false` отключает раскачивание корабля. |
 | `Tail - Push` | `12` | Чем больше значение, тем дальше удар отбрасывает пловца. При `0` остаётся только урон. |
 | `Tail - Radius` | `1.85` | Дальность удара в метрах. При значениях выше 1,85 м хвост может задеть пловца за пределами анимации. |
-| `Wail - Prefabs` | `Leech:3` | Имена и количество существ, например `Leech:3, Serpent:1`. |
+| `Wail - Prefabs` | `Leech:3` | Точные имена префабов, например `Leech:3, Serpent:1`. Для автодополнения в консоли Valheim наберите `spawn Lee` и нажмите Tab, не нажимая Enter. |
+| `Wail - SpawnIfMissing` | `true` | Каждая запись проверяется отдельно. При `Leech:3` достаточно одной пиявки рядом, чтобы новые пиявки не появились. |
 | `Wail - MaxCreatures` | `4` | Предел за один призыв с учётом диких существ поблизости. |
 
 Также можно выбрать фракцию, настроить урон и интервалы между атаками, отключить отдельные способности. Громкость каждый игрок настраивает у себя. Значение `0` отключает соответствующий звук.
