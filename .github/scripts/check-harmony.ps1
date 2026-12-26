@@ -14,9 +14,9 @@ try {
         $mod.MainModule.GetType('YamlDotNet.Serialization.DeserializerBuilder')) {
         throw 'Mermaids.dll must reference the shared YamlDotNet assembly'
     }
-    foreach ($language in 'English','Russian') {
-        if ($mod.MainModule.Resources.Name -cnotcontains "Siren.translations.$language.yml") {
-            throw "Missing embedded translation for $language"
+    foreach ($file in Get-ChildItem "$PSScriptRoot/../../src/translations" -File -Filter '*.yml') {
+        if ($mod.MainModule.Resources.Name -cnotcontains "Siren.translations.$($file.Name)") {
+            throw "Missing embedded translation for $($file.Name)"
         }
     }
     foreach ($type in $mod.MainModule.Types) {
