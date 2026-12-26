@@ -1,0 +1,11 @@
+<Project>
+  <Target Name="MergeYaml" AfterTargets="Build">
+    <ItemGroup>
+      <MergeInput Include="$(IntermediateOutputPath)$(TargetFileName)" />
+      <MergeInput Include="$(PkgYamlDotNet)/lib/netstandard2.1/YamlDotNet.dll" />
+      <MergeSearch Include="$(Managed);$(BepInExPath)/core" />
+    </ItemGroup>
+    <ILRepack InputAssemblies="@(MergeInput)" LibraryPath="@(MergeSearch)"
+              OutputFile="$(TargetPath)" Internalize="true" DebugInfo="false" />
+  </Target>
+</Project>

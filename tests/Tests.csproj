@@ -1,6 +1,9 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup><TargetFramework>net9.0</TargetFramework><OutputType>Exe</OutputType></PropertyGroup>
   <ItemGroup>
+    <PackageReference Include="YamlDotNet" Version="18.1.2" />
+    <Compile Include="../src/third-party/LocalizationManager/Translations.cs" Link="Translations.cs" />
+    <EmbeddedResource Include="../src/translations/*.yml" Link="translations/%(Filename)%(Extension)" WithCulture="false" />
     <Compile Include="../src/Networking/PeerVersion.cs" Link="PeerVersion.cs" />
     <Compile Remove="probe/**/*.cs" />
     <Compile Include="../src/Integrations/BreathApi.cs" Link="BreathApi.cs" />

@@ -9,6 +9,33 @@ using UnityEngine.SceneManagement;
 [BepInPlugin("local.contact.preview", "Contact", "1.0.0")]
 public class Probe : BaseUnityPlugin
 {
+    void CheckSettings()
+    {
+        var config = BepInEx
+            .Bootstrap
+            .Chainloader
+            .PluginInfos["Odin_Sons.Mermaids"]
+            .Instance
+            .Config;
+        if (config.Count == 0)
+            throw new System.Exception("No Mermaids settings");
+        foreach (var entry in config.Select(pair => pair.Value))
+        {
+            var tag = entry.Description.Tags.Single(t =>
+                t.GetType().Name == "ConfigurationManagerAttributes"
+            );
+            foreach (var property in new[] { "Category", "DispName", "Description" })
+            {
+                var text = (string)tag.GetType().GetProperty(property).GetValue(tag);
+                if (string.IsNullOrWhiteSpace(text) || text.StartsWith("[mermaids_"))
+                    throw new System.Exception($"Missing {entry.Definition.Key} {property}");
+            }
+        }
+        Logger.LogInfo(
+            $"Verified {config.Count} settings for {Localization.instance.Localize("$mermaids_siren")}"
+        );
+    }
+
     IEnumerator Start()
     {
         while (!ZNetScene.instance || !ZoneSystem.instance || !ZNet.instance || !ObjectDB.instance)
@@ -17,9 +44,17 @@ public class Probe : BaseUnityPlugin
         try
         {
             var loc = Localization.instance;
-            var expected = loc.GetSelectedLanguage() == "Russian" ? "Сирена" : "Siren";
-            if (loc.Localize("$mermaids_siren") != expected)
-                throw new System.Exception("Missing Siren translation");
+            CheckSettings();
+            foreach (var key in new[] { "mermaids_siren", "mermaids_config_song_radius_desc" })
+            {
+                var value = loc.Localize("$" + key);
+                if (
+                    string.IsNullOrWhiteSpace(value)
+                    || value == "$" + key
+                    || value == "[" + key + "]"
+                )
+                    throw new System.Exception("Missing translation for " + key);
+            }
             foreach (var method in Harmony.GetAllPatchedMethods())
             {
                 if (

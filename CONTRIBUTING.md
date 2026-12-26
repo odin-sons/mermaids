@@ -30,7 +30,15 @@ The optional physics probe in `tests/probe/Probe.csproj` uses the same build pro
 
 Build Release first. This generates `.local/README-Thunderstore.md` from README.md with absolute preview URLs. The Thunderstore CLI configuration in `thunderstore.toml` uses the root README, the package icon and the compiled DLL. Check the version against the plugin attribute and project file. Verify that both trailer previews are hosted before publishing. Keep local builds, test profiles and generated configs out of version control.
 
+## Translations
+
+Keep the embedded dictionaries in `src/translations/` in sync. Use unique `mermaids_` keys without a leading dollar sign. For each setting, add a label and a description using the lowercased group and key with spaces replaced by underscores, for example `mermaids_config_song_radius` and `mermaids_config_song_radius_desc`. Keep the BepInEx identifiers stable. The English description also supplies the generated config comment.
+
+The vendored [LocalizationManager v1.3](https://github.com/blaxxun-boop/LocalizationManager/tree/1bf7659b84dc9336572ff3300b61780893de78de) uses Valheim's language change event and a Harmony delegate for the private AddWord method. The Mermaids adaptation reads only `Mermaids.<Language>.yml` from the BepInEx config directory and overlays known keys on embedded translations. ILRepack merges YamlDotNet into Mermaids.dll at build time.
+
 ## Release workflow
+
+Create a release branch such as `release/1.1.0` from `main`. Branch features from that release branch and merge them back into it. Merge the reviewed release into `main` before tagging.
 
 Pushes to branches and pull requests run CI without publishing credentials. CI runs the console tests, downloads Valheim dedicated server references through anonymous SteamCMD, verifies the BepInExPack checksum, builds Release and validates the TCLI archive. The `mermaids-release` artifact contains the installable ZIP and draft notes. Only the standard configuration is published.
 

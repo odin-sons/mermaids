@@ -39,6 +39,18 @@ All three drops roll independently. Their chances and quantities do not scale wi
 
 With passive enemies enabled, the Siren retaliates against her attacker and loses track after 30 seconds without seeing or hearing them. Rocking still affects the entire ship.
 
+### Translations
+
+Mermaids follows the language selected in Valheim. English and Russian are included in the DLL, including setting names and tooltips in Configuration Manager. The keys and comments in the generated `.cfg` stay in English.
+
+To add a language, copy the [English template](https://github.com/odin-sons/mermaids/blob/main/src/translations/English.yml) to `BepInEx/config/Mermaids.German.yml`, replacing `German` with the language name used by Valheim. Keep the keys unchanged, translate the values and restart the game. Each player can use a different file.
+
+For a partial override, include just the lines you want to change. Missing keys use the bundled translation for your language and then English. For example, this single line in `Mermaids.English.yml` renames the creature.
+
+```yaml
+mermaids_siren: "Sea Siren"
+```
+
 ### Configuration
 
 Edit the `[Siren]` section of the config file while the game or server is stopped. The same settings are available under **Mermaids → Siren** in a configuration manager.
