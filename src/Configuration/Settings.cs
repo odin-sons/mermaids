@@ -48,41 +48,18 @@ namespace Siren
         internal static void BindLogging(ConfigFile file)
         {
             const string section = "1 - Logging";
-            Logging = file.Bind(
-                section,
-                "Enabled",
-                true,
-                Describe(
-                    "Logging",
-                    "Enabled",
-                    "Enable Mermaids log messages on this client.",
-                    null,
-                    2
-                )
-            );
+            Logging = file.Bind(section, "Enabled", true, Describe("Logging", "Enabled", null, 2));
             Diagnostics = file.Bind(
                 section,
                 "Encounter diagnostics",
                 false,
-                Describe(
-                    "Logging",
-                    "Encounter diagnostics",
-                    "Log ability timing, parries, pull speeds, camera water level and fog at Info level. Disable after testing.",
-                    null,
-                    0
-                )
+                Describe("Logging", "Encounter diagnostics", null, 0)
             );
             Verbosity = file.Bind(
                 section,
                 "Log level",
                 Threshold.Info,
-                Describe(
-                    "Logging",
-                    "Log level",
-                    "Include this severity and higher. BepInEx listener filters still apply.",
-                    null,
-                    1
-                )
+                Describe("Logging", "Log level", null, 1)
             );
         }
 
@@ -145,64 +122,40 @@ namespace Siren
 
         static void BindVolumes(ConfigFile file)
         {
-            void Level(Cue cue, string key, int initial, string description)
+            void Level(Cue cue, string key, int initial)
             {
                 var entry = sync.Bind(
                     file,
                     Section,
                     Key("Audio", key),
                     initial,
-                    Describe(
-                        "Audio",
-                        key,
-                        description + " Local volume in percent. Set to 0 to mute.",
-                        new AcceptableValueRange<int>(0, 100)
-                    ),
+                    Describe("Audio", key, new AcceptableValueRange<int>(0, 100)),
                     SyncMode.AlwaysClientControlled,
                     false
                 );
                 volumes[cue] = entry;
                 entry.SettingChanged += (_, __) => VolumeRevision++;
             }
-            Level(
-                Cue.Song,
-                "Siren Song",
-                62,
-                "Attraction song at the shore and at the ship's rail."
-            );
-            Level(Cue.Hum, "Shore Humming", 21, "Quiet humming while waiting in the shallows.");
-            Level(
-                Cue.Cry,
-                "Interrupted Kiss",
-                62,
-                "Shriek when a grab is interrupted before the kiss."
-            );
+            Level(Cue.Song, "Siren Song", 62);
+            Level(Cue.Hum, "Shore Humming", 21);
+            Level(Cue.Cry, "Interrupted Kiss", 62);
             UnderwaterKiss = sync.Bind(
                 file,
                 Section,
                 Key("Audio", "Underwater Kiss"),
                 true,
-                Describe(
-                    "Audio",
-                    "Underwater Kiss",
-                    "Play the underwater mix. Disable to rotate the five original kiss sounds."
-                ),
+                Describe("Audio", "Underwater Kiss"),
                 SyncMode.AlwaysClientControlled,
                 false
             );
-            Level(Cue.Kiss, "Tidal Kiss", 65, "Poisonous underwater kiss.");
-            Level(Cue.Wail, "Leech Call", 74, "Call for reinforcements.");
-            Level(Cue.Rock, "Ship Rocking", 62, "Effort and timber creaks while rocking a ship.");
-            Level(Cue.Tail, "Tail Strike", 72, "Underwater tail sweep.");
-            Level(Cue.Dive, "Swimmer Grab", 56, "Grabbing a swimmer and pulling them underwater.");
-            Level(
-                Cue.Snatch,
-                "Sailor Snatch",
-                63,
-                "Lunging over the rail to pull a sailor overboard."
-            );
-            Level(Cue.NetCast, "Net Cast", 59, "The weighted net leaving the Siren's hands.");
-            Level(Cue.NetCatch, "Net Catch", 64, "The net closing around the target.");
+            Level(Cue.Kiss, "Tidal Kiss", 65);
+            Level(Cue.Wail, "Leech Call", 74);
+            Level(Cue.Rock, "Ship Rocking", 62);
+            Level(Cue.Tail, "Tail Strike", 72);
+            Level(Cue.Dive, "Swimmer Grab", 56);
+            Level(Cue.Snatch, "Sailor Snatch", 63);
+            Level(Cue.NetCast, "Net Cast", 59);
+            Level(Cue.NetCatch, "Net Catch", 64);
         }
 
         static ConfigSync sync;
@@ -223,29 +176,24 @@ namespace Siren
                 "General",
                 "Lock Configuration",
                 true,
-                Describe(
-                    "General",
-                    "Lock Configuration",
-                    "Only the server and its admins may edit locked settings."
-                )
+                Describe("General", "Lock Configuration")
             );
             const SyncMode policy = SyncMode.AlwaysServerControlled;
-            ConfigEntry<bool> Toggle(string group, string text, string key = "Enabled") =>
-                sync.Bind(file, Section, Key(group, key), true, Describe(group, key, text), policy);
+            ConfigEntry<bool> Toggle(string group, string key = "Enabled") =>
+                sync.Bind(file, Section, Key(group, key), true, Describe(group, key), policy);
             ConfigEntry<float> Number(
                 string group,
                 string key,
                 float value,
                 float min,
-                float max,
-                string text
+                float max
             ) =>
                 sync.Bind(
                     file,
                     Section,
                     Key(group, key),
                     value,
-                    Describe(group, key, text, new AcceptableValueRange<float>(min, max)),
+                    Describe(group, key, new AcceptableValueRange<float>(min, max)),
                     policy
                 );
 
@@ -260,13 +208,7 @@ namespace Siren
                 Section,
                 Key("Encounter", "Biomes"),
                 defaults,
-                Describe(
-                    "Encounter",
-                    "Biomes",
-                    "Natural spawn biomes. Clear all to disable. Ocean permits open water even with ShoreAmbush enabled.",
-                    null,
-                    100
-                ),
+                Describe("Encounter", "Biomes", null, 100),
                 policy
             );
             Faction = sync.Bind(
@@ -274,211 +216,55 @@ namespace Siren
                 Section,
                 Key("Encounter", "Faction"),
                 Character.Faction.Undead,
-                Describe(
-                    "Encounter",
-                    "Faction",
-                    "Valheim faction for creature relations. The Siren still hunts players. Other factions may make leeches hostile.",
-                    null,
-                    99
-                ),
+                Describe("Encounter", "Faction", null, 99),
                 policy
             );
-            Chance = Number(
-                "Encounter",
-                "ChancePercent",
-                20,
-                0,
-                100,
-                "Chance per 30 seconds in eligible waters."
-            );
-            Speed = Number(
-                "Encounter",
-                "SwimSpeed",
-                2.1f,
-                .4f,
-                5,
-                "Swimming speed in metres per second."
-            );
-            Shore = Toggle(
-                "Encounter",
-                "Wait in coastal shallows and sing before pursuing. Prefer nearby Abomination spawners and submerged altars.",
-                "ShoreAmbush"
-            );
-            Song = Toggle(
-                "Song",
-                "Enable the four-second lure on shore and at the rail. Required for ship attraction."
-            );
-            RailSong = Toggle(
-                "Song",
-                "Reach for the rail and sing to the crew at close range.",
-                "AtRail"
-            );
-            BreakGrip = Toggle(
-                "Rock",
-                "Dislodge the helmsman and loosen handholds during hard rolls.",
-                "BreakGrip"
-            );
-            ShipSong = Toggle(
-                "Song",
-                "Attract boats during shore songs and slow them during rail holds. Sails are unaffected.",
-                "ShipAttraction"
-            );
-            Drift = Number(
-                "Song",
-                "DriftSpeed",
-                .85f,
-                0,
-                2,
-                "Target lateral or stationary drift in metres per second."
-            );
-            Brake = Number(
-                "Song",
-                "Brake",
-                .45f,
-                0,
-                .8f,
-                "Maximum braking acceleration near the singer and during rail holds."
-            );
-            Net = Toggle(
-                "Net",
-                "Cast a parryable net at stalled or fleeing targets in the shallows. Slash, pierce, chop, pickaxe or lightning damage cuts the net."
-            );
-            SongRadius = Number("Song", "Radius", 18, 4, 36, "Hearing range in metres.");
-            Pull = Number(
-                "Song",
-                "PullSpeed",
-                3.9f,
-                .1f,
-                7,
-                "Maximum horizontal pull in metres per second."
-            );
-            SongDelay = Number("Song", "Cooldown", 18, 5, 120, "Seconds between songs.");
-            ShoreGrab = Toggle(
-                "Grab",
-                "Catch a nearby player while stranded on a bank and drag them toward water.",
-                "ShoreGrab"
-            );
-            Grab = Toggle("Grab", "Drag a swimmer underwater. Required for the kiss.");
-            GrabDelay = Number("Grab", "Cooldown", 4.5f, 1, 90, "Seconds after release.");
-            Resistance = Number(
-                "Grab",
-                "ResistanceSeconds",
-                1.8f,
-                .5f,
-                3.8f,
-                "Continuous effort to escape. Legacy values above 2.15 seconds scale to 60 percent, capped at 2.15."
-            );
-            Interrupt = Toggle(
-                "Grab",
-                "Play a shriek on interruption before the kiss.",
-                "InterruptShriek"
-            );
-            Kiss = Toggle("Kiss", "Kiss a submerged captive once.");
-            Turn = Toggle(
-                "Kiss",
-                "Turn the captive body toward the Siren while leaving the camera free.",
-                "LockYaw"
-            );
-            Poison = Number("Kiss", "Poison", 23, 0, 100, "Poison damage per kiss.");
-            Drain = Toggle("Kiss", "Drain oxygen or stamina on contact.", "DrainResource");
-            Oxygen = Number(
-                "Kiss",
-                "OxygenPercent",
-                18,
-                0,
-                100,
-                "Percentage of maximum air lost on contact with a supported diving mod."
-            );
-            Stamina = Number(
-                "Kiss",
-                "Stamina",
-                25,
-                0,
-                150,
-                "Stamina cost if no supported oxygen provider is available."
-            );
-            Flank = Toggle("Flank", "Circle a player after being hit and try a rear grab.");
-            FlankDuration = Number(
-                "Flank",
-                "Duration",
-                8.2f,
-                2,
-                20,
-                "Maximum pursuit time in seconds."
-            );
-            Rock = Toggle("Rock", "Push and pull an occupied ship at close range.");
-            Slip = Number(
-                "Rock",
-                "SlideSpeed",
-                2.4f,
-                0,
-                5,
-                "Maximum downhill speed for standing passengers during a strong roll."
-            );
-            RockAngle = Number(
-                "Rock",
-                "RollDegrees",
-                20,
-                3,
-                25,
-                "Target roll amplitude. The controller brakes near the limit."
-            );
-            RockDamage = Number(
-                "Rock",
-                "DamagePerCycle",
-                8,
-                0,
-                60,
-                "Blunt hull damage per full push and pull. Three cycles."
-            );
-            RockDelay = Number("Rock", "Cooldown", 26, 8, 180, "Seconds between attempts.");
-            Snatch = Toggle("Snatch", "Reach for an unbraced sailor near the gunwale.");
-            EdgeDistance = Number(
-                "Snatch",
-                "EdgeDistance",
-                .78f,
-                .15f,
-                1.25f,
-                "Maximum distance inside the hull edge in metres."
-            );
-            EdgeSpeed = Number(
-                "Snatch",
-                "PullSpeed",
-                4.2f,
-                1,
-                7,
-                "Peak horizontal pull in metres per second."
-            );
-            EdgeDelay = Number("Snatch", "Cooldown", 8, 3, 60, "Seconds between attempts.");
-            Tail = Toggle("Tail", "Sweep nearby swimmers with the tail.");
-            TailDamage = Number("Tail", "Damage", 19, 0, 100, "Blunt damage, before armor.");
-            TailForce = Number(
-                "Tail",
-                "Push",
-                12,
-                0,
-                40,
-                "Tail knockback. The native swimming impulse uses three times this value."
-            );
-            TailRange = Number(
-                "Tail",
-                "Radius",
-                Rules.TailLimit,
-                1,
-                6,
-                "Maximum sweep distance in metres. Values above 1.85 are capped at physical reach."
-            );
-            TailDelay = Number("Tail", "Cooldown", 10, 2, 90, "Seconds between sweeps.");
+            Chance = Number("Encounter", "ChancePercent", 20, 0, 100);
+            Speed = Number("Encounter", "SwimSpeed", 2.1f, .4f, 5);
+            Shore = Toggle("Encounter", "ShoreAmbush");
+            Song = Toggle("Song");
+            RailSong = Toggle("Song", "AtRail");
+            BreakGrip = Toggle("Rock", "BreakGrip");
+            ShipSong = Toggle("Song", "ShipAttraction");
+            Drift = Number("Song", "DriftSpeed", .85f, 0, 2);
+            Brake = Number("Song", "Brake", .45f, 0, .8f);
+            Net = Toggle("Net");
+            SongRadius = Number("Song", "Radius", 18, 4, 36);
+            Pull = Number("Song", "PullSpeed", 3.9f, .1f, 7);
+            SongDelay = Number("Song", "Cooldown", 18, 5, 120);
+            ShoreGrab = Toggle("Grab", "ShoreGrab");
+            Grab = Toggle("Grab");
+            GrabDelay = Number("Grab", "Cooldown", 4.5f, 1, 90);
+            Resistance = Number("Grab", "ResistanceSeconds", 1.8f, .5f, 3.8f);
+            Interrupt = Toggle("Grab", "InterruptShriek");
+            Kiss = Toggle("Kiss");
+            Turn = Toggle("Kiss", "LockYaw");
+            Poison = Number("Kiss", "Poison", 23, 0, 100);
+            Drain = Toggle("Kiss", "DrainResource");
+            Oxygen = Number("Kiss", "OxygenPercent", 18, 0, 100);
+            Stamina = Number("Kiss", "Stamina", 25, 0, 150);
+            Flank = Toggle("Flank");
+            FlankDuration = Number("Flank", "Duration", 8.2f, 2, 20);
+            Rock = Toggle("Rock");
+            Slip = Number("Rock", "SlideSpeed", 2.4f, 0, 5);
+            RockAngle = Number("Rock", "RollDegrees", 20, 3, 25);
+            RockDamage = Number("Rock", "DamagePerCycle", 8, 0, 60);
+            RockDelay = Number("Rock", "Cooldown", 26, 8, 180);
+            Snatch = Toggle("Snatch");
+            EdgeDistance = Number("Snatch", "EdgeDistance", .78f, .15f, 1.25f);
+            EdgeSpeed = Number("Snatch", "PullSpeed", 4.2f, 1, 7);
+            EdgeDelay = Number("Snatch", "Cooldown", 8, 3, 60);
+            Tail = Toggle("Tail");
+            TailDamage = Number("Tail", "Damage", 19, 0, 100);
+            TailForce = Number("Tail", "Push", 12, 0, 40);
+            TailRange = Number("Tail", "Radius", Rules.TailLimit, 1, 6);
+            TailDelay = Number("Tail", "Cooldown", 10, 2, 90);
             SummonList = sync.Bind(
                 file,
                 Section,
                 Key("Wail", "Prefabs"),
                 "Leech:3",
-                Describe(
-                    "Wail",
-                    "Prefabs",
-                    "Comma-separated Prefab:count entries, e.g. Leech:3, Serpent:1. One to twelve per type. Clear to disable calls."
-                ),
+                Describe("Wail", "Prefabs"),
                 policy
             );
             void ReadRoster() =>
@@ -488,38 +274,18 @@ namespace Siren
                 );
             ReadRoster();
             SummonList.SettingChanged += (_, __) => ReadRoster();
-            Wail = Toggle("Wail", "Call configured creatures into combat.");
-            OffensiveCall = Toggle(
-                "Wail",
-                "Call against swimmers even at full health.",
-                "OffensiveCall"
-            );
-            SpawnLeeches = Toggle(
-                "Wail",
-                "Spawn missing creature types in distant water with their normal loot and persistence.",
-                "SpawnIfMissing"
-            );
-            HealthThreshold = Number(
-                "Wail",
-                "HealthPercent",
-                35,
-                1,
-                100,
-                "Allow an emergency call at or below this health percentage."
-            );
-            CallRange = Number("Wail", "Radius", 30, 3, 60, "Creature search radius in metres.");
-            CallDelay = Number("Wail", "Cooldown", 45, 5, 240, "Seconds between calls.");
+            Wail = Toggle("Wail");
+            OffensiveCall = Toggle("Wail", "OffensiveCall");
+            SpawnLeeches = Toggle("Wail", "SpawnIfMissing");
+            HealthThreshold = Number("Wail", "HealthPercent", 35, 1, 100);
+            CallRange = Number("Wail", "Radius", 30, 3, 60);
+            CallDelay = Number("Wail", "Cooldown", 45, 5, 240);
             MaxLeeches = sync.Bind(
                 file,
                 Section,
                 Key("Wail", "MaxCreatures"),
                 4,
-                Describe(
-                    "Wail",
-                    "MaxCreatures",
-                    "Total creatures per call, including wild creatures.",
-                    new AcceptableValueRange<int>(1, 12)
-                ),
+                Describe("Wail", "MaxCreatures", new AcceptableValueRange<int>(1, 12)),
                 policy
             );
             BindVolumes(file);

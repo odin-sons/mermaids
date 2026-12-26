@@ -1,5 +1,6 @@
 using BepInEx;
 using HarmonyLib;
+using LocalizationManager;
 using UnityEngine;
 
 namespace Siren
@@ -60,11 +61,12 @@ namespace Siren
         {
             ModVersion = Info.Metadata.Version.ToString();
             ConfigMigration.ImportLegacy(Config, Log);
+            Localizer.Load();
             Settings.BindLogging(Config);
             Settings.Bind(Config, Id, Info.Metadata.Version.ToString(), Log);
             Breath.Discover();
             Camera.onPreRender += Diagnostics.BeforeRender;
-            Localization.OnLanguageChange += SirenLocalization.Refresh;
+            Localization.OnLanguageChange += Localizer.Load;
             harmony = new Harmony(Id);
             HullGuard.Install();
             harmony.PatchAll(typeof(Plugin).Assembly);
@@ -83,7 +85,7 @@ namespace Siren
         void Cleanup()
         {
             Camera.onPreRender -= Diagnostics.BeforeRender;
-            Localization.OnLanguageChange -= SirenLocalization.Refresh;
+            Localization.OnLanguageChange -= Localizer.Load;
             HullGuard.Uninstall();
             harmony?.UnpatchSelf();
             SirenItems.Cleanup();

@@ -766,6 +766,7 @@ class Tests
 
     static void Main(string[] args)
     {
+        TranslationTests.Run(Check);
         var actions =
             "Swim Dive Death Song Rock Tail Wail Wait Snatch RailSong Stunned Stranded Net Haul Swipe Evade".Split(
                 ' '
