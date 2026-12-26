@@ -161,14 +161,21 @@ mermaids_config_wail_radius_desc: "Promień wyszukiwania stworzeń w metrach."
 mermaids_config_wail_spawnifmissing: "Zew - Twórz brakujące stworzenia"
 mermaids_config_wail_spawnifmissing_desc: "Twórz stworzenia dalej w wodzie, tylko gdy w pobliżu nie ma żadnego z nich."
 
-# Game
-mermaids_drying: "Podwaja podstawową szybkość schnięcia."
-mermaids_drying_name: "Szybkie schnięcie"
-mermaids_secondwind: "Drugi oddech"
-mermaids_secondwind_desc: "Drugi oddech przywraca 35 punktów wytrzymałości, gdy jesteś mokry."
+# Creature
 mermaids_siren: "Syrena"
-mermaids_sirennecklace: "Naszyjnik syreny"
-mermaids_sirennecklace_desc: "Turkusowy wisiorek na sznurze złotych koralików."
+
+# Items
 mermaids_trophysirentail: "Ogon syreny"
 mermaids_trophysirentail_desc: "Trofeum syreny do umieszczenia na stojaku na przedmioty."
 mermaids_trophysirentail_lore: "Powiadają, że śpiew syreny odbierał żeglarzom rozum. Skakali za burtę, przysięgając, że pod falami widzą światła rodzinnego domu."
+mermaids_sirennecklace: "Naszyjnik syreny"
+mermaids_sirennecklace_desc: "Turkusowy wisiorek na sznurze złotych koralików."
+
+# Status effects
+mermaids_drying_name: "Szybkie schnięcie"
+mermaids_drying: "Podwaja podstawową szybkość schnięcia."
+mermaids_secondwind: "Drugi oddech"
+mermaids_secondwind_desc: "Drugi oddech przywraca 35 punktów wytrzymałości, gdy jesteś mokry."
+
+# Connection errors
+mermaids_requires_ccs: "Na tym serwerze Mermaids wymaga dodatku ConditionalConfigSync. Zainstaluj go lub włącz i uruchom Valheim ponownie."

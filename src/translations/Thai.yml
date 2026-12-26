@@ -161,14 +161,21 @@ mermaids_config_wail_radius_desc: "รัศมีค้นหาสิ่งม
 mermaids_config_wail_spawnifmissing: "เสียงร้อง - สร้างสิ่งมีชีวิตที่ขาด"
 mermaids_config_wail_spawnifmissing_desc: "ให้เกิดในน้ำไกลออกไปเมื่อไม่มีตัวแบบเดียวกันอยู่ใกล้ ๆ เท่านั้น"
 
-# Game
-mermaids_drying: "เพิ่มอัตราการแห้งพื้นฐานเป็นสองเท่า"
-mermaids_drying_name: "แห้งเร็ว"
-mermaids_secondwind: "ฮึดอีกครั้ง"
-mermaids_secondwind_desc: "ฮึดอีกครั้งฟื้นฟูพละกำลัง 35 หน่วยขณะตัวเปียก"
+# Creature
 mermaids_siren: "ไซเรน"
-mermaids_sirennecklace: "สร้อยคอไซเรน"
-mermaids_sirennecklace_desc: "จี้สีเขียวอมฟ้าบนสายลูกปัดทองคำ"
+
+# Items
 mermaids_trophysirentail: "หางไซเรน"
 mermaids_trophysirentail_desc: "ถ้วยรางวัลจากไซเรนสำหรับวางบนแท่นแสดงสิ่งของ"
 mermaids_trophysirentail_lore: "เล่ากันว่าเสียงเพลงของไซเรนทำให้ชาวเรือเสียสติ พวกเขากระโดดลงทะเล พลางสาบานว่าเห็นแสงไฟจากบ้านเกิดใต้เกลียวคลื่น"
+mermaids_sirennecklace: "สร้อยคอไซเรน"
+mermaids_sirennecklace_desc: "จี้สีเขียวอมฟ้าบนสายลูกปัดทองคำ"
+
+# Status effects
+mermaids_drying_name: "แห้งเร็ว"
+mermaids_drying: "เพิ่มอัตราการแห้งพื้นฐานเป็นสองเท่า"
+mermaids_secondwind: "ฮึดอีกครั้ง"
+mermaids_secondwind_desc: "ฮึดอีกครั้งฟื้นฟูพละกำลัง 35 หน่วยขณะตัวเปียก"
+
+# Connection errors
+mermaids_requires_ccs: "เซิร์ฟเวอร์นี้ต้องใช้ ConditionalConfigSync สำหรับ Mermaids โปรดติดตั้งหรือเปิดใช้งานแล้วเริ่ม Valheim ใหม่"

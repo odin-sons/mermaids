@@ -117,9 +117,24 @@ To restrict encounters to the open sea, set `Encounter - Biomes = Ocean`. Biome 
 
 A completed kiss poisons the player and drains 25 stamina or 18% of maximum breath with a supported diving mod. Set `Kiss - DrainResource = false` to disable the resource cost.
 
+### Server settings
+
+Mermaids includes [ServerSync](https://github.com/blaxxun-boop/ServerSync). No separate installation is needed. Active [ConditionalConfigSync](https://github.com/shudnal/ConditionalConfigSync) (CCS 1.0.10+) takes priority. We recommend CCS for Hexium modpacks that support it.
+
+To disable Siren song for everyone, edit the server config and restart.
+
+```ini
+[General]
+Lock Configuration = true
+
+[Siren]
+Song - Enabled = false
+```
+
+Clients follow the server on each connection. A client with CCS can join a ServerSync server without disabling CCS or restarting Valheim. A CCS server requires CCS on every client. Leaving restores local gameplay settings. Audio, language and diagnostics stay local throughout.
+
 ### Optional integrations
 
-- [ConditionalConfigSync](https://github.com/shudnal/ConditionalConfigSync) (shudnal) lets the server control gameplay settings. Install it on the server and every client and keep **Lock Configuration** enabled. Without it, match gameplay settings manually.
 - Use [BetterDiving](https://github.com/humansandbag/Valheim-Better-Diving-Mod) (HumanSandbag, MainStreetGaming), **VBDiving** (VitByr) or **SwimmingReworked** (Dzk) for oxygen loss during the Siren's kiss. Without a diving mod, the kiss drains stamina.
 
 ### Removal
@@ -192,9 +207,16 @@ The author uses **fogrew** on all social platforms. For detailed logs, set `Log 
 
 Если сирена успевает поцеловать игрока, она отравляет его и отнимает 25 единиц выносливости или 18% максимального запаса воздуха при наличии совместимого мода. Параметр `Kiss - DrainResource = false` отключает расход выносливости и воздуха.
 
+### Настройки сервера
+
+ServerSync встроен в Mermaids. Если на сервере и у всех игроков активен [ConditionalConfigSync](https://github.com/shudnal/ConditionalConfigSync) (CCS 1.0.10+), он получает приоритет. Для сборок Hexium рекомендуем CCS, если он доступен.
+
+Чтобы отключить пение сирен для всех, в файле сервера задайте `Lock Configuration = true` в разделе `[General]` и `Song - Enabled = false` в разделе `[Siren]`. Перезапустите сервер. Звук, язык и диагностика остаются локальными.
+
+Клиент выбирает механизм сервера при каждом подключении. С установленным CCS можно заходить на серверы с ServerSync без отключения CCS и перезапуска Valheim. Для входа на сервер с CCS он нужен и на клиенте. После выхода восстанавливаются локальные игровые настройки.
+
 ### Совместимость с другими модами
 
-- [ConditionalConfigSync](https://github.com/shudnal/ConditionalConfigSync) (shudnal) позволяет управлять игровыми настройками с сервера. Установите его на сервере и у всех игроков и оставьте **Lock Configuration** включённым. Без него настройки нужно согласовать вручную.
 - С одним из модов [BetterDiving](https://github.com/humansandbag/Valheim-Better-Diving-Mod) (HumanSandbag, MainStreetGaming), **VBDiving** (VitByr) или **SwimmingReworked** (Dzk) поцелуй сирены расходует кислород. Без мода на погружение расходуется выносливость.
 
 ### Удаление

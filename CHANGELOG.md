@@ -10,6 +10,8 @@ Mermaids now supports 24 languages, custom translations and a wider range of tai
 
 ### Added
 
+- ✨ **Server settings** Built-in ServerSync syncs gameplay by default. Active ConditionalConfigSync takes priority.
+- ✨ **Connection checks** Clients with CCS can also join ServerSync servers without restarting Valheim.
 - ✨ **22 new translations** In-game text and Configuration Manager now support 24 languages.
 - ✨ **Custom translations** Add or override text in `BepInEx/config/Mermaids.<Language>.yml`.
 

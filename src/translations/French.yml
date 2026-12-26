@@ -161,14 +161,21 @@ mermaids_config_wail_radius_desc: "Rayon de recherche des créatures en mètres.
 mermaids_config_wail_spawnifmissing: "Appel - Faire apparaître les créatures manquantes"
 mermaids_config_wail_spawnifmissing_desc: "Faire apparaître les créatures au large si aucune de la même espèce n’est à proximité."
 
-# Game
-mermaids_drying: "Double votre vitesse de séchage de base."
-mermaids_drying_name: "Séchage rapide"
-mermaids_secondwind: "Second souffle"
-mermaids_secondwind_desc: "Second souffle vous rend 35 points d’endurance lorsque vous êtes mouillé."
+# Creature
 mermaids_siren: "Sirène"
-mermaids_sirennecklace: "Collier de sirène"
-mermaids_sirennecklace_desc: "Un pendentif turquoise sur un fil de perles d’or."
+
+# Items
 mermaids_trophysirentail: "Queue de sirène"
 mermaids_trophysirentail_desc: "Un trophée de sirène à exposer sur un support à objets."
 mermaids_trophysirentail_lore: "On dit que le chant de la sirène rendait les marins fous. Ils se jetaient par-dessus bord en jurant voir sous les vagues les lumières de leur foyer."
+mermaids_sirennecklace: "Collier de sirène"
+mermaids_sirennecklace_desc: "Un pendentif turquoise sur un fil de perles d’or."
+
+# Status effects
+mermaids_drying_name: "Séchage rapide"
+mermaids_drying: "Double votre vitesse de séchage de base."
+mermaids_secondwind: "Second souffle"
+mermaids_secondwind_desc: "Second souffle vous rend 35 points d’endurance lorsque vous êtes mouillé."
+
+# Connection errors
+mermaids_requires_ccs: "Sur ce serveur, Mermaids nécessite ConditionalConfigSync. Installez-le ou activez-le, puis redémarrez Valheim."

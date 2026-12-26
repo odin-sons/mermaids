@@ -161,14 +161,21 @@ mermaids_config_wail_radius_desc: "생물 탐색 반경(m)입니다."
 mermaids_config_wail_spawnifmissing: "울음소리 - 부족한 생물 생성"
 mermaids_config_wail_spawnifmissing_desc: "근처에 같은 생물이 없을 때만 먼 물속에 생성합니다."
 
-# Game
-mermaids_drying: "기본 건조 속도가 두 배가 됩니다."
-mermaids_drying_name: "빠른 건조"
-mermaids_secondwind: "두 번째 숨결"
-mermaids_secondwind_desc: "젖은 상태에서 두 번째 숨결이 기력을 35 회복합니다."
+# Creature
 mermaids_siren: "세이렌"
-mermaids_sirennecklace: "세이렌의 목걸이"
-mermaids_sirennecklace_desc: "금구슬을 꿴 줄에 달린 청록색 펜던트."
+
+# Items
 mermaids_trophysirentail: "세이렌의 꼬리"
 mermaids_trophysirentail_desc: "아이템 거치대에 전시할 수 있는 세이렌 전리품입니다."
 mermaids_trophysirentail_lore: "세이렌의 노래는 뱃사람들을 미치게 했다지. 그들은 파도 아래 고향 집 등불이 보인다고 맹세하며 바다로 뛰어들었다네."
+mermaids_sirennecklace: "세이렌의 목걸이"
+mermaids_sirennecklace_desc: "금구슬을 꿴 줄에 달린 청록색 펜던트."
+
+# Status effects
+mermaids_drying_name: "빠른 건조"
+mermaids_drying: "기본 건조 속도가 두 배가 됩니다."
+mermaids_secondwind: "두 번째 숨결"
+mermaids_secondwind_desc: "젖은 상태에서 두 번째 숨결이 기력을 35 회복합니다."
+
+# Connection errors
+mermaids_requires_ccs: "이 서버에서 Mermaids를 사용하려면 ConditionalConfigSync가 필요합니다. 설치하거나 활성화한 후 Valheim을 다시 시작하세요."

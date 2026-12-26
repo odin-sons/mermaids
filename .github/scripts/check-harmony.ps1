@@ -20,6 +20,8 @@ try {
         }
     }
     foreach ($type in $mod.MainModule.Types) {
+        # ServerSync owns its patches and uses named Harmony arguments.
+        if ($type.Namespace -eq 'ServerSync') { continue }
         foreach ($patch in $type.Methods) {
             foreach ($attr in $patch.CustomAttributes) {
                 if ($attr.AttributeType.FullName -ne 'HarmonyLib.HarmonyPatch') { continue }

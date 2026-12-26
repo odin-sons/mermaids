@@ -161,14 +161,21 @@ mermaids_config_wail_radius_desc: "Søkeradius for skapninger (m)."
 mermaids_config_wail_spawnifmissing: "Rop - Opprett manglende skapninger"
 mermaids_config_wail_spawnifmissing_desc: "La skapninger dukke opp lenger ute i vannet bare hvis ingen av samme slag er i nærheten."
 
-# Game
-mermaids_drying: "Dobler den vanlige tørkehastigheten din."
-mermaids_drying_name: "Hurtigtørking"
-mermaids_secondwind: "Nye krefter"
-mermaids_secondwind_desc: "Nye krefter gir tilbake 35 utholdenhet når du er våt."
+# Creature
 mermaids_siren: "Sirene"
-mermaids_sirennecklace: "Sirenens halskjede"
-mermaids_sirennecklace_desc: "Et turkist anheng på en snor med gylne perler."
+
+# Items
 mermaids_trophysirentail: "Sirenehale"
 mermaids_trophysirentail_desc: "Et sirenetrofé til et gjenstandsstativ."
 mermaids_trophysirentail_lore: "Det sies at sirenens sang drev sjøfolk fra vettet. De kastet seg over bord og sverget på at de så lysene hjemmefra under bølgene."
+mermaids_sirennecklace: "Sirenens halskjede"
+mermaids_sirennecklace_desc: "Et turkist anheng på en snor med gylne perler."
+
+# Status effects
+mermaids_drying_name: "Hurtigtørking"
+mermaids_drying: "Dobler den vanlige tørkehastigheten din."
+mermaids_secondwind: "Nye krefter"
+mermaids_secondwind_desc: "Nye krefter gir tilbake 35 utholdenhet når du er våt."
+
+# Connection errors
+mermaids_requires_ccs: "Mermaids krever ConditionalConfigSync på denne serveren. Installer eller aktiver det og start Valheim på nytt."

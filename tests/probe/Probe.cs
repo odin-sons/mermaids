@@ -22,6 +22,7 @@ public class Probe : BaseUnityPlugin
         foreach (var entry in config.Select(pair => pair.Value))
         {
             var tag = entry.Description.Tags.Single(t =>
+                t.GetType().DeclaringType?.FullName == "Siren.Settings" &&
                 t.GetType().Name == "ConfigurationManagerAttributes"
             );
             foreach (var property in new[] { "Category", "DispName", "Description" })
@@ -67,6 +68,13 @@ public class Probe : BaseUnityPlugin
             }
             VersionProbe.Verify();
             Logger.LogInfo("Mermaids version exchange passed");
+            var expected = System.Environment.GetEnvironmentVariable("MERMAIDS_PROBE_PROVIDER");
+            if (!string.IsNullOrEmpty(expected))
+            {
+                SettingsProbe.Verify(expected);
+                Logger.LogInfo("Settings probe passed for " + expected);
+                yield break;
+            }
             Sample();
         }
         catch (System.Exception e)

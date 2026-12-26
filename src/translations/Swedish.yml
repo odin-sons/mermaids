@@ -161,14 +161,21 @@ mermaids_config_wail_radius_desc: "Sökradie för varelser i meter."
 mermaids_config_wail_spawnifmissing: "Nödrop - Skapa saknade varelser"
 mermaids_config_wail_spawnifmissing_desc: "Skapa varelser längre ut i vattnet bara om inga av samma sort finns i närheten."
 
-# Game
-mermaids_drying: "Fördubblar din normala torkhastighet."
-mermaids_drying_name: "Snabbtorkning"
-mermaids_secondwind: "Nya krafter"
-mermaids_secondwind_desc: "Nya krafter återställer 35 uthållighet när du är våt."
+# Creature
 mermaids_siren: "Siren"
-mermaids_sirennecklace: "Sirenens halsband"
-mermaids_sirennecklace_desc: "Ett turkost hänge på en tråd med gyllene pärlor."
+
+# Items
 mermaids_trophysirentail: "Sirenstjärt"
 mermaids_trophysirentail_desc: "En sirentrofé att visa upp på ett föremålsställ."
 mermaids_trophysirentail_lore: "Det sägs att sirenens sång drev sjömän till vansinne. De kastade sig över bord och svor att de såg ljusen hemifrån under vågorna."
+mermaids_sirennecklace: "Sirenens halsband"
+mermaids_sirennecklace_desc: "Ett turkost hänge på en tråd med gyllene pärlor."
+
+# Status effects
+mermaids_drying_name: "Snabbtorkning"
+mermaids_drying: "Fördubblar din normala torkhastighet."
+mermaids_secondwind: "Nya krafter"
+mermaids_secondwind_desc: "Nya krafter återställer 35 uthållighet när du är våt."
+
+# Connection errors
+mermaids_requires_ccs: "Mermaids kräver ConditionalConfigSync på den här servern. Installera eller aktivera det och starta om Valheim."

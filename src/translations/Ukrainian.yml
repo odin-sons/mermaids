@@ -161,14 +161,21 @@ mermaids_config_wail_radius_desc: "Радіус пошуку істот у ме�
 mermaids_config_wail_spawnifmissing: "Поклик - Створювати істот, яких бракує"
 mermaids_config_wail_spawnifmissing_desc: "Створювати істот у воді віддалік, лише якщо таких немає поруч."
 
-# Game
-mermaids_drying: "Подвоює базову швидкість висихання."
-mermaids_drying_name: "Швидке висихання"
-mermaids_secondwind: "Друге дихання"
-mermaids_secondwind_desc: "Друге дихання відновлює 35 одиниць витривалості, коли на вас діє ефект «Мокрий»."
+# Creature
 mermaids_siren: "Сирена"
-mermaids_sirennecklace: "Намисто сирени"
-mermaids_sirennecklace_desc: "Бірюзовий кулон на низці золотих намистин."
+
+# Items
 mermaids_trophysirentail: "Хвіст сирени"
 mermaids_trophysirentail_desc: "Трофей сирени для розміщення на підставці для предметів."
 mermaids_trophysirentail_lore: "Кажуть, від співу сирени моряки втрачали розум. Вони кидалися за борт і клялися, що бачили під хвилями вогні рідної домівки."
+mermaids_sirennecklace: "Намисто сирени"
+mermaids_sirennecklace_desc: "Бірюзовий кулон на низці золотих намистин."
+
+# Status effects
+mermaids_drying_name: "Швидке висихання"
+mermaids_drying: "Подвоює базову швидкість висихання."
+mermaids_secondwind: "Друге дихання"
+mermaids_secondwind_desc: "Друге дихання відновлює 35 одиниць витривалості, коли на вас діє ефект «Мокрий»."
+
+# Connection errors
+mermaids_requires_ccs: "Для Mermaids на цьому сервері потрібен ConditionalConfigSync. Установіть або ввімкніть його й перезапустіть Valheim."

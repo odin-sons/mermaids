@@ -161,14 +161,21 @@ mermaids_config_wail_radius_desc: "Okruh hledání tvorů (m)."
 mermaids_config_wail_spawnifmissing: "Volání - Vytvořit chybějící tvory"
 mermaids_config_wail_spawnifmissing_desc: "Vytvořit tvory dál ve vodě, jen pokud žádní takoví nejsou poblíž."
 
-# Game
-mermaids_drying: "Zdvojnásobí základní rychlost schnutí."
-mermaids_drying_name: "Rychlé schnutí"
-mermaids_secondwind: "Druhý dech"
-mermaids_secondwind_desc: "Druhý dech obnoví 35 bodů výdrže, když jsi mokrý."
+# Creature
 mermaids_siren: "Siréna"
-mermaids_sirennecklace: "Náhrdelník sirény"
-mermaids_sirennecklace_desc: "Tyrkysový přívěsek na šňůrce zlatých korálků."
+
+# Items
 mermaids_trophysirentail: "Ocas sirény"
 mermaids_trophysirentail_desc: "Trofej sirény na stojan na předměty."
 mermaids_trophysirentail_lore: "Říká se, že zpěv sirény připravil námořníky o rozum. Přísahali, že pod vlnami vidí světla domova, a skákali přes palubu."
+mermaids_sirennecklace: "Náhrdelník sirény"
+mermaids_sirennecklace_desc: "Tyrkysový přívěsek na šňůrce zlatých korálků."
+
+# Status effects
+mermaids_drying_name: "Rychlé schnutí"
+mermaids_drying: "Zdvojnásobí základní rychlost schnutí."
+mermaids_secondwind: "Druhý dech"
+mermaids_secondwind_desc: "Druhý dech obnoví 35 bodů výdrže, když jsi mokrý."
+
+# Connection errors
+mermaids_requires_ccs: "Mermaids na tomto serveru vyžaduje ConditionalConfigSync. Nainstalujte jej nebo povolte a restartujte Valheim."

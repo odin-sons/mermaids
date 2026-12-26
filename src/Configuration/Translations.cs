@@ -26,6 +26,7 @@ namespace Siren
             readonly string category;
             readonly string token;
             public int? Order { get; }
+            public bool? ReadOnly { get; set; }
 
             public ConfigurationManagerAttributes(string group, string token, int? order)
             {

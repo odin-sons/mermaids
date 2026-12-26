@@ -161,14 +161,21 @@ mermaids_config_wail_radius_desc: "Raggio di ricerca delle creature (m)."
 mermaids_config_wail_spawnifmissing: "Richiamo - Genera creature mancanti"
 mermaids_config_wail_spawnifmissing_desc: "Genera creature al largo solo se non ce ne sono di simili nelle vicinanze."
 
-# Game
-mermaids_drying: "Raddoppia la velocità di asciugatura di base."
-mermaids_drying_name: "Asciugatura rapida"
-mermaids_secondwind: "Secondo fiato"
-mermaids_secondwind_desc: "Secondo fiato ripristina 35 punti vigore quando sei bagnato."
+# Creature
 mermaids_siren: "Sirena"
-mermaids_sirennecklace: "Collana della sirena"
-mermaids_sirennecklace_desc: "Un ciondolo turchese su un filo di perle d’oro."
+
+# Items
 mermaids_trophysirentail: "Coda di sirena"
 mermaids_trophysirentail_desc: "Un trofeo di sirena da esporre su un supporto per oggetti."
 mermaids_trophysirentail_lore: "Si dice che il canto della sirena facesse impazzire i marinai. Si gettavano in mare giurando di vedere sotto le onde le luci di casa."
+mermaids_sirennecklace: "Collana della sirena"
+mermaids_sirennecklace_desc: "Un ciondolo turchese su un filo di perle d’oro."
+
+# Status effects
+mermaids_drying_name: "Asciugatura rapida"
+mermaids_drying: "Raddoppia la velocità di asciugatura di base."
+mermaids_secondwind: "Secondo fiato"
+mermaids_secondwind_desc: "Secondo fiato ripristina 35 punti vigore quando sei bagnato."
+
+# Connection errors
+mermaids_requires_ccs: "Su questo server Mermaids richiede ConditionalConfigSync. Installalo o attivalo e riavvia Valheim."

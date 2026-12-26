@@ -161,14 +161,21 @@ mermaids_config_wail_radius_desc: "Creature search radius in metres."
 mermaids_config_wail_spawnifmissing: "Wail - Spawn missing creatures"
 mermaids_config_wail_spawnifmissing_desc: "Spawn creatures farther out in the water only if none of their kind are nearby."
 
-# Game
-mermaids_drying: "Doubles your base drying rate."
-mermaids_drying_name: "Quick Drying"
-mermaids_secondwind: "Second Wind"
-mermaids_secondwind_desc: "Second Wind restores 35 stamina while Wet."
+# Creature
 mermaids_siren: "Siren"
-mermaids_sirennecklace: "Siren Necklace"
-mermaids_sirennecklace_desc: "A turquoise pendant on a strand of gold beads."
+
+# Items
 mermaids_trophysirentail: "Siren Tail"
 mermaids_trophysirentail_desc: "A Siren trophy for an item stand."
 mermaids_trophysirentail_lore: "They say the Siren’s song drove sailors mad. They leapt overboard, swearing they saw the lights of home beneath the waves."
+mermaids_sirennecklace: "Siren Necklace"
+mermaids_sirennecklace_desc: "A turquoise pendant on a strand of gold beads."
+
+# Status effects
+mermaids_drying_name: "Quick Drying"
+mermaids_drying: "Doubles your base drying rate."
+mermaids_secondwind: "Second Wind"
+mermaids_secondwind_desc: "Second Wind restores 35 stamina while Wet."
+
+# Connection errors
+mermaids_requires_ccs: "Mermaids requires ConditionalConfigSync on this server. Install or enable it and restart Valheim."
