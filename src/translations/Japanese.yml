@@ -161,15 +161,21 @@ mermaids_config_wail_radius_desc: "生物の探索半径（m）。"
 mermaids_config_wail_spawnifmissing: "呼び声 - 不足する生物を出現させる"
 mermaids_config_wail_spawnifmissing_desc: "近くに同じ生物がいない場合のみ沖に出現させる。"
 
-# Game
-mermaids_drying: "基本の乾燥速度が2倍になる。"
-mermaids_drying_name: "速乾"
-mermaids_requires_ccs: "このサーバーで Mermaids を使うには ConditionalConfigSync が必要です。インストールまたは有効化してから Valheim を再起動してください。"
-mermaids_secondwind: "息を吹き返す"
-mermaids_secondwind_desc: "濡れているときに「息を吹き返す」でスタミナが35回復する。"
+# Creature
 mermaids_siren: "セイレーン"
-mermaids_sirennecklace: "セイレーンの首飾り"
-mermaids_sirennecklace_desc: "金の玉を連ねた紐に下がるトルコ石のペンダント。"
+
+# Items
 mermaids_trophysirentail: "セイレーンの尾"
 mermaids_trophysirentail_desc: "アイテムスタンドに飾れるセイレーンのトロフィー。"
 mermaids_trophysirentail_lore: "セイレーンの歌は船乗りを狂わせるという。波の下に故郷の灯が見えると言い張って、彼らは海へ身を投げた。"
+mermaids_sirennecklace: "セイレーンの首飾り"
+mermaids_sirennecklace_desc: "金の玉を連ねた紐に下がるトルコ石のペンダント。"
+
+# Status effects
+mermaids_drying_name: "速乾"
+mermaids_drying: "基本の乾燥速度が2倍になる。"
+mermaids_secondwind: "息を吹き返す"
+mermaids_secondwind_desc: "濡れているときに「息を吹き返す」でスタミナが35回復する。"
+
+# Connection errors
+mermaids_requires_ccs: "このサーバーで Mermaids を使うには ConditionalConfigSync が必要です。インストールまたは有効化してから Valheim を再起動してください。"

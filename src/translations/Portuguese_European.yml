@@ -161,15 +161,21 @@ mermaids_config_wail_radius_desc: "Raio de procura de criaturas em metros."
 mermaids_config_wail_spawnifmissing: "Apelo - Gerar criaturas em falta"
 mermaids_config_wail_spawnifmissing_desc: "Gerar criaturas ao largo só se não houver nenhuma da mesma espécie por perto."
 
-# Game
-mermaids_drying: "Duplica a velocidade base a que secas."
-mermaids_drying_name: "Secagem rápida"
-mermaids_requires_ccs: "Neste servidor, o Mermaids requer o ConditionalConfigSync. Instala ou ativa o mod e reinicia o Valheim."
-mermaids_secondwind: "Novo fôlego"
-mermaids_secondwind_desc: "Novo fôlego recupera 35 pontos de resistência quando estás molhado."
+# Creature
 mermaids_siren: "Sereia"
-mermaids_sirennecklace: "Colar de sereia"
-mermaids_sirennecklace_desc: "Um pendente turquesa num fio de contas de ouro."
+
+# Items
 mermaids_trophysirentail: "Cauda de sereia"
 mermaids_trophysirentail_desc: "Um troféu de sereia para expor num suporte de objetos."
 mermaids_trophysirentail_lore: "Diz-se que o canto da sereia enlouquecia os marinheiros. Atiravam-se borda fora, jurando ver sob as ondas as luzes de casa."
+mermaids_sirennecklace: "Colar de sereia"
+mermaids_sirennecklace_desc: "Um pendente turquesa num fio de contas de ouro."
+
+# Status effects
+mermaids_drying_name: "Secagem rápida"
+mermaids_drying: "Duplica a velocidade base a que secas."
+mermaids_secondwind: "Novo fôlego"
+mermaids_secondwind_desc: "Novo fôlego recupera 35 pontos de resistência quando estás molhado."
+
+# Connection errors
+mermaids_requires_ccs: "Neste servidor, o Mermaids requer o ConditionalConfigSync. Instala ou ativa o mod e reinicia o Valheim."

@@ -161,15 +161,21 @@ mermaids_config_wail_radius_desc: "Радиус поиска существ в �
 mermaids_config_wail_spawnifmissing: "Призыв - Создавать недостающих существ"
 mermaids_config_wail_spawnifmissing_desc: "Создавать существ в воде поодаль, только если таких нет рядом."
 
-# Game
-mermaids_drying: "Удваивает базовую скорость высыхания."
-mermaids_drying_name: "Быстрое высыхание"
-mermaids_requires_ccs: "Для Mermaids на этом сервере нужен ConditionalConfigSync. Установите или включите его и перезапустите Valheim."
-mermaids_secondwind: "Второе дыхание"
-mermaids_secondwind_desc: "Второе дыхание восстанавливает 35 выносливости в состоянии «Мокрый»."
+# Creature
 mermaids_siren: "Сирена"
-mermaids_sirennecklace: "Ожерелье сирены"
-mermaids_sirennecklace_desc: "Бирюзовая подвеска на нити золотых бусин."
+
+# Items
 mermaids_trophysirentail: "Хвост сирены"
 mermaids_trophysirentail_desc: "Трофей для размещения на стойке."
 mermaids_trophysirentail_lore: "Говорят, от песен сирены моряки теряли рассудок. Они клялись, что видят под волнами огни родного дома, и бросались за борт."
+mermaids_sirennecklace: "Ожерелье сирены"
+mermaids_sirennecklace_desc: "Бирюзовая подвеска на нити золотых бусин."
+
+# Status effects
+mermaids_drying_name: "Быстрое высыхание"
+mermaids_drying: "Удваивает базовую скорость высыхания."
+mermaids_secondwind: "Второе дыхание"
+mermaids_secondwind_desc: "Второе дыхание восстанавливает 35 выносливости в состоянии «Мокрый»."
+
+# Connection errors
+mermaids_requires_ccs: "Для Mermaids на этом сервере нужен ConditionalConfigSync. Установите или включите его и перезапустите Valheim."

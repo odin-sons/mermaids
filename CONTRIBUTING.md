@@ -30,7 +30,19 @@ The optional physics probe in `tests/probe/Probe.csproj` uses the same build pro
 
 Build Release first. This generates `.local/README-Thunderstore.md` from README.md with absolute preview URLs. The Thunderstore CLI configuration in `thunderstore.toml` uses the root README, the package icon and the compiled DLL. Check the version against the plugin attribute and project file. Verify that both trailer previews are hosted before publishing. Keep local builds, test profiles and generated configs out of version control.
 
+### Bundled source
+
+Keep the original licenses with the source in `src/third-party/`. Include only required notices in the release ZIP. Review the license when adding or updating a component.
+
+| Component | Upstream | License |
+| --- | --- | --- |
+| LocalizationManager | [blaxxun-boop](https://github.com/blaxxun-boop/LocalizationManager) | [MIT-0](src/third-party/LocalizationManager/LICENSE.txt) |
+| ServerSync | [blaxxun-boop](https://github.com/blaxxun-boop/ServerSync) | [MIT-0](src/third-party/ServerSync/LICENSE.txt) |
+| ConditionalConfigSync adapter | [shudnal](https://github.com/shudnal/ConditionalConfigSync) | [Unlicense](src/third-party/ConditionalConfigSync/LICENSE.txt) |
+
 ## Translations
+
+Group player-facing strings by purpose. Keep names, descriptions and lore together in the same order across languages.
 
 Keep the embedded dictionaries in `src/translations/` in sync. Use unique `mermaids_` keys without a leading dollar sign. For each setting, add a label and a description using the lowercased group and key with spaces replaced by underscores, for example `mermaids_config_song_radius` and `mermaids_config_song_radius_desc`. Keep the BepInEx identifiers stable. The English description also supplies the generated config comment.
 

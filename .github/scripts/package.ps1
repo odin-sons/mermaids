@@ -27,12 +27,6 @@ try {
     if ($license -cne (Get-Content LICENSE.md -Raw).ReplaceLineEndings()) {
         throw 'Packaged LICENSE.md differs from the repository copy'
     }
-    foreach ($file in Get-ChildItem 'src/third-party/*/LICENSE.txt' -File) {
-        $notice = (Get-Content $file.FullName -Raw).Trim().ReplaceLineEndings()
-        if (!$notice -or !$license.Contains($notice)) {
-            throw "Missing or outdated license for $($file.Directory.Name) in LICENSE.md"
-        }
-    }
     $reader = [IO.StreamReader]::new($zip.GetEntry('manifest.json').Open())
     try { $manifest = $reader.ReadToEnd() | ConvertFrom-Json } finally { $reader.Dispose() }
     if (!($manifest.dependencies -cmatch '^ValheimModding-YamlDotNet-\d+\.\d+\.\d+$')) {

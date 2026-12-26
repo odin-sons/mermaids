@@ -161,15 +161,21 @@ mermaids_config_wail_radius_desc: "Radio de búsqueda de criaturas en metros."
 mermaids_config_wail_spawnifmissing: "Lamento - Generar criaturas ausentes"
 mermaids_config_wail_spawnifmissing_desc: "Generar criaturas mar adentro solo si no hay ninguna de la misma especie cerca."
 
-# Game
-mermaids_drying: "Duplica tu velocidad básica de secado."
-mermaids_drying_name: "Secado rápido"
-mermaids_requires_ccs: "Mermaids requiere ConditionalConfigSync en este servidor. Instálalo o actívalo y reinicia Valheim."
-mermaids_secondwind: "Segundo aliento"
-mermaids_secondwind_desc: "Segundo aliento recupera 35 puntos de aguante cuando estás mojado."
+# Creature
 mermaids_siren: "Sirena"
-mermaids_sirennecklace: "Collar de sirena"
-mermaids_sirennecklace_desc: "Un colgante turquesa en un hilo de cuentas de oro."
+
+# Items
 mermaids_trophysirentail: "Cola de sirena"
 mermaids_trophysirentail_desc: "Trofeo de sirena para colocar en un soporte de objetos."
 mermaids_trophysirentail_lore: "Dicen que el canto de la sirena enloquecía a los marineros. Se lanzaban por la borda jurando que veían las luces de su hogar bajo las olas."
+mermaids_sirennecklace: "Collar de sirena"
+mermaids_sirennecklace_desc: "Un colgante turquesa en un hilo de cuentas de oro."
+
+# Status effects
+mermaids_drying_name: "Secado rápido"
+mermaids_drying: "Duplica tu velocidad básica de secado."
+mermaids_secondwind: "Segundo aliento"
+mermaids_secondwind_desc: "Segundo aliento recupera 35 puntos de aguante cuando estás mojado."
+
+# Connection errors
+mermaids_requires_ccs: "Mermaids requiere ConditionalConfigSync en este servidor. Instálalo o actívalo y reinicia Valheim."

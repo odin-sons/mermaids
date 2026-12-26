@@ -161,15 +161,21 @@ mermaids_config_wail_radius_desc: "Yaratık arama yarıçapı (m)."
 mermaids_config_wail_spawnifmissing: "Çığlık - Eksik yaratıkları oluştur"
 mermaids_config_wail_spawnifmissing_desc: "Yalnızca yakında aynı türden yoksa açıkta yaratık oluşturur."
 
-# Game
-mermaids_drying: "Temel kuruma hızını ikiye katlar."
-mermaids_drying_name: "Hızlı kuruma"
-mermaids_requires_ccs: "Bu sunucuda Mermaids için ConditionalConfigSync gerekiyor. Modu yükleyin veya etkinleştirin ve Valheim'ı yeniden başlatın."
-mermaids_secondwind: "İkinci nefes"
-mermaids_secondwind_desc: "İkinci nefes ıslakken 35 dayanıklılık yeniler."
+# Creature
 mermaids_siren: "Siren"
-mermaids_sirennecklace: "Siren kolyesi"
-mermaids_sirennecklace_desc: "Altın boncuklara dizilmiş turkuaz bir kolye ucu."
+
+# Items
 mermaids_trophysirentail: "Siren kuyruğu"
 mermaids_trophysirentail_desc: "Eşya standında sergilenebilen bir Siren ganimeti."
 mermaids_trophysirentail_lore: "Sirenin şarkısı denizcileri delirtirmiş. Dalgaların altında evlerinin ışıklarını gördüklerine yemin edip denize atlarlarmış."
+mermaids_sirennecklace: "Siren kolyesi"
+mermaids_sirennecklace_desc: "Altın boncuklara dizilmiş turkuaz bir kolye ucu."
+
+# Status effects
+mermaids_drying_name: "Hızlı kuruma"
+mermaids_drying: "Temel kuruma hızını ikiye katlar."
+mermaids_secondwind: "İkinci nefes"
+mermaids_secondwind_desc: "İkinci nefes ıslakken 35 dayanıklılık yeniler."
+
+# Connection errors
+mermaids_requires_ccs: "Bu sunucuda Mermaids için ConditionalConfigSync gerekiyor. Modu yükleyin veya etkinleştirin ve Valheim'ı yeniden başlatın."

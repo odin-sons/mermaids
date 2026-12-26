@@ -161,15 +161,21 @@ mermaids_config_wail_radius_desc: "Zoekstraal voor wezens (m)."
 mermaids_config_wail_spawnifmissing: "Noodkreet - Ontbrekende wezens maken"
 mermaids_config_wail_spawnifmissing_desc: "Laat wezens verderop in het water verschijnen als er geen van die soort in de buurt zijn."
 
-# Game
-mermaids_drying: "Verdubbelt je normale droogsnelheid."
-mermaids_drying_name: "Snel drogen"
-mermaids_requires_ccs: "Mermaids vereist ConditionalConfigSync op deze server. Installeer het of schakel het in en start Valheim opnieuw."
-mermaids_secondwind: "Tweede adem"
-mermaids_secondwind_desc: "Tweede adem herstelt 35 punten uithoudingsvermogen als je nat bent."
+# Creature
 mermaids_siren: "Sirene"
-mermaids_sirennecklace: "Halsketting van de sirene"
-mermaids_sirennecklace_desc: "Een turquoise hanger aan een snoer van gouden kralen."
+
+# Items
 mermaids_trophysirentail: "Sirenestaart"
 mermaids_trophysirentail_desc: "Een sirenetrofee voor een voorwerpenstandaard."
 mermaids_trophysirentail_lore: "Men zegt dat de zang van de sirene zeelieden tot waanzin dreef. Ze sprongen overboord en zwoeren dat ze onder de golven de lichten van thuis zagen."
+mermaids_sirennecklace: "Halsketting van de sirene"
+mermaids_sirennecklace_desc: "Een turquoise hanger aan een snoer van gouden kralen."
+
+# Status effects
+mermaids_drying_name: "Snel drogen"
+mermaids_drying: "Verdubbelt je normale droogsnelheid."
+mermaids_secondwind: "Tweede adem"
+mermaids_secondwind_desc: "Tweede adem herstelt 35 punten uithoudingsvermogen als je nat bent."
+
+# Connection errors
+mermaids_requires_ccs: "Mermaids vereist ConditionalConfigSync op deze server. Installeer het of schakel het in en start Valheim opnieuw."

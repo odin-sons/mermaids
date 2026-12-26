@@ -161,15 +161,21 @@ mermaids_config_wail_radius_desc: "Olentojen hakusäde (m)."
 mermaids_config_wail_spawnifmissing: "Huuto - Luo puuttuvat olennot"
 mermaids_config_wail_spawnifmissing_desc: "Luo olentoja ulommas veteen vain, jos samanlaisia ei ole lähellä."
 
-# Game
-mermaids_drying: "Kaksinkertaistaa peruskuivumisnopeutesi."
-mermaids_drying_name: "Nopea kuivuminen"
-mermaids_requires_ccs: "Mermaids vaatii tällä palvelimella ConditionalConfigSync-lisäosan. Asenna se tai ota se käyttöön ja käynnistä Valheim uudelleen."
-mermaids_secondwind: "Uusi puhti"
-mermaids_secondwind_desc: "Uusi puhti palauttaa märkänä 35 kestävyyspistettä."
+# Creature
 mermaids_siren: "Seireeni"
-mermaids_sirennecklace: "Seireenin kaulakoru"
-mermaids_sirennecklace_desc: "Turkoosi riipus kultaisessa helminauhassa."
+
+# Items
 mermaids_trophysirentail: "Seireenin pyrstö"
 mermaids_trophysirentail_desc: "Seireenin metsästysmuisto esinetelineeseen."
 mermaids_trophysirentail_lore: "Seireenin laulu kuulemma vei merimiehiltä järjen. He vannoivat nähneensä kodin valot aaltojen alla ja hyppäsivät mereen."
+mermaids_sirennecklace: "Seireenin kaulakoru"
+mermaids_sirennecklace_desc: "Turkoosi riipus kultaisessa helminauhassa."
+
+# Status effects
+mermaids_drying_name: "Nopea kuivuminen"
+mermaids_drying: "Kaksinkertaistaa peruskuivumisnopeutesi."
+mermaids_secondwind: "Uusi puhti"
+mermaids_secondwind_desc: "Uusi puhti palauttaa märkänä 35 kestävyyspistettä."
+
+# Connection errors
+mermaids_requires_ccs: "Mermaids vaatii tällä palvelimella ConditionalConfigSync-lisäosan. Asenna se tai ota se käyttöön ja käynnistä Valheim uudelleen."

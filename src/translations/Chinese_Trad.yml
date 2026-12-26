@@ -161,15 +161,21 @@ mermaids_config_wail_radius_desc: "搜尋生物的半徑，單位為公尺。"
 mermaids_config_wail_spawnifmissing: "呼援 - 生成缺少的生物"
 mermaids_config_wail_spawnifmissing_desc: "僅當附近沒有對應生物時才在遠處水域生成。"
 
-# Game
-mermaids_drying: "使你的基礎乾燥速度翻倍。"
-mermaids_drying_name: "快速乾燥"
-mermaids_requires_ccs: "此伺服器的 Mermaids 需要 ConditionalConfigSync。請安裝或啟用它，然後重新啟動 Valheim。"
-mermaids_secondwind: "重振精神"
-mermaids_secondwind_desc: "處於潮濕狀態時，重振精神可恢復 35 點耐力。"
+# Creature
 mermaids_siren: "海妖"
-mermaids_sirennecklace: "海妖項鍊"
-mermaids_sirennecklace_desc: "一串金珠上掛著一枚綠松石吊墜。"
+
+# Items
 mermaids_trophysirentail: "海妖之尾"
 mermaids_trophysirentail_desc: "可以陳列在物品架上的海妖戰利品。"
 mermaids_trophysirentail_lore: "相傳海妖的歌聲能讓水手發瘋。他們縱身躍入海中，信誓旦旦地說，自己看見了波濤下故鄉的燈火。"
+mermaids_sirennecklace: "海妖項鍊"
+mermaids_sirennecklace_desc: "一串金珠上掛著一枚綠松石吊墜。"
+
+# Status effects
+mermaids_drying_name: "快速乾燥"
+mermaids_drying: "使你的基礎乾燥速度翻倍。"
+mermaids_secondwind: "重振精神"
+mermaids_secondwind_desc: "處於潮濕狀態時，重振精神可恢復 35 點耐力。"
+
+# Connection errors
+mermaids_requires_ccs: "此伺服器的 Mermaids 需要 ConditionalConfigSync。請安裝或啟用它，然後重新啟動 Valheim。"

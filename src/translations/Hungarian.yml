@@ -161,15 +161,21 @@ mermaids_config_wail_radius_desc: "A lények keresési sugara (m)."
 mermaids_config_wail_spawnifmissing: "Kiáltás - Hiányzó lények létrehozása"
 mermaids_config_wail_spawnifmissing_desc: "Csak akkor jelennek meg távolabb a vízben, ha nincs a közelben hasonló lény."
 
-# Game
-mermaids_drying: "Megduplázza a száradás alapsebességét."
-mermaids_drying_name: "Gyors száradás"
-mermaids_requires_ccs: "Ezen a szerveren a Mermaids használatához ConditionalConfigSync szükséges. Telepítsd vagy engedélyezd, majd indítsd újra a Valheimet."
-mermaids_secondwind: "Új erő"
-mermaids_secondwind_desc: "Az Új erő vizesen 35 állóképességpontot ad vissza."
+# Creature
 mermaids_siren: "Szirén"
-mermaids_sirennecklace: "A szirén nyaklánca"
-mermaids_sirennecklace_desc: "Türkiz medál aranygyöngyökből fűzött láncon."
+
+# Items
 mermaids_trophysirentail: "Szirénfarok"
 mermaids_trophysirentail_desc: "Tárgytartón kiállítható sziréntrófea."
 mermaids_trophysirentail_lore: "Azt mondják, a szirén éneke megőrjítette a hajósokat. A tengerbe vetették magukat, és esküdtek rá, hogy a hullámok alatt otthonuk fényeit látták."
+mermaids_sirennecklace: "A szirén nyaklánca"
+mermaids_sirennecklace_desc: "Türkiz medál aranygyöngyökből fűzött láncon."
+
+# Status effects
+mermaids_drying_name: "Gyors száradás"
+mermaids_drying: "Megduplázza a száradás alapsebességét."
+mermaids_secondwind: "Új erő"
+mermaids_secondwind_desc: "Az Új erő vizesen 35 állóképességpontot ad vissza."
+
+# Connection errors
+mermaids_requires_ccs: "Ezen a szerveren a Mermaids használatához ConditionalConfigSync szükséges. Telepítsd vagy engedélyezd, majd indítsd újra a Valheimet."

@@ -161,15 +161,21 @@ mermaids_config_wail_radius_desc: "Ακτίνα αναζήτησης πλασμ�
 mermaids_config_wail_spawnifmissing: "Κραυγή - Δημιουργία πλασμάτων που λείπουν"
 mermaids_config_wail_spawnifmissing_desc: "Τα πλάσματα εμφανίζονται στα ανοιχτά μόνο αν δεν υπάρχουν όμοιά τους κοντά."
 
-# Game
-mermaids_drying: "Διπλασιάζει τη βασική ταχύτητα με την οποία στεγνώνεις."
-mermaids_drying_name: "Γρήγορο στέγνωμα"
-mermaids_requires_ccs: "Σε αυτόν τον διακομιστή το Mermaids απαιτεί το ConditionalConfigSync. Εγκαταστήστε ή ενεργοποιήστε το και επανεκκινήστε το Valheim."
-mermaids_secondwind: "Δεύτερη ανάσα"
-mermaids_secondwind_desc: "Η Δεύτερη ανάσα αναπληρώνει 35 μονάδες αντοχής όταν είσαι βρεγμένος."
+# Creature
 mermaids_siren: "Σειρήνα"
-mermaids_sirennecklace: "Περιδέραιο της Σειρήνας"
-mermaids_sirennecklace_desc: "Ένα τιρκουάζ μενταγιόν σε μια σειρά από χρυσές χάντρες."
+
+# Items
 mermaids_trophysirentail: "Ουρά Σειρήνας"
 mermaids_trophysirentail_desc: "Τρόπαιο Σειρήνας για έκθεση σε βάση αντικειμένων."
 mermaids_trophysirentail_lore: "Λένε πως το τραγούδι της Σειρήνας τρέλαινε τους ναυτικούς. Πηδούσαν στη θάλασσα κι ορκίζονταν πως έβλεπαν κάτω από τα κύματα τα φώτα του σπιτιού τους."
+mermaids_sirennecklace: "Περιδέραιο της Σειρήνας"
+mermaids_sirennecklace_desc: "Ένα τιρκουάζ μενταγιόν σε μια σειρά από χρυσές χάντρες."
+
+# Status effects
+mermaids_drying_name: "Γρήγορο στέγνωμα"
+mermaids_drying: "Διπλασιάζει τη βασική ταχύτητα με την οποία στεγνώνεις."
+mermaids_secondwind: "Δεύτερη ανάσα"
+mermaids_secondwind_desc: "Η Δεύτερη ανάσα αναπληρώνει 35 μονάδες αντοχής όταν είσαι βρεγμένος."
+
+# Connection errors
+mermaids_requires_ccs: "Σε αυτόν τον διακομιστή το Mermaids απαιτεί το ConditionalConfigSync. Εγκαταστήστε ή ενεργοποιήστε το και επανεκκινήστε το Valheim."
