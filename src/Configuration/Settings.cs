@@ -257,7 +257,7 @@ namespace Siren
             Tail = Toggle("Tail");
             TailDamage = Number("Tail", "Damage", 19, 0, 100);
             TailForce = Number("Tail", "Push", 12, 0, 40);
-            TailRange = Number("Tail", "Radius", Rules.TailLimit, 1, 6);
+            TailRange = Number("Tail", "Radius", Rules.DefaultTailRadius, 1, 6);
             TailDelay = Number("Tail", "Cooldown", 10, 2, 90);
             SummonList = sync.Bind(
                 file,
