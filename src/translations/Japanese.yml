@@ -164,6 +164,7 @@ mermaids_config_wail_spawnifmissing_desc: "近くに同じ生物がいない場�
 # Game
 mermaids_drying: "基本の乾燥速度が2倍になる。"
 mermaids_drying_name: "速乾"
+mermaids_requires_ccs: "このサーバーで Mermaids を使うには ConditionalConfigSync が必要です。インストールまたは有効化してから Valheim を再起動してください。"
 mermaids_secondwind: "息を吹き返す"
 mermaids_secondwind_desc: "濡れているときに「息を吹き返す」でスタミナが35回復する。"
 mermaids_siren: "セイレーン"

@@ -164,6 +164,7 @@ mermaids_config_wail_spawnifmissing_desc: "Genera creature al largo solo se non 
 # Game
 mermaids_drying: "Raddoppia la velocità di asciugatura di base."
 mermaids_drying_name: "Asciugatura rapida"
+mermaids_requires_ccs: "Su questo server Mermaids richiede ConditionalConfigSync. Installalo o attivalo e riavvia Valheim."
 mermaids_secondwind: "Secondo fiato"
 mermaids_secondwind_desc: "Secondo fiato ripristina 35 punti vigore quando sei bagnato."
 mermaids_siren: "Sirena"

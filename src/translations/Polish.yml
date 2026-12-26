@@ -164,6 +164,7 @@ mermaids_config_wail_spawnifmissing_desc: "Twórz stworzenia dalej w wodzie, tyl
 # Game
 mermaids_drying: "Podwaja podstawową szybkość schnięcia."
 mermaids_drying_name: "Szybkie schnięcie"
+mermaids_requires_ccs: "Na tym serwerze Mermaids wymaga dodatku ConditionalConfigSync. Zainstaluj go lub włącz i uruchom Valheim ponownie."
 mermaids_secondwind: "Drugi oddech"
 mermaids_secondwind_desc: "Drugi oddech przywraca 35 punktów wytrzymałości, gdy jesteś mokry."
 mermaids_siren: "Syrena"

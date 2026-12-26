@@ -164,6 +164,7 @@ mermaids_config_wail_spawnifmissing_desc: "Τα πλάσματα εμφανίζ�
 # Game
 mermaids_drying: "Διπλασιάζει τη βασική ταχύτητα με την οποία στεγνώνεις."
 mermaids_drying_name: "Γρήγορο στέγνωμα"
+mermaids_requires_ccs: "Σε αυτόν τον διακομιστή το Mermaids απαιτεί το ConditionalConfigSync. Εγκαταστήστε ή ενεργοποιήστε το και επανεκκινήστε το Valheim."
 mermaids_secondwind: "Δεύτερη ανάσα"
 mermaids_secondwind_desc: "Η Δεύτερη ανάσα αναπληρώνει 35 μονάδες αντοχής όταν είσαι βρεγμένος."
 mermaids_siren: "Σειρήνα"

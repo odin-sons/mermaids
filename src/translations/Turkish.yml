@@ -164,6 +164,7 @@ mermaids_config_wail_spawnifmissing_desc: "Yalnızca yakında aynı türden yoks
 # Game
 mermaids_drying: "Temel kuruma hızını ikiye katlar."
 mermaids_drying_name: "Hızlı kuruma"
+mermaids_requires_ccs: "Bu sunucuda Mermaids için ConditionalConfigSync gerekiyor. Modu yükleyin veya etkinleştirin ve Valheim'ı yeniden başlatın."
 mermaids_secondwind: "İkinci nefes"
 mermaids_secondwind_desc: "İkinci nefes ıslakken 35 dayanıklılık yeniler."
 mermaids_siren: "Siren"

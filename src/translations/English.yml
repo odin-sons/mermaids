@@ -164,6 +164,7 @@ mermaids_config_wail_spawnifmissing_desc: "Spawn creatures farther out in the wa
 # Game
 mermaids_drying: "Doubles your base drying rate."
 mermaids_drying_name: "Quick Drying"
+mermaids_requires_ccs: "Mermaids requires ConditionalConfigSync on this server. Install or enable it and restart Valheim."
 mermaids_secondwind: "Second Wind"
 mermaids_secondwind_desc: "Second Wind restores 35 stamina while Wet."
 mermaids_siren: "Siren"

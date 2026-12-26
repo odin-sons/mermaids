@@ -164,6 +164,7 @@ mermaids_config_wail_spawnifmissing_desc: "Laat wezens verderop in het water ver
 # Game
 mermaids_drying: "Verdubbelt je normale droogsnelheid."
 mermaids_drying_name: "Snel drogen"
+mermaids_requires_ccs: "Mermaids vereist ConditionalConfigSync op deze server. Installeer het of schakel het in en start Valheim opnieuw."
 mermaids_secondwind: "Tweede adem"
 mermaids_secondwind_desc: "Tweede adem herstelt 35 punten uithoudingsvermogen als je nat bent."
 mermaids_siren: "Sirene"

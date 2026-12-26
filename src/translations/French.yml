@@ -164,6 +164,7 @@ mermaids_config_wail_spawnifmissing_desc: "Faire apparaître les créatures au l
 # Game
 mermaids_drying: "Double votre vitesse de séchage de base."
 mermaids_drying_name: "Séchage rapide"
+mermaids_requires_ccs: "Sur ce serveur, Mermaids nécessite ConditionalConfigSync. Installez-le ou activez-le, puis redémarrez Valheim."
 mermaids_secondwind: "Second souffle"
 mermaids_secondwind_desc: "Second souffle vous rend 35 points d’endurance lorsque vous êtes mouillé."
 mermaids_siren: "Sirène"

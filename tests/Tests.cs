@@ -796,14 +796,42 @@ class Tests
             !Rules.Fresh(101, 0, 100) && !Rules.Fresh(10, 10, 100),
             "reject future or duplicate effects"
         );
-        var handshake = new PeerVersion();
+        foreach (var provider in Enum.GetValues<SyncProvider>())
+        {
+            foreach (var other in Enum.GetValues<SyncProvider>())
+            {
+                var peer = new PeerVersion(server: true);
+                peer.Receive(PeerVersion.Hello("1.1.0", other));
+                Check(peer.Matches("1.1.0") && !peer.Matches("1.0.0"), "independent version check");
+                var client = new PeerVersion(server: false);
+                client.Receive(PeerVersion.Hello("1.1.0", provider));
+                bool allowed = provider == SyncProvider.ServerSync || provider == other;
+                Check(peer.AcceptsProvider(provider) == allowed, $"server {provider} vs {other}");
+                Check(client.AcceptsProvider(other) == allowed, $"client {other} vs {provider}");
+                Check(client.NeedsCcs("1.1.0", other) == !allowed, "CCS notice only for incompatible clients");
+                Check(!client.NeedsCcs("1.0.0", other), "preserve real version errors");
+                Check(!peer.NeedsCcs("1.1.0", provider), "server never queues client notice");
+                Check(!peer.Receive(PeerVersion.Hello("1.1.0", provider)) && peer.RemoteProvider == other,
+                    "duplicate cannot replace provider");
+            }
+        }
+        foreach (var hello in new[] { null, "1.1.0", "1.1.0|", "1.1.0|0", "1.1.0|Local", "1.1.0|Local|ServerSync" })
+        {
+            var peer = new PeerVersion(server: true);
+            peer.Receive(hello);
+            Check(!Enum.GetValues<SyncProvider>().Any(peer.AcceptsProvider), "invalid provider rejected");
+            var client = new PeerVersion(server: false);
+            client.Receive(hello);
+            Check(!client.NeedsCcs("1.1.0", SyncProvider.ServerSync), "no CCS notice for unknown provider");
+        }
+        var handshake = new PeerVersion(server: false);
         Check(!handshake.Matches("1.0.0"), "client missing handshake");
         Check(handshake.Receive("1.0.0") && handshake.Matches("1.0.0"), "client version accepted");
         Check(
             !handshake.Receive("1.0.1") && handshake.Matches("1.0.0"),
             "duplicate cannot replace version"
         );
-        Check(!new PeerVersion().Matches("1.0.0"), "new connections start unverified");
+        Check(!new PeerVersion(server: false).Matches("1.0.0"), "new connections start unverified");
         Check(
             !Rules.ActiveWindow(-1, 500)
                 && Rules.ActiveWindow(0, 500)

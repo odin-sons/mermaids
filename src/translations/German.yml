@@ -164,6 +164,7 @@ mermaids_config_wail_spawnifmissing_desc: "Kreaturen nur dann weiter draußen im
 # Game
 mermaids_drying: "Verdoppelt dein normales Trocknungstempo."
 mermaids_drying_name: "Schnelles Trocknen"
+mermaids_requires_ccs: "Mermaids benötigt auf diesem Server ConditionalConfigSync. Installiere oder aktiviere es und starte Valheim neu."
 mermaids_secondwind: "Zweiter Atem"
 mermaids_secondwind_desc: "Zweiter Atem stellt 35 Ausdauer wieder her, wenn du nass bist."
 mermaids_siren: "Sirene"

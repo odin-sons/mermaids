@@ -164,6 +164,7 @@ mermaids_config_wail_spawnifmissing_desc: "Csak akkor jelennek meg távolabb a v
 # Game
 mermaids_drying: "Megduplázza a száradás alapsebességét."
 mermaids_drying_name: "Gyors száradás"
+mermaids_requires_ccs: "Ezen a szerveren a Mermaids használatához ConditionalConfigSync szükséges. Telepítsd vagy engedélyezd, majd indítsd újra a Valheimet."
 mermaids_secondwind: "Új erő"
 mermaids_secondwind_desc: "Az Új erő vizesen 35 állóképességpontot ad vissza."
 mermaids_siren: "Szirén"

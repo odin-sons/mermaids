@@ -1,6 +1,5 @@
 using BepInEx.Configuration;
 using BepInEx.Logging;
-using ConditionalConfigSyncAPI;
 
 namespace Siren
 {
@@ -124,14 +123,11 @@ namespace Siren
         {
             void Level(Cue cue, string key, int initial)
             {
-                var entry = sync.Bind(
-                    file,
+                var entry = file.Bind(
                     Section,
                     Key("Audio", key),
                     initial,
-                    Describe("Audio", key, new AcceptableValueRange<int>(0, 100)),
-                    SyncMode.AlwaysClientControlled,
-                    false
+                    Describe("Audio", key, new AcceptableValueRange<int>(0, 100))
                 );
                 volumes[cue] = entry;
                 entry.SettingChanged += (_, __) => VolumeRevision++;
@@ -139,14 +135,11 @@ namespace Siren
             Level(Cue.Song, "Siren Song", 62);
             Level(Cue.Hum, "Shore Humming", 21);
             Level(Cue.Cry, "Interrupted Kiss", 62);
-            UnderwaterKiss = sync.Bind(
-                file,
+            UnderwaterKiss = file.Bind(
                 Section,
                 Key("Audio", "Underwater Kiss"),
                 true,
-                Describe("Audio", "Underwater Kiss"),
-                SyncMode.AlwaysClientControlled,
-                false
+                Describe("Audio", "Underwater Kiss")
             );
             Level(Cue.Kiss, "Tidal Kiss", 65);
             Level(Cue.Wail, "Leech Call", 74);
@@ -158,29 +151,31 @@ namespace Siren
             Level(Cue.NetCatch, "Net Catch", 64);
         }
 
-        static ConfigSync sync;
+        internal static ConfigSynchronization Sync { get; private set; }
+        internal static SyncProvider Provider => Sync.Provider;
+
+        internal static void SetReadOnly(ConfigEntryBase entry, bool? value)
+        {
+            foreach (var tag in entry.Description.Tags)
+                if (tag is ConfigurationManagerAttributes attributes)
+                    attributes.ReadOnly = value;
+        }
 
         internal static void Bind(ConfigFile file, string guid, string version, ManualLogSource log)
         {
             ConfigMigration.Migrate(file, log);
-            sync = new ConfigSync(
-                guid,
-                "Mermaids",
-                version,
-                version,
-                modRequired: true,
-                logger: log
-            );
-            sync.BindLocking(
-                file,
+            var sync = new ConfigSynchronization(guid, version, log);
+            Sync = sync;
+            sync.RegisterLock(file.Bind(
                 "General",
                 "Lock Configuration",
                 true,
                 Describe("General", "Lock Configuration")
-            );
-            const SyncMode policy = SyncMode.AlwaysServerControlled;
+            ));
+            ConfigEntry<T> Gameplay<T>(string key, T value, ConfigDescription description) =>
+                sync.Register(file.Bind(Section, key, value, description));
             ConfigEntry<bool> Toggle(string group, string key = "Enabled") =>
-                sync.Bind(file, Section, Key(group, key), true, Describe(group, key), policy);
+                Gameplay(Key(group, key), true, Describe(group, key));
             ConfigEntry<float> Number(
                 string group,
                 string key,
@@ -188,13 +183,10 @@ namespace Siren
                 float min,
                 float max
             ) =>
-                sync.Bind(
-                    file,
-                    Section,
+                Gameplay(
                     Key(group, key),
                     value,
-                    Describe(group, key, new AcceptableValueRange<float>(min, max)),
-                    policy
+                    Describe(group, key, new AcceptableValueRange<float>(min, max))
                 );
 
 #if OCEAN_DEFAULT
@@ -203,21 +195,15 @@ namespace Siren
 #else
             const SpawnBiomes defaults = SpawnBiomes.Swamp | SpawnBiomes.Mistlands;
 #endif
-            Biomes = sync.Bind(
-                file,
-                Section,
+            Biomes = Gameplay(
                 Key("Encounter", "Biomes"),
                 defaults,
-                Describe("Encounter", "Biomes", null, 100),
-                policy
+                Describe("Encounter", "Biomes", null, 100)
             );
-            Faction = sync.Bind(
-                file,
-                Section,
+            Faction = Gameplay(
                 Key("Encounter", "Faction"),
                 Character.Faction.Undead,
-                Describe("Encounter", "Faction", null, 99),
-                policy
+                Describe("Encounter", "Faction", null, 99)
             );
             Chance = Number("Encounter", "ChancePercent", 20, 0, 100);
             Speed = Number("Encounter", "SwimSpeed", 2.1f, .4f, 5);
@@ -259,13 +245,10 @@ namespace Siren
             TailForce = Number("Tail", "Push", 12, 0, 40);
             TailRange = Number("Tail", "Radius", Rules.DefaultTailRadius, 1, 6);
             TailDelay = Number("Tail", "Cooldown", 10, 2, 90);
-            SummonList = sync.Bind(
-                file,
-                Section,
+            SummonList = Gameplay(
                 Key("Wail", "Prefabs"),
                 "Leech:3",
-                Describe("Wail", "Prefabs"),
-                policy
+                Describe("Wail", "Prefabs")
             );
             void ReadRoster() =>
                 Roster = Summons.Parse(
@@ -280,16 +263,13 @@ namespace Siren
             HealthThreshold = Number("Wail", "HealthPercent", 35, 1, 100);
             CallRange = Number("Wail", "Radius", 30, 3, 60);
             CallDelay = Number("Wail", "Cooldown", 45, 5, 240);
-            MaxLeeches = sync.Bind(
-                file,
-                Section,
+            MaxLeeches = Gameplay(
                 Key("Wail", "MaxCreatures"),
                 4,
-                Describe("Wail", "MaxCreatures", new AcceptableValueRange<int>(1, 12)),
-                policy
+                Describe("Wail", "MaxCreatures", new AcceptableValueRange<int>(1, 12))
             );
             BindVolumes(file);
-            log.LogInfo("ConditionalConfigSync active: " + sync.IsActive);
+            log.LogInfo($"{Provider} is active for settings synchronization.");
         }
     }
 }

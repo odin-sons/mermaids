@@ -164,6 +164,7 @@ mermaids_config_wail_spawnifmissing_desc: "Створювати істот у в
 # Game
 mermaids_drying: "Подвоює базову швидкість висихання."
 mermaids_drying_name: "Швидке висихання"
+mermaids_requires_ccs: "Для Mermaids на цьому сервері потрібен ConditionalConfigSync. Установіть або ввімкніть його й перезапустіть Valheim."
 mermaids_secondwind: "Друге дихання"
 mermaids_secondwind_desc: "Друге дихання відновлює 35 одиниць витривалості, коли на вас діє ефект «Мокрий»."
 mermaids_siren: "Сирена"

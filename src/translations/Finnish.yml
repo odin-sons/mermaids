@@ -164,6 +164,7 @@ mermaids_config_wail_spawnifmissing_desc: "Luo olentoja ulommas veteen vain, jos
 # Game
 mermaids_drying: "Kaksinkertaistaa peruskuivumisnopeutesi."
 mermaids_drying_name: "Nopea kuivuminen"
+mermaids_requires_ccs: "Mermaids vaatii tällä palvelimella ConditionalConfigSync-lisäosan. Asenna se tai ota se käyttöön ja käynnistä Valheim uudelleen."
 mermaids_secondwind: "Uusi puhti"
 mermaids_secondwind_desc: "Uusi puhti palauttaa märkänä 35 kestävyyspistettä."
 mermaids_siren: "Seireeni"

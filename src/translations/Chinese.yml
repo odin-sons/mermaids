@@ -164,6 +164,7 @@ mermaids_config_wail_spawnifmissing_desc: "仅当附近没有对应生物时才�
 # Game
 mermaids_drying: "使你的基础干燥速度翻倍。"
 mermaids_drying_name: "快速干燥"
+mermaids_requires_ccs: "此服务器的 Mermaids 需要 ConditionalConfigSync。请安装或启用它，然后重启 Valheim。"
 mermaids_secondwind: "重振精神"
 mermaids_secondwind_desc: "处于潮湿状态时，重振精神可恢复 35 点耐力。"
 mermaids_siren: "海妖"

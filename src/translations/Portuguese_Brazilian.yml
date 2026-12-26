@@ -164,6 +164,7 @@ mermaids_config_wail_spawnifmissing_desc: "Gerar criaturas ao largo só se não 
 # Game
 mermaids_drying: "Dobra sua velocidade básica de secagem."
 mermaids_drying_name: "Secagem rápida"
+mermaids_requires_ccs: "Neste servidor, Mermaids requer o ConditionalConfigSync. Instale ou ative o mod e reinicie o Valheim."
 mermaids_secondwind: "Novo fôlego"
 mermaids_secondwind_desc: "Novo fôlego recupera 35 pontos de resistência quando você está molhado."
 mermaids_siren: "Sereia"

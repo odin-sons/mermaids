@@ -164,6 +164,7 @@ mermaids_config_wail_spawnifmissing_desc: "Vytvořit tvory dál ve vodě, jen po
 # Game
 mermaids_drying: "Zdvojnásobí základní rychlost schnutí."
 mermaids_drying_name: "Rychlé schnutí"
+mermaids_requires_ccs: "Mermaids na tomto serveru vyžaduje ConditionalConfigSync. Nainstalujte jej nebo povolte a restartujte Valheim."
 mermaids_secondwind: "Druhý dech"
 mermaids_secondwind_desc: "Druhý dech obnoví 35 bodů výdrže, když jsi mokrý."
 mermaids_siren: "Siréna"

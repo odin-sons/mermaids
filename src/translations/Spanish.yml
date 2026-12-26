@@ -164,6 +164,7 @@ mermaids_config_wail_spawnifmissing_desc: "Generar criaturas mar adentro solo si
 # Game
 mermaids_drying: "Duplica tu velocidad básica de secado."
 mermaids_drying_name: "Secado rápido"
+mermaids_requires_ccs: "Mermaids requiere ConditionalConfigSync en este servidor. Instálalo o actívalo y reinicia Valheim."
 mermaids_secondwind: "Segundo aliento"
 mermaids_secondwind_desc: "Segundo aliento recupera 35 puntos de aguante cuando estás mojado."
 mermaids_siren: "Sirena"

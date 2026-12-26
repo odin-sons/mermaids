@@ -164,6 +164,7 @@ mermaids_config_wail_spawnifmissing_desc: "La skapninger dukke opp lenger ute i 
 # Game
 mermaids_drying: "Dobler den vanlige tørkehastigheten din."
 mermaids_drying_name: "Hurtigtørking"
+mermaids_requires_ccs: "Mermaids krever ConditionalConfigSync på denne serveren. Installer eller aktiver det og start Valheim på nytt."
 mermaids_secondwind: "Nye krefter"
 mermaids_secondwind_desc: "Nye krefter gir tilbake 35 utholdenhet når du er våt."
 mermaids_siren: "Sirene"
