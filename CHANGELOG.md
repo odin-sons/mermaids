@@ -4,6 +4,7 @@ This changelog is inspired by [Keep a Changelog](https://keepachangelog.com/en/1
 
 ## [Unreleased]
 
+- 🌊 **Swamp encounters** — Valheim controls natural spawns. Sirens need a deep-water exit and can sing when they reach shore.
 - 🧜 **Standalone Siren** — Sirens now use their own prefab and keep their existing spawn ID.
 
 ## [1.1.0] - In development

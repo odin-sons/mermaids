@@ -37,7 +37,7 @@ mermaids_config_encounter_chancepercent_desc: "在符合條件的水域中，每
 mermaids_config_encounter_faction: "遭遇 - 陣營"
 mermaids_config_encounter_faction_desc: "決定海妖與其他生物關係的遊戲陣營。海妖仍會追獵玩家。更改陣營可能使水蛭對海妖產生敵意。"
 mermaids_config_encounter_shoreambush: "遭遇 - 岸邊伏擊"
-mermaids_config_encounter_shoreambush_desc: "追擊前在近岸淺水中等待和歌唱。優先選擇附近的憎惡生成點和水下祭壇。"
+mermaids_config_encounter_shoreambush_desc: "追擊前在近岸淺水中等待和歌唱。"
 mermaids_config_encounter_swimspeed: "遭遇 - 游泳速度"
 mermaids_config_encounter_swimspeed_desc: "游泳速度，單位為公尺/秒。"
 

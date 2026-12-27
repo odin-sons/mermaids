@@ -13,17 +13,16 @@
 
 ### Encounters
 
-Look for Sirens in shallow water with access to the open sea in the Swamp and Mistlands. They can also sing from the side of a moving boat. Lightning deals 1.5× damage by default.
+Look for Sirens along Swamp shores with access to deep water. They can start singing when they reach the shallows. They can also sing from the side of a moving boat. Lightning deals 1.5× damage by default.
 
 - **Song** draws players toward the Siren. Taking the helm or holding fast protects you from the song.
 - **Ship attacks** include rocking the hull and pulling exposed players overboard. Face the Siren and block the grab. A parry also stuns her. A strong roll can break a player's grip.
 - **Close combat** includes tail strikes, poison attacks and grabs. Hold jump for 1.8 seconds or swim away to escape an underwater grab.
 - **Nets** can be blocked or parried. Once caught, start a melee swing with a cutting, piercing or lightning weapon to escape. Area attacks do not cut the net. Lightning damage travels back to the Siren.
+- **Loot** at the default resource rate includes 1–2 amber pearls, 1–2 bloodbags and a 25% chance of a ruby. A silver necklace (40%) is a separate valuable.
 - **Reinforcements.** By default, the Siren directs up to four nearby leeches to attack the player. If none are available, she summons up to three.
 
 ### Siren rewards
-
-[Drop That row IDs and loot examples](https://github.com/odin-sons/mermaids/blob/HEAD/docs/integrations/drop-that.md)
 
 Each row rolls separately. These are the defaults for an unstarred Siren at the standard resource rate. **Scaling** means stars and world resource rates can affect the drop.
 
@@ -107,7 +106,7 @@ Edit the `[Siren]` section of the config file while the game or server is stoppe
 
 | Setting | Default | Effect |
 | --- | --- | --- |
-| `Encounter - Biomes` | `Swamp, Mistlands` | Biomes where Sirens can spawn. `Ocean` enables open water spawns. |
+| `Encounter - Biomes` | `Swamp` | Biomes where Sirens can spawn. `Ocean` enables open water spawns. |
 | `Encounter - ChancePercent` | `20` | Spawn chance (%) every 30 seconds in eligible waters. Set to `0` to disable natural spawns. |
 | `Song - Enabled` | `true` | Enables shore, combat and rail songs, including the pull on boats. Braking during rocking depends on `Song - ShipAttraction` alone. |
 | `Song - Radius` | `18` | Song range in metres. |
@@ -126,8 +125,6 @@ A completed kiss poisons the player and drains 25 stamina or 18% of maximum brea
 
 ### Server settings
 
-[Server guide and prefab IDs](https://github.com/odin-sons/mermaids/blob/HEAD/docs/server-guide.md)
-
 Mermaids includes [ServerSync](https://github.com/blaxxun-boop/ServerSync). No separate installation is needed. Active [ConditionalConfigSync](https://github.com/shudnal/ConditionalConfigSync) (CCS 1.0.10+) takes priority. We recommend CCS for Hexium modpacks that support it.
 
 To disable Siren song for everyone, edit the server config and restart.
@@ -142,11 +139,14 @@ Song - Enabled = false
 
 Clients follow the server on each connection. A client with CCS can join a ServerSync server without disabling CCS or restarting Valheim. A CCS server requires CCS on every client. Leaving restores local gameplay settings. Audio, language and diagnostics stay local throughout.
 
+[Server guide](https://github.com/odin-sons/mermaids/blob/HEAD/docs/server-guide.md) · Prefab IDs, console commands, encounter settings and spawn conditions.
+
 ### Optional integrations
 
-- [Creature Level and Loot Control settings](https://github.com/odin-sons/mermaids/blob/HEAD/docs/integrations/cllc.md)
+- [Drop That](https://thunderstore.io/c/valheim/p/ASharpPen/Drop_That/) edits the six rows above, numbered `[Siren.0]` through `[Siren.5]`. To remove the Siren Necklace, set `Enable = false` under `[Siren.5]`. A zero chance can still drop the item. [Drop That examples](https://github.com/odin-sons/mermaids/blob/HEAD/docs/integrations/drop-that.md).
+- [Creature Level and Loot Control](https://valheim.hexium.gg/mods/Smoothbrain/CreatureLevelAndLootControl) can multiply rare drops on starred creatures, including necklaces. Check the [loot mode](https://github.com/odin-sons/mermaids/blob/HEAD/docs/integrations/cllc.md#keep-mermaids-quantity-rules) before tuning quantities.
+- [Epic Loot](https://thunderstore.io/c/valheim/p/RandyKnapp/EpicLoot/) 0.16.4 automatically assigned a separate loot table to the Siren in our tests. Check for an existing entry before adding a patch. [Reward chances](https://github.com/odin-sons/mermaids/blob/HEAD/docs/integrations/epic-loot.md).
 - Use [BetterDiving](https://github.com/humansandbag/Valheim-Better-Diving-Mod) (HumanSandbag, MainStreetGaming), **VBDiving** (VitByr) or **SwimmingReworked** (Dzk) for oxygen loss during the Siren's kiss. Without a diving mod, the kiss drains stamina.
-- [Epic Loot rewards and tier checks](https://github.com/odin-sons/mermaids/blob/HEAD/docs/integrations/epic-loot.md)
 
 ### Removal
 
@@ -169,17 +169,16 @@ The author uses **fogrew** on all social platforms. For detailed logs, set `Log 
 
 ### Механики
 
-Ищите сирен на мелководье с выходом в открытое море на Болотах и в Туманных землях. Сирена также может петь, ухватившись за борт движущегося судна. По умолчанию она получает в 1,5 раза больше урона от молний.
+Ищите сирен у болотистых берегов с выходом к глубокой воде. На мелководье они могут начать петь. Сирена также может петь, ухватившись за борт движущегося судна. По умолчанию она получает в 1,5 раза больше урона от молний.
 
 - **Пение** притягивает игроков к сирене. Пение не действует на тех, кто держится за поручень или управляет кораблём.
 - **Атаки на корабль.** Сирена раскачивает судно и стаскивает игроков за борт. Повернитесь к сирене и заблокируйте захват. Парирование также оглушит её. При сильном крене игрок может потерять опору.
 - **Ближний бой.** Сирена бьёт хвостом, отравляет и хватает игроков. Чтобы вырваться из подводного захвата, удерживайте кнопку прыжка 1,8 секунды или плывите от сирены.
 - **Сеть** можно заблокировать или парировать. Если вас поймали, начните обычный взмах оружием с режущим, колющим или электрическим уроном. Атаки по площади сеть не режут. Урон молнией передаётся по тросу обратно сирене.
+- **Добыча** при обычном количестве ресурсов — 1–2 янтарные жемчужины, 1–2 мешочка с кровью и рубин с вероятностью 25%. Отдельно может выпасть серебряное колье (40%) для продажи.
 - **Призыв существ.** По умолчанию сирена направляет на игрока до четырёх пиявок поблизости. Если их рядом нет, она призывает до трёх новых.
 
 ### Награды за сирену
-
-[Идентификаторы строк и примеры для Drop That](https://github.com/odin-sons/mermaids/blob/HEAD/docs/integrations/drop-that.md)
 
 Игра рассчитывает каждую строку отдельно. В таблице приведены значения для сирены без звёзд при обычном количестве ресурсов в мире. В последнем столбце указано, влияют ли на добычу звёзды и множитель ресурсов.
 
@@ -208,7 +207,7 @@ The author uses **fogrew** on all social platforms. For detailed logs, set `Log 
 
 | Параметр | По умолчанию | Назначение |
 | --- | --- | --- |
-| `Encounter - Biomes` | `Swamp, Mistlands` | Биомы появления сирены. `Ocean` разрешает появление в открытом море. |
+| `Encounter - Biomes` | `Swamp` | Биомы появления сирены. `Ocean` разрешает появление в открытом море. |
 | `Encounter - ChancePercent` | `20` | Шанс появления в процентах. Проверка проходит каждые 30 секунд при подходящих условиях. Значение `0` отключает естественное появление. |
 | `Song - Enabled` | `true` | Включает пение на берегу, в бою и у борта, включая притягивание кораблей. Торможение при раскачивании регулирует отдельно `Song - ShipAttraction`. |
 | `Song - Radius` | `18` | Радиус действия пения в метрах. |
@@ -227,19 +226,20 @@ The author uses **fogrew** on all social platforms. For detailed logs, set `Log 
 
 ### Настройки сервера
 
-[Руководство для сервера и идентификаторы префабов](https://github.com/odin-sons/mermaids/blob/HEAD/docs/server-guide.md)
-
 ServerSync встроен в Mermaids. Если на сервере и у всех игроков активен [ConditionalConfigSync](https://github.com/shudnal/ConditionalConfigSync) (CCS 1.0.10+), он получает приоритет. Для сборок Hexium рекомендуем CCS, если он доступен.
 
 Чтобы отключить пение сирен для всех, в файле сервера задайте `Lock Configuration = true` в разделе `[General]` и `Song - Enabled = false` в разделе `[Siren]`. Перезапустите сервер. Звук, язык и диагностика остаются локальными.
 
 Клиент выбирает механизм сервера при каждом подключении. С установленным CCS можно заходить на серверы с ServerSync без отключения CCS и перезапуска Valheim. Для входа на сервер с CCS он нужен и на клиенте. После выхода восстанавливаются локальные игровые настройки.
 
+[Руководство для администраторов на английском](https://github.com/odin-sons/mermaids/blob/HEAD/docs/server-guide.md) · ID префабов, консольные команды, настройка встреч и условия появления сирен.
+
 ### Совместимость с другими модами
 
-- [Настройки Creature Level and Loot Control](https://github.com/odin-sons/mermaids/blob/HEAD/docs/integrations/cllc.md)
+- [Drop That](https://thunderstore.io/c/valheim/p/ASharpPen/Drop_That/) позволяет менять шесть строк таблицы выше, от `[Siren.0]` до `[Siren.5]`. Чтобы убрать ожерелье сирены, задайте `Enable = false` в разделе `[Siren.5]`. При нулевом шансе предмет всё равно может выпасть. [Примеры Drop That](https://github.com/odin-sons/mermaids/blob/HEAD/docs/integrations/drop-that.md).
+- [Creature Level and Loot Control](https://valheim.hexium.gg/mods/Smoothbrain/CreatureLevelAndLootControl) может увеличивать количество редких предметов у звёздных сирен, в том числе ожерелий. Перед настройкой проверьте [режим добычи](https://github.com/odin-sons/mermaids/blob/HEAD/docs/integrations/cllc.md#keep-mermaids-quantity-rules).
+- [Epic Loot](https://thunderstore.io/c/valheim/p/RandyKnapp/EpicLoot/) 0.16.4 в наших тестах автоматически назначил сирене отдельную таблицу добычи. Перед добавлением патча проверьте, есть ли уже запись для сирены. [Шансы наград](https://github.com/odin-sons/mermaids/blob/HEAD/docs/integrations/epic-loot.md).
 - С одним из модов [BetterDiving](https://github.com/humansandbag/Valheim-Better-Diving-Mod) (HumanSandbag, MainStreetGaming), **VBDiving** (VitByr) или **SwimmingReworked** (Dzk) поцелуй сирены расходует кислород. Без мода на погружение расходуется выносливость.
-- [Награды и проверка уровней Epic Loot](https://github.com/odin-sons/mermaids/blob/HEAD/docs/integrations/epic-loot.md)
 
 ### Удаление
 

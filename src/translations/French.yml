@@ -37,7 +37,7 @@ mermaids_config_encounter_chancepercent_desc: "Probabilité toutes les 30 second
 mermaids_config_encounter_faction: "Rencontre - Faction"
 mermaids_config_encounter_faction_desc: "Faction de Valheim régissant les relations avec les créatures. La sirène continue de traquer les joueurs. D’autres factions peuvent rendre les sangsues hostiles."
 mermaids_config_encounter_shoreambush: "Rencontre - Embuscade côtière"
-mermaids_config_encounter_shoreambush_desc: "Attendre et chanter près du rivage avant de poursuivre la cible. Privilégier les points d’apparition d’abominations et les autels immergés à proximité."
+mermaids_config_encounter_shoreambush_desc: "Attendre et chanter près du rivage avant de poursuivre la cible."
 mermaids_config_encounter_swimspeed: "Rencontre - Vitesse de nage"
 mermaids_config_encounter_swimspeed_desc: "Vitesse de nage en mètres par seconde."
 

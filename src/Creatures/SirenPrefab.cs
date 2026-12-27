@@ -68,6 +68,7 @@ namespace Siren
             brain.m_canBeAlerted = true;
             prefab.AddComponent<Siren>();
             list.Add(prefab);
+            SirenSpawner.Register(scene, prefab);
             Plugin.Log.LogInfo("Registered Siren");
         }
 

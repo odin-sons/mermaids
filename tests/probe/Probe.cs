@@ -1216,12 +1216,11 @@ public class Probe : BaseUnityPlugin
             throw new System.Exception("Siren lost its network view");
         rider.transform.position = actor.transform.position + Vector3.right * 4;
         CheckCombat(actor, rider, z, mob);
-        var find = AccessTools.Method("Siren.CoastSearch:Find");
-        var coastArgs = new object[] { sea, Vector3.zero };
+        var find = AccessTools.Method("Siren.WaterHabitat:HasExit");
         var timer = System.Diagnostics.Stopwatch.StartNew();
-        find.Invoke(null, coastArgs);
+        find.Invoke(null, new object[] { sea });
         timer.Stop();
-        Logger.LogInfo($"Coast search cold sample {timer.Elapsed.TotalMilliseconds:F3} ms");
+        Logger.LogInfo($"Water exit cold sample {timer.Elapsed.TotalMilliseconds:F3} ms");
         var vis = rider.GetComponent<VisEquipment>();
         var updateVisuals = AccessTools.Method(typeof(VisEquipment), "UpdateEquipmentVisuals");
         var wornItems = Traverse.Create(vis).Field("m_trinketItemInstances");

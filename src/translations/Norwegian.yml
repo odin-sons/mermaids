@@ -37,7 +37,7 @@ mermaids_config_encounter_chancepercent_desc: "Sjanse hvert 30. sekund i egnet v
 mermaids_config_encounter_faction: "Møte - Fraksjon"
 mermaids_config_encounter_faction_desc: "Styrer forholdet til andre skapninger. Sirenen jakter fortsatt på spillere. Andre fraksjoner kan gjøre igler fiendtlige."
 mermaids_config_encounter_shoreambush: "Møte - Bakhold ved land"
-mermaids_config_encounter_shoreambush_desc: "Vent og syng på grunt vann før jakten. Foretrekk steder der avskyeligheter dukker opp og nedsenkede altre i nærheten."
+mermaids_config_encounter_shoreambush_desc: "Vent og syng på grunt vann før jakten."
 mermaids_config_encounter_swimspeed: "Møte - Svømmefart"
 mermaids_config_encounter_swimspeed_desc: "Svømmefart i m/s."
 

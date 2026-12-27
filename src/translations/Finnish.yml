@@ -37,7 +37,7 @@ mermaids_config_encounter_chancepercent_desc: "Ilmestymismahdollisuus sopivissa 
 mermaids_config_encounter_faction: "Kohtaaminen - Ryhmittymä"
 mermaids_config_encounter_faction_desc: "Määrää suhteet muihin olentoihin. Seireeni jahtaa aina pelaajia. Ryhmän vaihto voi tehdä iilimadoista vihamielisiä."
 mermaids_config_encounter_shoreambush: "Kohtaaminen - Rantaväijytys"
-mermaids_config_encounter_shoreambush_desc: "Odota ja laula rantavedessä ennen takaa-ajoa. Suosi läheisiä kammotusten ilmestymispaikkoja ja uponneita alttareita."
+mermaids_config_encounter_shoreambush_desc: "Odota ja laula rantavedessä ennen takaa-ajoa."
 mermaids_config_encounter_swimspeed: "Kohtaaminen - Uintinopeus"
 mermaids_config_encounter_swimspeed_desc: "Uintinopeus metreinä sekunnissa."
 

@@ -37,7 +37,7 @@ mermaids_config_encounter_chancepercent_desc: "적합한 수역에서 30초마�
 mermaids_config_encounter_faction: "조우 - 세력"
 mermaids_config_encounter_faction_desc: "다른 생물과의 관계를 정합니다. 세이렌은 계속 플레이어를 사냥하며 세력에 따라 거머리가 적대할 수 있습니다."
 mermaids_config_encounter_shoreambush: "조우 - 해안 매복"
-mermaids_config_encounter_shoreambush_desc: "추격 전에 얕은 물에서 노래하며 기다립니다. 근처의 혐오체 생성 지점과 물에 잠긴 제단을 선호합니다."
+mermaids_config_encounter_shoreambush_desc: "추격 전에 얕은 물에서 노래하며 기다립니다."
 mermaids_config_encounter_swimspeed: "조우 - 수영 속도"
 mermaids_config_encounter_swimspeed_desc: "초당 이동 거리(m)입니다."
 

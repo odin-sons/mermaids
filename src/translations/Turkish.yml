@@ -37,7 +37,7 @@ mermaids_config_encounter_chancepercent_desc: "Uygun sularda her 30 saniyede bir
 mermaids_config_encounter_faction: "Karşılaşma - Taraf"
 mermaids_config_encounter_faction_desc: "Diğer yaratıklarla ilişkileri belirler. Siren oyuncuları avlamaya devam eder. Taraf değişirse sülükler düşman olabilir."
 mermaids_config_encounter_shoreambush: "Karşılaşma - Kıyı pususu"
-mermaids_config_encounter_shoreambush_desc: "Kovalamadan önce sığ suda bekleyip şarkı söyler. Yakındaki Ucube oluşum noktalarını ve batık sunakları tercih eder."
+mermaids_config_encounter_shoreambush_desc: "Kovalamadan önce sığ suda bekleyip şarkı söyler."
 mermaids_config_encounter_swimspeed: "Karşılaşma - Yüzme hızı"
 mermaids_config_encounter_swimspeed_desc: "Saniyede metre cinsinden yüzme hızı."
 

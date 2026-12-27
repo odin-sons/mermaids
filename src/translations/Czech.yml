@@ -37,7 +37,7 @@ mermaids_config_encounter_chancepercent_desc: "Šance na výskyt ve vhodných vo
 mermaids_config_encounter_faction: "Setkání - Frakce"
 mermaids_config_encounter_faction_desc: "Určuje vztahy s tvory. Siréna dál loví hráče. Změna frakce může znepřátelit pijavice."
 mermaids_config_encounter_shoreambush: "Setkání - Léčka u břehu"
-mermaids_config_encounter_shoreambush_desc: "Před pronásledováním čekat a zpívat na mělčině. Upřednostnit blízká místa výskytu ohavností a potopené oltáře."
+mermaids_config_encounter_shoreambush_desc: "Před pronásledováním čekat a zpívat na mělčině."
 mermaids_config_encounter_swimspeed: "Setkání - Rychlost plavání"
 mermaids_config_encounter_swimspeed_desc: "Rychlost plavání v m/s."
 

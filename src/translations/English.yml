@@ -37,7 +37,7 @@ mermaids_config_encounter_chancepercent_desc: "Chance per 30 seconds in eligible
 mermaids_config_encounter_faction: "Encounter - Faction"
 mermaids_config_encounter_faction_desc: "Valheim faction for creature relations. The Siren still hunts players. Other factions may make leeches hostile."
 mermaids_config_encounter_shoreambush: "Encounter - ShoreAmbush"
-mermaids_config_encounter_shoreambush_desc: "Wait in coastal shallows and sing before pursuing. Prefer nearby Abomination spawners and submerged altars."
+mermaids_config_encounter_shoreambush_desc: "Sing in shallow water when a player approaches the shore."
 mermaids_config_encounter_swimspeed: "Encounter - SwimSpeed"
 mermaids_config_encounter_swimspeed_desc: "Swimming speed in metres per second."
 

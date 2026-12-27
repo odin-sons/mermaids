@@ -31,13 +31,15 @@ Wail - Prefabs = Leech:2
 ```
 
 - **Check the lock.** Join as a regular player with singing enabled locally. It should be off on the server and return to the local value after logout. Players can still adjust their own volume.
-- **Check encounters.** In a test world, temporarily set `Encounter - ChancePercent = 100` under `[Siren]` and swim near an open stretch of Ocean deeper than 3.25 m. This guarantees the chance roll only. A Siren still needs a valid site, an eligible player and enough distance from other Sirens. Restore the default `20` afterwards.
+- **Check encounters.** In a test world, temporarily set `Encounter - ChancePercent = 100` under `[Siren]` and swim near an Ocean shelf 2–12 m deep. This guarantees the chance roll only. A Siren still needs a valid site, an eligible player and room under the zone population limit. Restore the default `20` afterwards.
 - **Disable natural spawns.** Set `Encounter - ChancePercent = 0`. Existing Sirens remain and console spawning still works.
 - **Check reinforcements.** Leave `Wail - Enabled` and `Wail - SpawnIfMissing` on. Stay in the water. A Siren can summon new creatures only while targeting a swimmer. A nearby wild leech prevents another group of leeches from spawning. The default `Wail - MaxCreatures = 4` includes eligible nearby wild creatures. Space, water depth and player bases can also limit the group. Use exact prefab IDs and counts from 1 to 12, separated by commas for multiple species. Clear the list to disable summons.
 
 ## Finding a Siren
 
-On a fresh installation, search the coasts of the **Swamp and Mistlands**. Mermaids checks eligible players every 30 seconds with a default 20% chance. Nearby players share an attempt. A Siren within 95 m prevents a new encounter. For an open-water test, use the Ocean example above.
+On a fresh installation, look along the **Swamp coast**. Existing configurations retain their biome selections. The default world spawn rule uses a 20% roll every 30 seconds. Valheim controls attempts, population and base protection. The default rule looks for water 2–12 m deep with a clear route to deeper water. A Siren can sing when she reaches the shallows.
+
+[ESP](https://github.com/JereKuusela/valheim-esp#creature-spawning) shows the zone rule. The actual position and level can vary. Choose one tool to edit a given rule. With Spawn That, export the current world spawners again after changing the mod list. Reusing an old numeric index can create a second rule. With Expand World Data, check the Siren entry in `expand_spawns.yaml`. Test each tool separately.
 
 To check the creature or its loot immediately, use a solo console command below. This bypasses the encounter rules.
 
@@ -53,3 +55,7 @@ Use these exact names regardless of language. Each spawn command creates an obje
 | `SirenNecklace` | Trinket | `spawn SirenNecklace 1` | One equippable Siren Necklace. |
 
 Direct item spawns skip death loot rolls. To test loot, kill the creature as a player. The necklace applies `Mermaids_SirenNecklace` (Quick Drying) and uses `Mermaids_SecondWind` (Second Wind) at full adrenaline. These are status effects. Internal templates, models and the fishing net visual have no public spawn IDs.
+
+## Optional mod guides
+
+[Drop That](integrations/drop-that.md) · [Creature Level and Loot Control](integrations/cllc.md) · [Epic Loot](integrations/epic-loot.md)

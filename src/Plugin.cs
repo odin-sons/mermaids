@@ -28,9 +28,12 @@ namespace Siren
         internal static BepInEx.Logging.ManualLogSource Log;
         internal static string ModVersion { get; private set; }
         Harmony harmony;
-        readonly SirenSpawner spawner = new SirenSpawner();
 
-        void Update() => spawner.Update();
+        void Update()
+        {
+            if (Player.m_localPlayer && ZNet.instance)
+                Siren.SyncSupport(Player.m_localPlayer);
+        }
 
         void Awake()
         {

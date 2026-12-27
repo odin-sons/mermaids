@@ -20,9 +20,6 @@ namespace Siren
         internal float Resistance;
         internal bool OnDeck;
 
-        internal static bool Near(Vector3 pos, float range) =>
-            Active.Exists(s => s && (s.transform.position - pos).sqrMagnitude < range * range);
-
         internal Vector3 HeadOffset()
         {
             var state = State(View.GetZDO());
@@ -956,6 +953,10 @@ namespace Siren
             var target = TargetSelection.Select(z, transform.position, out float nearest);
             if (!target)
             {
+                if (z.GetBool(NetworkState.Ambush))
+                    z.Set(NetworkState.Ambush, false);
+                if (State(z) == ActionId.Wait)
+                    Begin(z, ActionId.Swim);
                 Awareness(null, false);
                 body.SetMoveDir(Vector3.zero);
                 return;
@@ -965,8 +966,30 @@ namespace Siren
                 dir = transform.forward;
             body.SetLookDir(dir);
 
-            bool waiting =
-                z.GetBool(NetworkState.Ambush) && Settings.Shore.Value && Settings.Song.Value;
+            bool waiting = SingingSite(z, transform.position);
+            if (z.GetBool(NetworkState.Ambush) && !waiting)
+                z.Set(NetworkState.Ambush, false);
+            if (
+                !waiting
+                && state == ActionId.Swim
+                && Settings.Shore.Value
+                && Settings.Song.Value
+                && nearest >= 3.2f
+                && nearest <= Settings.SongRadius.Value
+                && !Aboard(target)
+                && !target.IsAttached()
+                && Submerged(target) <= .08f
+                && now >= z.GetLong(NetworkState.Song)
+                && now >= z.GetLong(NetworkState.Recover)
+                && now >= z.GetLong(NetworkState.Retreat)
+                && now >= z.GetLong(NetworkState.Finish)
+                && Rules.Shallow(WaterHabitat.Depth(transform.position))
+                && !Blocked(transform.position + Vector3.up * 1.6f, target.GetCenterPoint())
+            )
+            {
+                z.Set(NetworkState.Ambush, true);
+                waiting = true;
+            }
             if (
                 waiting
                 && !Aboard(target)
