@@ -4,17 +4,8 @@ namespace Siren
 {
     internal sealed partial class Siren
     {
-        static readonly int obstacles = LayerMask.GetMask(
-            "Default",
-            "static_solid",
-            "Default_small",
-            "piece",
-            "vehicle",
-            "terrain"
-        );
-
         static bool Blocked(Vector3 a, Vector3 b) =>
-            Physics.Linecast(a, b, obstacles, QueryTriggerInteraction.Ignore);
+            Physics.Linecast(a, b, WaterHabitat.Obstacles, QueryTriggerInteraction.Ignore);
 
         internal bool ContactBlocked(Player player) =>
             Blocked(body.GetCenterPoint(), player.GetCenterPoint());
@@ -28,7 +19,7 @@ namespace Siren
         static bool ArcBlocked(Vector3 from, Vector3 aim)
         {
             const float radius = .17f;
-            if (Physics.CheckSphere(from, radius, obstacles, QueryTriggerInteraction.Ignore))
+            if (Physics.CheckSphere(from, radius, WaterHabitat.Obstacles, QueryTriggerInteraction.Ignore))
                 return true;
             var point = from;
             for (int i = 1; i <= 10; i++)
@@ -43,7 +34,7 @@ namespace Siren
                         step.normalized,
                         out _,
                         step.magnitude,
-                        obstacles,
+                        WaterHabitat.Obstacles,
                         QueryTriggerInteraction.Ignore
                     )
                 )
@@ -70,6 +61,7 @@ namespace Siren
                 || now < z.GetLong(NetworkState.NetNext)
                 || now < z.GetLong(NetworkState.Recover)
                 || Time.time < nextSurvey
+                || !WaterHabitat.CanPull(p)
                 || !Rules.NetRange(range, WaterHabitat.Depth(p.transform.position), Submerged(p))
             )
                 return false;
@@ -268,7 +260,9 @@ namespace Siren
                 || range > 1.45f
                 || now < z.GetLong(NetworkState.Dive)
                 || now < z.GetLong(NetworkState.Recover)
-                || WaterHabitat.Depth(p.transform.position) > 3.15f
+                || (!bank && WaterHabitat.Depth(p.transform.position) > 3.15f)
+                || (bank && !OnBank(p))
+                || !WaterHabitat.CanPull(p)
                 || !bank
                     && (
                         Submerged(p) < .35f
@@ -333,6 +327,8 @@ namespace Siren
             if (
                 !(haul ? Settings.Grab.Value : Settings.Net.Value)
                 || !p
+                || !SirenAI.MayTarget(z, p)
+                || !WaterHabitat.CanPull(p)
                 || Aboard(p)
                 || p.IsAttached()
                 || p.IsRiding()
@@ -580,6 +576,8 @@ namespace Siren
             if (
                 !target
                 || target.IsDead()
+                || !SirenAI.MayTarget(data, target)
+                || !WaterHabitat.CanPull(target)
                 || Escaped(target, data)
                 || Aboard(target)
                 || target.IsAttached()

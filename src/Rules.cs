@@ -474,6 +474,10 @@ namespace Siren
         internal static bool HullRelativePose(ActionId id) =>
             id == ActionId.RailSong || id == ActionId.Rock || id == ActionId.Snatch;
 
+        const float WadingDepth = .8f;
+
+        internal static bool BankHeight(float height) => height >= -WadingDepth && height <= 1.25f;
+
         internal static bool Shallow(float depth) => depth >= 1 && depth <= 2;
 
         internal static bool Dislodge(bool helm, long age, float roll) =>
@@ -554,17 +558,37 @@ namespace Siren
         internal const float MaxSpawnDepth = 12f;
         internal const int ShoreRadius = 48;
 
-        // Sample actual terrain regardless of the biome ID or who supplied the spawn rule.
-        internal static bool CoastalHabitat(float x, float z, Func<float, float, float> depth)
-        {
-            if (!(depth(x, z) <= MaxSpawnDepth) || !HasExit(x, z, depth))
-                return false;
+        // Longship Upgrades also uses Ladder for climbing storage boxes on deck.
+        internal static bool BoardingLadder(string name, float useDistance, float distanceSquared) =>
+            name != "$lu_box_name" && useDistance > 0 && distanceSquared <= ShoreRadius * ShoreRadius;
 
-            const int step = 4;
+        // Sample actual terrain regardless of the biome ID or who supplied the spawn rule.
+        internal static bool CoastalHabitat(float x, float z, Func<float, float, float> depth) =>
+            depth(x, z) <= MaxSpawnDepth
+            && HasExit(x, z, depth)
+            && HasShallows(x, z, depth, requireShore: true);
+
+        // A bend or an obstacle between samples does not rule out a place to rest.
+        internal static bool HasShallows(
+            float x, float z, Func<float, float, float> depth, bool requireShore = false
+        )
+        {
+            bool shore = !requireShore, shallows = false;
+            const int step = 2;
             for (int dx = -ShoreRadius; dx <= ShoreRadius; dx += step)
                 for (int dz = -ShoreRadius; dz <= ShoreRadius; dz += step)
-                    if (dx * dx + dz * dz <= ShoreRadius * ShoreRadius && depth(x + dx, z + dz) < 0)
+                {
+                    if (dx * dx + dz * dz > ShoreRadius * ShoreRadius)
+                        continue;
+                    float sample = depth(x + dx, z + dz);
+                    // Level terrain may interpolate a few micrometres above the waterline.
+                    if (Math.Abs(sample) < .0001f)
+                        sample = 0;
+                    shore |= sample < 0;
+                    shallows |= sample >= 0 && sample <= WadingDepth;
+                    if (shore && shallows)
                         return true;
+                }
             return false;
         }
 

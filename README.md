@@ -13,7 +13,7 @@
 
 ### Encounters
 
-Look for Sirens along Swamp shores with access to deep water. They can start singing when they reach the shallows. They can also sing from the side of a moving boat. Lightning deals 1.5× damage by default.
+Look for Sirens along Swamp shores with access to deep water. They can lure you from the shallows or pull you off a low rock or platform. Without nearby shallows or a ship ladder, swimmers can still be attacked, but Sirens cannot pull them closer or drag them underwater. They can also sing from the side of a moving boat. Lightning deals 1.5× damage by default.
 
 - **Song** draws players toward the Siren. Taking the helm or holding fast protects you from the song.
 - **Ship attacks** include rocking the hull and pulling exposed players overboard. Face the Siren and block the grab. A parry also stuns her. A strong roll can break a player's grip.
@@ -119,7 +119,7 @@ Edit the `[Siren]` section of the config file while the game or server is stoppe
 
 The file also contains faction, damage, cooldown and individual attack settings. Audio levels are local to each player. Set a volume to `0` to mute that sound.
 
-For Ocean islands, set `Encounter - Biomes = Ocean`. The shallows must also be in the Ocean biome. Biome changes affect future spawns. Keep the default `Undead` faction if you want leeches to stay neutral toward the Siren.
+For Ocean islands, set `Encounter - Biomes = Ocean`. The spawn point itself must be in the Ocean biome. Biome changes affect future spawns. Keep the default `Undead` faction if you want leeches to stay neutral toward the Siren.
 
 A completed kiss poisons the player and drains 25 stamina or 18% of maximum breath with a supported diving mod. Set `Kiss - DrainResource = false` to disable the resource cost.
 
@@ -169,7 +169,7 @@ The author uses **fogrew** on all social platforms. For detailed logs, set `Log 
 
 ### Механики
 
-Ищите сирен у болотистых берегов с выходом к глубокой воде. На мелководье они могут начать петь. Сирена также может петь, ухватившись за борт движущегося судна. По умолчанию она получает в 1,5 раза больше урона от молний.
+Ищите сирен у болотистых берегов с выходом к глубокой воде. Сирена может заманить вас с мелководья или стащить с низкого камня или платформы. Если рядом с пловцом нет мелководья или корабельной лестницы, сирена всё ещё может атаковать, но не может притянуть его к себе или утащить под воду. Сирена также может петь, ухватившись за борт движущегося судна. По умолчанию она получает в 1,5 раза больше урона от молний.
 
 - **Пение** притягивает игроков к сирене. Пение не действует на тех, кто держится за поручень или управляет кораблём.
 - **Атаки на корабль.** Сирена раскачивает судно и стаскивает игроков за борт. Повернитесь к сирене и заблокируйте захват. Парирование также оглушит её. При сильном крене игрок может потерять опору.
@@ -220,7 +220,7 @@ The author uses **fogrew** on all social platforms. For detailed logs, set `Log 
 
 Также можно выбрать фракцию, настроить урон и интервалы между атаками, отключить отдельные способности. Громкость каждый игрок настраивает у себя. Значение `0` отключает соответствующий звук.
 
-Для встреч у океанических островов задайте `Encounter - Biomes = Ocean`. Само мелководье должно относиться к биому «Океан». Изменение действует на новые появления. Оставьте фракцию `Undead`, чтобы пиявки сохраняли нейтралитет к сирене.
+Для встреч у океанических островов задайте `Encounter - Biomes = Ocean`. Сама точка появления должна находиться в биоме «Океан». Изменение действует на новые появления. Оставьте фракцию `Undead`, чтобы пиявки сохраняли нейтралитет к сирене.
 
 Если сирена успевает поцеловать игрока, она отравляет его и отнимает 25 единиц выносливости или 18% максимального запаса воздуха при наличии совместимого мода. Параметр `Kiss - DrainResource = false` отключает расход выносливости и воздуха.
 
