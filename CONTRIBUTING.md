@@ -6,6 +6,80 @@ Run commands from the repository root with the .NET 9 SDK. The unit tests run wi
 dotnet run --project tests/Tests.csproj
 ```
 
+## Plan work
+
+Use the [Mermaids project guide](https://github.com/orgs/odin-sons/projects/3?pane=info)
+to choose a view. Keep the scope and acceptance criteria in the issue, the workflow
+status in the project and the target version in the milestone.
+
+### Write a development task
+
+Choose [Development task](.github/ISSUE_TEMPLATE/task.yml) from the
+[issue forms](https://github.com/odin-sons/mermaids/issues/new/choose).
+Start the title with an action verb and name the concrete outcome.
+Keep it short, as in “Enforce server settings” or “Expand translations to 24 languages”.
+
+| Section | What to include |
+| --- | --- |
+| Goal | What a player, administrator or contributor should be able to do. |
+| Context and references | Optional background, constraints and links. Explain what each screenshot, sketch or clip illustrates. |
+| Acceptance criteria | One observable outcome per checkbox. Tick it when verified. |
+| Verification notes | Special setup, reproduction steps and a link to the [test matrix](https://github.com/orgs/odin-sons/projects/3/views/12). |
+
+See [#4](https://github.com/odin-sons/mermaids/issues/4) for a worked example.
+
+### Report a bug
+
+Use the bug form or the compatibility form for a conflict with another mod.
+Include reproduction steps, expected and actual behavior, versions and whether you
+played alone, hosted a game or joined a dedicated server. For a conflict, name the
+other mod and mention what happened without it if you already tried that setup.
+
+A short excerpt from `LogOutput.log` is enough. Before uploading, search the copy
+for usernames, local paths, IP addresses, player IDs, passwords and tokens.
+Remove private details from logs and screenshots.
+
+### Triage and refine
+
+1. Review new issues in **Backlog**. Set **Release priority** on the issue after
+   considering impact and dependencies. For bugs, also set **Severity** based on
+   player impact. Both fields appear in the project. Leave unknown values blank.
+2. Use **Refinement** to agree on scope, acceptance criteria and test scenarios.
+   Split independently deliverable outcomes into sub-issues. Use **Blocked by**
+   for prerequisites. A parent can span releases, with a milestone on each deliverable.
+3. When a technical question could change the plan, create a **Spike** under the
+   affected issue. State the question, run the smallest useful check and record the
+   evidence and recommendation. Update the parent before closing the Spike.
+   A research-only Spike can stay outside a release.
+4. Assign a version milestone once the release scope is agreed. Use **Ready** when
+   the work is clear and prerequisites are met. Move it to **In Progress** when work
+   starts and **Testing** when the change is available to verify.
+5. Return failed work to **In Progress** with reproduction steps. Mark it **Done**
+   once the acceptance criteria and planned checks pass. Close a parent when all
+   its required outcomes are complete.
+
+### Plan and record tests
+
+Use [Plan tests](https://github.com/orgs/odin-sons/projects/3/views/12) to select
+checks for each deliverable. [Run tests](https://github.com/orgs/odin-sons/projects/3/views/8)
+shows the same fields for issues in **Testing**.
+
+| Risk | Fields to consider |
+| --- | --- |
+| Gameplay, hosting and client agreement | Solo, Dedicated, Two players |
+| World generation and saved data | Existing world, New world |
+| Installation and migration | Clean install, Upgrade, Uninstall |
+| Optional dependencies and mod interactions | Test with |
+
+Leave unplanned checks blank. Set selected scenarios to **Required**, then **Passed**
+or **Failed** after running them. In **Test with**, mark each configuration separately,
+for example `✅ CLLC alone · ⏳ CLLC + Epic Loot`. Use ❌ for a failure.
+Apply the compatibility label to integration work and reported conflicts.
+
+Record versions, reproduction steps and failure evidence in an issue comment.
+Keep results in the matrix so a retest requires only one update. Distinguish automated
+checks from in-game observations. A server probe alone cannot verify client behavior.
+
 ## Build the plugin
 
 Install Valheim and [BepInExPack for Valheim](https://github.com/AzumattDev/BepInEx) (`denikson-BepInExPack_Valheim`). Set the paths to your game and profile. Omit BepInExPath when BepInEx is installed directly inside the game directory.
@@ -108,7 +182,17 @@ Before merging a release branch into `main`, finalize the version section on the
 
 ## Release workflow
 
+Review the scope in [Plan releases](https://github.com/orgs/odin-sons/projects/3/views/2).
+Prefix the milestone title with a two-digit sequence number so groups sort in release
+order, for example `01 · v1.1.0`, `02 · v1.2.0` and `10 · v1.10.0`. Keep the Git tag
+in `vX.Y.Z` format. Before tagging, review outstanding
+issues and test results. Move deferred work to a later milestone or the backlog.
+
 Choose the [release version](#versioning) and create a branch such as `release/1.1.0` from `main`. Branch features from that release branch and merge them back into it. Merge the reviewed release into `main` before tagging.
+
+Name branches linked to an issue `<type>/<task-id>-<short-description>`. Use the issue number without `#` and a short lowercase description with hyphens, for example `feature/4-server-settings`.
+
+To show the branch under **Development**, [create it from the issue](https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/creating-a-branch-for-an-issue) before the first push. Select the published release branch as its source. For example, run `gh issue develop 4 --base release/1.1.0 --name feature/4-server-settings` and verify with `gh issue develop 4 --list`. If work started locally, fetch and compare the remote branch before pushing the local commits. Avoid recreating a branch that already exists on GitHub.
 
 Pushes to branches and pull requests run CI without publishing credentials. CI runs the console tests, downloads Valheim dedicated server references through anonymous SteamCMD, verifies the BepInExPack checksum, builds Release and validates the TCLI archive. The `mermaids-release` artifact contains the installable ZIP and draft notes. Only the standard configuration is published.
 
@@ -125,5 +209,9 @@ Set these GitHub Actions secrets before tagging a release.
 3. To verify locally after building Release, install TCLI with `dotnet tool install --global tcli --version 0.2.4` and run `./.github/scripts/package.ps1 -Tag vX.Y.Z` in PowerShell 7 with the actual version. Inspect .local/release/. No upload occurs.
 4. Only when ready to publish, push a `vX.Y.Z` tag pointing to the reviewed commit. The tag runs CI again. A clean VirusTotal scan of the exact ZIP is required before Thunderstore, Hexium and GitHub Releases run in order. GitHub uses its automatic token with write access only in the final job.
 5. If a later job fails, check the stores for a completed submission and re-run only failed jobs in the same workflow run. Do not move a released tag or overwrite a published version.
+6. After publication, link the GitHub release in the milestone description and close
+   the milestone. Update the [current release board](https://github.com/orgs/odin-sons/projects/3/views/1)
+   filter using the full next milestone title, for example `milestone:"02 · v1.2.0"`,
+   and save the view.
 
 After the Hexium upload, [Hexium metadata](.github/workflows/hexium-metadata.yml) sets the install location to both client and server and replaces the editable tags. Maintain the tag list in that workflow. To update the existing listing without uploading a ZIP, run **Actions → Hexium metadata → Run workflow** on `main`. Manage the license on Hexium separately.

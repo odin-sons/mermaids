@@ -1,0 +1,4 @@
+interface:
+  display_name: "Mermaids Review"
+  short_description: "Review a Mermaids change or release for regressions"
+  default_prompt: "Use $mermaids-review to review this change and report evidence and remaining risks."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Mermaids Integration"
+  short_description: "Check mod APIs, ownership and optional dependencies"
+  default_prompt: "Use $mermaids-integration to compare the available mod APIs and verify optional dependency behavior."

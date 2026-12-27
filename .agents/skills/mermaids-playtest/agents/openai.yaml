@@ -1,0 +1,4 @@
+interface:
+  display_name: "Mermaids Playtest"
+  short_description: "Verify Mermaids in isolated Valheim sessions"
+  default_prompt: "Use $mermaids-playtest to verify the change in an isolated Valheim session and report coverage."
