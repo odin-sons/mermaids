@@ -37,7 +37,7 @@ mermaids_config_encounter_chancepercent_desc: "Probabilidad cada 30 segundos en 
 mermaids_config_encounter_faction: "Encuentro - Facción"
 mermaids_config_encounter_faction_desc: "Facción de Valheim que determina la relación con otras criaturas. La sirena sigue cazando jugadores. Otras facciones pueden volver hostiles a las sanguijuelas."
 mermaids_config_encounter_shoreambush: "Encuentro - Emboscada costera"
-mermaids_config_encounter_shoreambush_desc: "Esperar y cantar en aguas poco profundas antes de iniciar la persecución. Dar preferencia a los puntos de aparición de abominaciones y altares sumergidos cercanos."
+mermaids_config_encounter_shoreambush_desc: "Esperar y cantar en aguas poco profundas antes de iniciar la persecución."
 mermaids_config_encounter_swimspeed: "Encuentro - Velocidad de nado"
 mermaids_config_encounter_swimspeed_desc: "Velocidad de nado en metros por segundo."
 

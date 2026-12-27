@@ -37,7 +37,7 @@ mermaids_config_encounter_chancepercent_desc: "Szansa co 30 sekund na odpowiedni
 mermaids_config_encounter_faction: "Spotkanie - Frakcja"
 mermaids_config_encounter_faction_desc: "Frakcja w Valheim określająca stosunek do innych stworzeń. Syrena nadal poluje na graczy. Po zmianie frakcji pijawki mogą stać się wrogie."
 mermaids_config_encounter_shoreambush: "Spotkanie - Zasadzka przy brzegu"
-mermaids_config_encounter_shoreambush_desc: "Przed pościgiem syrena czeka na płyciźnie i śpiewa. Preferuje pobliskie miejsca pojawiania się plugastw i zatopione ołtarze."
+mermaids_config_encounter_shoreambush_desc: "Przed pościgiem syrena czeka na płyciźnie i śpiewa."
 mermaids_config_encounter_swimspeed: "Spotkanie - Prędkość pływania"
 mermaids_config_encounter_swimspeed_desc: "Prędkość pływania w metrach na sekundę."
 

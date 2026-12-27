@@ -37,7 +37,7 @@ mermaids_config_encounter_chancepercent_desc: "Вероятность появл
 mermaids_config_encounter_faction: "Встреча - Фракция"
 mermaids_config_encounter_faction_desc: "Фракция определяет отношение других существ. Пиявки нейтральны к Undead. Сирена продолжает охоту на игроков."
 mermaids_config_encounter_shoreambush: "Встреча - Засада на мелководье"
-mermaids_config_encounter_shoreambush_desc: "Засада у берега имеет приоритет перед открытым морем."
+mermaids_config_encounter_shoreambush_desc: "Петь на мелководье, когда игрок подходит к берегу."
 mermaids_config_encounter_swimspeed: "Встреча - Скорость плавания"
 mermaids_config_encounter_swimspeed_desc: "Скорость плавания в метрах в секунду."
 

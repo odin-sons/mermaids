@@ -37,7 +37,7 @@ mermaids_config_encounter_chancepercent_desc: "โอกาสเกิดทุ
 mermaids_config_encounter_faction: "การเผชิญหน้า - ฝ่าย"
 mermaids_config_encounter_faction_desc: "กำหนดความสัมพันธ์กับสิ่งมีชีวิตอื่น ไซเรนยังคงล่าผู้เล่น การเปลี่ยนฝ่ายอาจทำให้ปลิงเป็นศัตรู"
 mermaids_config_encounter_shoreambush: "การเผชิญหน้า - ซุ่มโจมตีริมฝั่ง"
-mermaids_config_encounter_shoreambush_desc: "รอและร้องเพลงในน้ำตื้นก่อนออกไล่ล่า โดยเลือกจุดเกิดของอสูรกายและแท่นบูชาใต้น้ำที่อยู่ใกล้ก่อน"
+mermaids_config_encounter_shoreambush_desc: "รอและร้องเพลงในน้ำตื้นก่อนออกไล่ล่า"
 mermaids_config_encounter_swimspeed: "การเผชิญหน้า - ความเร็วในการว่ายน้ำ"
 mermaids_config_encounter_swimspeed_desc: "ความเร็วในการว่ายน้ำเป็นเมตรต่อวินาที"
 

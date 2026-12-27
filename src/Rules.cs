@@ -519,8 +519,6 @@ namespace Siren
         internal const float Radius = 18f;
         internal const float WaterDepth = 1.36f;
         internal const float GripDepth = 3.55f;
-        internal const long Cooldown = 240000;
-        internal const long Attempt = 30000;
         internal const long Bite = 2400;
         internal const long Release = 3000;
 
@@ -548,8 +546,41 @@ namespace Siren
         internal static bool Approach(long elapsed, float dot, float range) =>
             elapsed >= CircleTime && (Behind(dot) || range > 5f);
 
-        internal static bool Habitat(bool biome, float depth, int openRays, bool shore) =>
-            biome && depth >= 3.25f && openRays >= 3 && shore;
+        internal const float SpawnDepth = 2f;
+        internal const float PassageDepth = 1.6f;
+        internal const float ExitDepth = 3.25f;
+        internal const int ExitDistance = 36;
+
+        // A spawn rule shares its altitude range across all selected biomes.
+        // Ocean floors can lie well below the coastal range. Use Valheim's default there.
+        internal static float MinimumSpawnAltitude(bool includesOcean) => includesOcean ? -1000f : -12f;
+
+        // A straight, two-metre-wide corridor suits the local steering used by Sirens.
+        internal static bool HasExit(float x, float z, Func<float, float, float> depth)
+        {
+            bool Clear(float u, float v) =>
+                depth(u + 1, v) >= PassageDepth && depth(u - 1, v) >= PassageDepth
+                && depth(u, v + 1) >= PassageDepth && depth(u, v - 1) >= PassageDepth;
+
+            if (!(depth(x, z) >= SpawnDepth) || !Clear(x, z))
+                return false;
+            for (int i = 0; i < 12; i++)
+            {
+                float dx = (float)Math.Sin(i * Math.PI / 6);
+                float dz = (float)Math.Cos(i * Math.PI / 6);
+                if (!(depth(x + dx * ExitDistance, z + dz * ExitDistance) >= ExitDepth))
+                    continue;
+                for (int step = 1; step <= ExitDistance; step++)
+                {
+                    float u = x + dx * step, v = z + dz * step;
+                    if (!(depth(u, v) >= PassageDepth) || !Clear(u, v))
+                        break;
+                    if (step == ExitDistance)
+                        return true;
+                }
+            }
+            return false;
+        }
 
         internal static ActionId Choose(
             float distance,

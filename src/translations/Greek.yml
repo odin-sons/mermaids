@@ -37,7 +37,7 @@ mermaids_config_encounter_chancepercent_desc: "Πιθανότητα εμφάνι
 mermaids_config_encounter_faction: "Συνάντηση - Παράταξη"
 mermaids_config_encounter_faction_desc: "Η παράταξη του Valheim που καθορίζει τις σχέσεις με άλλα πλάσματα. Η Σειρήνα εξακολουθεί να κυνηγά παίκτες. Με άλλη παράταξη οι βδέλλες μπορεί να γίνουν εχθρικές."
 mermaids_config_encounter_shoreambush: "Συνάντηση - Ενέδρα στην ακτή"
-mermaids_config_encounter_shoreambush_desc: "Η Σειρήνα περιμένει στα ρηχά και τραγουδά πριν ξεκινήσει την καταδίωξη. Προτιμά κοντινά σημεία εμφάνισης Βδελυγμάτων και βυθισμένους βωμούς."
+mermaids_config_encounter_shoreambush_desc: "Η Σειρήνα περιμένει στα ρηχά και τραγουδά πριν ξεκινήσει την καταδίωξη."
 mermaids_config_encounter_swimspeed: "Συνάντηση - Ταχύτητα κολύμβησης"
 mermaids_config_encounter_swimspeed_desc: "Ταχύτητα κολύμβησης σε μέτρα ανά δευτερόλεπτο."
 

@@ -1,12 +1,12 @@
 # Mermaids 1.1.0 · Creature Level and Loot Control
 
-[Mermaids configuration](../../README.md#configuration)
+[Server guide](../server-guide.md) · [Prefab IDs](../server-guide.md#prefab-ids)
 
 Use [Creature Level and Loot Control (CLLC) 5.0.7](https://valheim.hexium.gg/mods/Smoothbrain/CreatureLevelAndLootControl) for the checks below. Install matching versions on the server and clients. The older 4.6.4 build failed to initialize on the tested Valheim 1.0.32 installation with `MissingFieldException` for `ZRoutedRpc.Everybody`. Check the BepInEx startup log first if level settings seem to have no effect.
 
 ## How levels and drops interact
 
-Mermaids creates natural Sirens and reinforcements directly in this build. A forced CLLC star did not apply to the Ocean encounter. The level argument in `spawn Siren 1 2` requests one star. CLLC can still apply effects, infusions and loot rules.
+Valheim's world spawner now handles natural Sirens. CLLC assigned one star (level 2, 360 HP) in the Swamp test with one star forced. Mermaids still creates reinforcements directly. The level argument in `spawn Siren 1 2` requests one star. CLLC can still apply effects, infusions and loot rules.
 
 - With default health settings the level 1 Siren had **180 HP** and the level 2 Siren had **360 HP**.
 - With CLLC's default `CalculateChance` mode, the one-star loot tests yielded up to **two Siren Necklaces** from a successful roll. The trophy stayed at one with `Creatures can drop multiple trophies = Off`. A stack of two does not by itself indicate two death rolls.
@@ -26,7 +26,7 @@ Maximum stars = One
 Shift level up chance for no star vanilla creatures = 0
 ```
 
-In the test profile, use this `CreatureConfig.yml`. Restart, try the console commands `spawn Siren 1 1` and `spawn Siren 1 2` and compare with an ocean encounter (`Encounter - Biomes = Ocean`). Restore both files and restart afterwards.
+In the test profile, use this `CreatureConfig.yml`. Restart, try the [two console levels](../server-guide.md#prefab-ids) and compare with an [ocean encounter](../server-guide.md#restrict-encounters-to-the-ocean). Restore both files and restart afterwards.
 
 ```yaml
 Siren:
@@ -43,7 +43,7 @@ Leech:
 
 | Spawn path | Observed level | HP | Effect | Infusion |
 | --- | ---: | ---: | --- | --- |
-| Ocean Siren (direct spawn) | 1 | 180 | None | Fire |
+| Ocean Siren (legacy direct spawn) | 1 | 180 | None | Fire |
 | Console Siren, requested level 1 | 1 | 180 | None | Fire |
 | Console Siren, requested level 2 | 2 | 360 | Quick | Fire |
 | Two leeches summoned by the Siren | 1 each | 60 each | None | None |
@@ -60,4 +60,4 @@ To leave star scaling to Valheim and the native drops, edit `BepInEx/config/org.
 Loot system to be used = Vanilla
 ```
 
-With Drop That configured to give seven coins and one necklace per kill, compare both console levels. In our test, both dropped seven coins and one Siren Necklace. The one-star Siren still had 360 HP. Restore your previous loot mode and restart to undo the change.
+With the [coin example](drop-that.md#guarantee-a-necklace-remove-bloodbags-and-add-coins), compare both console levels. In our test, both dropped seven coins and one Siren Necklace. The one-star Siren still had 360 HP. Restore your previous loot mode and restart to undo the change.

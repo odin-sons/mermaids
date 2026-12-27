@@ -23,9 +23,6 @@ namespace Siren
         internal static ConfigEntry<SpawnBiomes> Biomes;
         internal static ConfigEntry<Character.Faction> Faction;
 
-        internal static bool Allows(Heightmap.Biome biome) =>
-            (Biomes.Value & (SpawnBiomes)(int)biome) != 0;
-
         internal const string Section = "Siren";
 
         internal static string Key(string group, string key) => group + " - " + key;
@@ -189,12 +186,7 @@ namespace Siren
                     Describe(group, key, new AcceptableValueRange<float>(min, max))
                 );
 
-#if OCEAN_DEFAULT
-            const SpawnBiomes defaults =
-                SpawnBiomes.Swamp | SpawnBiomes.Mistlands | SpawnBiomes.Ocean;
-#else
-            const SpawnBiomes defaults = SpawnBiomes.Swamp | SpawnBiomes.Mistlands;
-#endif
+            const SpawnBiomes defaults = SpawnBiomes.Swamp;
             Biomes = Gameplay(
                 Key("Encounter", "Biomes"),
                 defaults,

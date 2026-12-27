@@ -18,25 +18,6 @@ namespace Siren
 
         public override bool UpdateAI(float dt) => UpdateBase(this, dt);
 
-        internal static void ReplaceOnTemplate(GameObject prefab)
-        {
-            if (prefab.activeInHierarchy)
-                throw new System.InvalidOperationException("The Siren template must be inactive");
-
-            var neck = prefab.GetComponent<MonsterAI>();
-            var brain = prefab.AddComponent<SirenAI>();
-            brain.m_pathAgentType = neck.m_pathAgentType;
-            brain.m_randomCircleInterval = neck.m_randomCircleInterval;
-            brain.m_viewRange = neck.m_viewRange;
-            brain.m_viewAngle = neck.m_viewAngle;
-            brain.m_hearRange = neck.m_hearRange;
-            brain.m_avoidWater = false;
-            brain.m_canBeAlerted = true;
-            brain.m_alertedEffects = new EffectList();
-            // The clone must have exactly one BaseAI before Character.Awake runs.
-            DestroyImmediate(neck);
-        }
-
         internal void Circle(Vector3 point) => RandomMovementArroundPoint(.05f, point, 3.4f, false);
 
         internal void UpdateAwareness(Player player, bool attacking)

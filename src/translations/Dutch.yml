@@ -37,7 +37,7 @@ mermaids_config_encounter_chancepercent_desc: "Kans per 30 seconden in geschikt 
 mermaids_config_encounter_faction: "Ontmoeting - Factie"
 mermaids_config_encounter_faction_desc: "Bepaalt de relatie met andere wezens. De sirene blijft op spelers jagen. Andere facties kunnen bloedzuigers vijandig maken."
 mermaids_config_encounter_shoreambush: "Ontmoeting - Hinderlaag aan de kust"
-mermaids_config_encounter_shoreambush_desc: "Wacht en zing in ondiep water vóór de jacht. Geef voorrang aan plekken waar gruwelen verschijnen en aan nabije verzonken altaren."
+mermaids_config_encounter_shoreambush_desc: "Wacht en zing in ondiep water vóór de jacht."
 mermaids_config_encounter_swimspeed: "Ontmoeting - Zwemsnelheid"
 mermaids_config_encounter_swimspeed_desc: "Zwemsnelheid in m/s."
 

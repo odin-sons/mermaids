@@ -37,7 +37,7 @@ mermaids_config_encounter_chancepercent_desc: "Probabilidade a cada 30 segundos 
 mermaids_config_encounter_faction: "Encontro - Facção"
 mermaids_config_encounter_faction_desc: "Facção de Valheim que define as relações com outras criaturas. A sereia continua caçando jogadores. Outras facções podem tornar as sanguessugas hostis."
 mermaids_config_encounter_shoreambush: "Encontro - Emboscada costeira"
-mermaids_config_encounter_shoreambush_desc: "Esperar e cantar em águas rasas junto à costa antes da perseguição. Dar preferência a pontos de aparecimento de abominações e altares submersos próximos."
+mermaids_config_encounter_shoreambush_desc: "Esperar e cantar em águas rasas junto à costa antes da perseguição."
 mermaids_config_encounter_swimspeed: "Encontro - Velocidade de natação"
 mermaids_config_encounter_swimspeed_desc: "Velocidade de natação em metros por segundo."
 

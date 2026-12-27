@@ -37,7 +37,7 @@ mermaids_config_encounter_chancepercent_desc: "Chans var 30:e sekund i lämpliga
 mermaids_config_encounter_faction: "Möte - Fraktion"
 mermaids_config_encounter_faction_desc: "Fraktion i Valheim som styr relationen till andra varelser. Sirenen jagar fortfarande spelare. Andra fraktioner kan göra blodiglar fientliga."
 mermaids_config_encounter_shoreambush: "Möte - Bakhåll vid stranden"
-mermaids_config_encounter_shoreambush_desc: "Vänta och sjung på grunt vatten innan jakten börjar. Föredra närliggande platser där styggelser dyker upp och altaren under vatten."
+mermaids_config_encounter_shoreambush_desc: "Vänta och sjung på grunt vatten innan jakten börjar."
 mermaids_config_encounter_swimspeed: "Möte - Simhastighet"
 mermaids_config_encounter_swimspeed_desc: "Simhastighet i meter per sekund."
 

@@ -37,7 +37,7 @@ mermaids_config_encounter_chancepercent_desc: "Імовірність появи
 mermaids_config_encounter_faction: "Зустріч - Фракція"
 mermaids_config_encounter_faction_desc: "Фракція Valheim, що визначає стосунки з іншими істотами. Сирена й далі полює на гравців. Зміна фракції може зробити п’явок ворожими."
 mermaids_config_encounter_shoreambush: "Зустріч - Засідка біля берега"
-mermaids_config_encounter_shoreambush_desc: "Чекати на прибережному мілководді й співати перед переслідуванням. Надавати перевагу найближчим місцям появи потвор і затопленим вівтарям."
+mermaids_config_encounter_shoreambush_desc: "Чекати на прибережному мілководді й співати перед переслідуванням."
 mermaids_config_encounter_swimspeed: "Зустріч - Швидкість плавання"
 mermaids_config_encounter_swimspeed_desc: "Швидкість плавання в метрах за секунду."
 

@@ -37,7 +37,7 @@ mermaids_config_encounter_chancepercent_desc: "適した水域で30秒ごとに�
 mermaids_config_encounter_faction: "遭遇 - 勢力"
 mermaids_config_encounter_faction_desc: "他の生物との関係を決める。プレイヤーは常に狙われる。勢力によっては蛭が敵対する。"
 mermaids_config_encounter_shoreambush: "遭遇 - 岸辺の待ち伏せ"
-mermaids_config_encounter_shoreambush_desc: "追跡前に浅瀬で歌いながら待つ。近くの忌まわしきものの出現地点や水没した祭壇を優先。"
+mermaids_config_encounter_shoreambush_desc: "追跡前に浅瀬で歌いながら待つ。"
 mermaids_config_encounter_swimspeed: "遭遇 - 泳ぐ速さ"
 mermaids_config_encounter_swimspeed_desc: "泳ぐ速さ（m/秒）。"
 

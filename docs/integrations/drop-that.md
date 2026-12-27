@@ -1,6 +1,6 @@
 # Mermaids 1.1.0 · Drop That
 
-[Mermaids configuration](../../README.md#configuration)
+[Server guide](../server-guide.md) · [Prefab IDs](../server-guide.md#prefab-ids)
 
 Mermaids supplies native Valheim drops. Install [Drop That](https://thunderstore.io/c/valheim/p/ASharpPen/Drop_That/) on the server and each client only if you want to edit them. In multiplayer, edit the **server's** `BepInEx/config/drop_that.character_drop.cfg`. In solo play, edit the local copy. The server sends its rules to connected clients.
 
@@ -69,7 +69,7 @@ ConditionKilledByEntityType = Player
 
 ## Verify and undo
 
-Run `dropthat:reload` in the solo console or restart the server and reconnect. Kill a fresh Siren. With CLLC, check the loot mode first (see Other loot mods below). The first example should give one Siren Necklace and seven coins without a bloodbag under vanilla scaling. The second should give two tails on a player kill. Check the ground and inventory. Restore the backup and reload to undo the changes. If another mod edits drops, check the result with just Mermaids and Drop That first.
+Run `dropthat:reload` in the solo console or restart the server and reconnect. Kill a fresh Siren. With CLLC, check the [loot mode](cllc.md#keep-mermaids-quantity-rules) first. The first example should give one Siren Necklace and seven coins without a bloodbag under vanilla scaling. The second should give two tails on a player kill. Check the ground and inventory. Restore the backup and reload to undo the changes. If another mod edits drops, check the result with just Mermaids and Drop That first.
 
 ## Other loot mods
 

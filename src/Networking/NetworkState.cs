@@ -36,7 +36,6 @@ namespace Siren
         internal const string LureFocus = "siren.lureFocus";
         internal const string NetGuard = "siren.netGuard";
         internal const string NetNext = "siren.netNext";
-        internal const string Next = "siren.next";
         internal const string NoTail = "siren.noTail";
         internal const string Origin = "siren.origin";
         internal const string Out = "siren.out";

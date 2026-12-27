@@ -37,7 +37,7 @@ mermaids_config_encounter_chancepercent_desc: "Probabilità ogni 30 secondi nell
 mermaids_config_encounter_faction: "Incontro - Fazione"
 mermaids_config_encounter_faction_desc: "Regola i rapporti con le creature. La sirena continua a cacciare i giocatori. Altre fazioni possono rendere ostili le sanguisughe."
 mermaids_config_encounter_shoreambush: "Incontro - Agguato costiero"
-mermaids_config_encounter_shoreambush_desc: "Attende e canta nei bassifondi prima dell’inseguimento. Preferisce i punti di comparsa degli abomini e gli altari sommersi vicini."
+mermaids_config_encounter_shoreambush_desc: "Attende e canta nei bassifondi prima dell’inseguimento."
 mermaids_config_encounter_swimspeed: "Incontro - Velocità di nuoto"
 mermaids_config_encounter_swimspeed_desc: "Velocità di nuoto in m/s."
 

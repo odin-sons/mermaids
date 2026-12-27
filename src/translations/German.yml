@@ -37,7 +37,7 @@ mermaids_config_encounter_chancepercent_desc: "Chance alle 30 Sekunden in geeign
 mermaids_config_encounter_faction: "Begegnung - Fraktion"
 mermaids_config_encounter_faction_desc: "Valheim-Fraktion für das Verhalten gegenüber anderen Kreaturen. Die Sirene jagt weiterhin Spieler. Bei anderen Fraktionen können Blutegel feindselig werden."
 mermaids_config_encounter_shoreambush: "Begegnung - Uferhinterhalt"
-mermaids_config_encounter_shoreambush_desc: "Vor der Verfolgung im flachen Uferwasser warten und singen. Laichpunkte von Abscheulichkeiten und versunkene Altäre in der Nähe bevorzugen."
+mermaids_config_encounter_shoreambush_desc: "Vor der Verfolgung im flachen Uferwasser warten und singen."
 mermaids_config_encounter_swimspeed: "Begegnung - Schwimmtempo"
 mermaids_config_encounter_swimspeed_desc: "Schwimmgeschwindigkeit in Metern pro Sekunde."
 

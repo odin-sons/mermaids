@@ -1,6 +1,6 @@
 # Mermaids 1.1.0 · Epic Loot
 
-[Mermaids configuration](../../README.md#configuration)
+[Server guide](../server-guide.md) · [Prefab IDs](../server-guide.md#prefab-ids)
 
 [Epic Loot](https://thunderstore.io/c/valheim/p/RandyKnapp/EpicLoot/) 0.16.4 assigned `Siren` to `Tier4Mob` in the test world. **No Mermaids patch is needed with these defaults.** Installing Epic Loot adds a separate reward roll. It leaves the six native rows in place. A Siren Necklace and an Epic Loot item can therefore appear together.
 
@@ -8,7 +8,7 @@ To check your server, load the world once and inspect the server's `BepInEx/conf
 
 ## Check a kill
 
-Kill several ordinary and starred Sirens as a player. Look for the usual pearls and bloodbags alongside any additional reward. In our solo test with Drop That configured to give seven coins and a necklace, an ordinary Siren dropped `Yellow_Magic_ShardStone` alongside seven coins and a Siren Necklace. On a dedicated server, a one-star Siren dropped `Cyan_Magic_ShardStone` alongside pearls, bloodbags and a Siren Tail. These are examples of possible rewards.
+Kill several ordinary and starred Sirens as a player. Look for the usual pearls and bloodbags alongside any additional reward. In our solo test with the [coin example](drop-that.md#guarantee-a-necklace-remove-bloodbags-and-add-coins), an ordinary Siren dropped `Yellow_Magic_ShardStone` alongside seven coins and a Siren Necklace. On a dedicated server, a one-star Siren dropped `Cyan_Magic_ShardStone` alongside pearls, bloodbags and a Siren Tail. These are examples of possible rewards.
 
 We recorded one Epic Loot death callback per Siren across 21 scripted player kills. The dedicated server runs used one connected client, with seven kills without CLLC and eight with CLLC. Solo runs covered two kills with Drop That and four with CLLC. Each run had one active loot table for `Siren`. Several items from one kill can come from the same roll.
 

@@ -37,7 +37,7 @@ mermaids_config_encounter_chancepercent_desc: "Megjelenési esély megfelelő v�
 mermaids_config_encounter_faction: "Találkozás - Frakció"
 mermaids_config_encounter_faction_desc: "A többi lényhez fűződő viszonyt szabályozza. A szirén továbbra is játékosokra vadászik. Más frakciók ellenségessé tehetik a piócákat."
 mermaids_config_encounter_shoreambush: "Találkozás - Parti les"
-mermaids_config_encounter_shoreambush_desc: "Üldözés előtt a sekély vízben vár és énekel. Előnyben részesíti az ocsmányságok közeli megjelenési helyeit és az elsüllyedt oltárokat."
+mermaids_config_encounter_shoreambush_desc: "Üldözés előtt a sekély vízben vár és énekel."
 mermaids_config_encounter_swimspeed: "Találkozás - Úszási sebesség"
 mermaids_config_encounter_swimspeed_desc: "Úszási sebesség m/s-ban."
 
