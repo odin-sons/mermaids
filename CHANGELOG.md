@@ -10,6 +10,7 @@ Mermaids now supports 24 languages, custom translations and a wider range of tai
 
 ### Added
 
+- 🔌 **Connection details** — Missing CCS notices include additional unmatched ServerSync IDs when available.
 - ✨ **Server settings** Built-in ServerSync syncs gameplay by default. Active ConditionalConfigSync takes priority.
 - ✨ **Connection checks** Clients with CCS can also join ServerSync servers without restarting Valheim.
 - ✨ **22 new translations** In-game text and Configuration Manager now support 24 languages.
@@ -30,6 +31,7 @@ Mermaids introduces the Siren, whose song draws swimmers and sailors into danger
 
 ### Added
 
+- 🔌 **Connection details** — Missing CCS notices include additional unmatched ServerSync IDs when available.
 - ✨ **Siren encounters** Sirens spawn in the Swamp and Mistlands. Ocean spawns are optional.
 - ✨ **Underwater attacks** Sirens lure swimmers with song, cast nets and drag victims underwater.
 - ✨ **Ship attacks** Sirens rock ships and pull sailors overboard. Hold on or parry to stay aboard.

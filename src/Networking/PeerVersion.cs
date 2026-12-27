@@ -14,6 +14,19 @@ namespace Siren
 
         internal static string Hello(string version, SyncProvider provider) => version + "|" + provider;
 
+        // Never render arbitrary markup or control characters received from a peer.
+        internal static string DependencyNotice(string id, string minimum)
+        {
+            if (string.IsNullOrEmpty(id) || id.Length > 80 || !System.Version.TryParse(minimum, out var version))
+                return null;
+            if (version.Major == 0 && version.Minor == 0 && version.Build <= 0 && version.Revision <= 0)
+                return null;
+            foreach (char c in id)
+                if (!char.IsLetterOrDigit(c) && c != '.' && c != '-' && c != '_')
+                    return null;
+            return id + " ≥ " + version;
+        }
+
         internal bool Receive(string hello)
         {
             if (received)

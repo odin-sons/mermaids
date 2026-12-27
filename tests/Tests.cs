@@ -796,6 +796,12 @@ class Tests
             !Rules.Fresh(101, 0, 100) && !Rules.Fresh(10, 10, 100),
             "reject future or duplicate effects"
         );
+        Check(PeerVersion.DependencyNotice("local.required16", "1.0.0") == "local.required16 ≥ 1.0.0",
+            "show additional ServerSync minimum");
+        Check(PeerVersion.DependencyNotice("optional", "0.0.0") == null, "skip zero minimum");
+        Check(PeerVersion.DependencyNotice("<b>spoof</b>", "1.0") == null, "reject rich text");
+        Check(PeerVersion.DependencyNotice("bad", "one") == null, "ignore invalid version");
+        Check(PeerVersion.DependencyNotice(new string('a', 81), "1.0") == null, "limit identifier length");
         foreach (var provider in Enum.GetValues<SyncProvider>())
         {
             foreach (var other in Enum.GetValues<SyncProvider>())

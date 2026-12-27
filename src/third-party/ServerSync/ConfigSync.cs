@@ -1275,6 +1275,9 @@ internal class VersionCheck
 		if (!matched)
 		{
 			pkg.SetPos(0);
+			// A single ServerSync installation has no previous handler to report unknown IDs.
+			if (original is null && !ZNet.instance.IsServer())
+				Siren.ConnectionPatches.RecordUnclaimed(rpc, guid, minimumRequiredVersion);
 			if (original is not null)
 			{
 				original(rpc, pkg);

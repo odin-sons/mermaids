@@ -9,6 +9,17 @@ namespace Siren
         private static ZRpc client;
         // Shutdown runs before the menu displays the connection error.
         private static bool needsCcs;
+        private static readonly System.Collections.Generic.List<string> unclaimed = new();
+
+        internal static void RecordUnclaimed(ZRpc rpc, string id, string minimum)
+        {
+            if (rpc != client || unclaimed.Count >= 6)
+                return;
+            var entry = PeerVersion.DependencyNotice(id, minimum);
+            if (entry != null && !unclaimed.Contains(entry))
+                unclaimed.Add(entry);
+        }
+
         private static System.Collections.Generic.Queue<ZPackage> pending;
         private static ServerSync.ConfigSync.ClientSession session;
         private const string Hello = "Odin_Sons.Mermaids.Version";
@@ -26,6 +37,7 @@ namespace Siren
             {
                 EndSession();
                 needsCcs = false;
+                unclaimed.Clear();
                 client = connection;
             }
             var peer = new PeerVersion(server);
@@ -73,7 +85,12 @@ namespace Siren
             var label = __instance.m_connectionFailedError;
             var vanilla = Localization.instance.Localize("$error_incompatibleversion");
             if (label.text.StartsWith(vanilla, System.StringComparison.Ordinal))
-                label.text = Localization.instance.Localize("$mermaids_requires_ccs") + label.text.Substring(vanilla.Length);
+            {
+                string message = Localization.instance.Localize("$mermaids_requires_ccs") + label.text.Substring(vanilla.Length);
+                foreach (string entry in unclaimed)
+                    message += "\n" + entry;
+                label.text = message;
+            }
         }
 
         private static void Receive(ZRpc rpc, ZPackage package)
