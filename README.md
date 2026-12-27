@@ -146,6 +146,7 @@ Clients follow the server on each connection. A client with CCS can join a Serve
 
 - [Creature Level and Loot Control settings](https://github.com/odin-sons/mermaids/blob/HEAD/docs/integrations/cllc.md)
 - Use [BetterDiving](https://github.com/humansandbag/Valheim-Better-Diving-Mod) (HumanSandbag, MainStreetGaming), **VBDiving** (VitByr) or **SwimmingReworked** (Dzk) for oxygen loss during the Siren's kiss. Without a diving mod, the kiss drains stamina.
+- [Epic Loot rewards and tier checks](https://github.com/odin-sons/mermaids/blob/HEAD/docs/integrations/epic-loot.md)
 
 ### Removal
 
@@ -238,6 +239,7 @@ ServerSync встроен в Mermaids. Если на сервере и у все
 
 - [Настройки Creature Level and Loot Control](https://github.com/odin-sons/mermaids/blob/HEAD/docs/integrations/cllc.md)
 - С одним из модов [BetterDiving](https://github.com/humansandbag/Valheim-Better-Diving-Mod) (HumanSandbag, MainStreetGaming), **VBDiving** (VitByr) или **SwimmingReworked** (Dzk) поцелуй сирены расходует кислород. Без мода на погружение расходуется выносливость.
+- [Награды и проверка уровней Epic Loot](https://github.com/odin-sons/mermaids/blob/HEAD/docs/integrations/epic-loot.md)
 
 ### Удаление
 
