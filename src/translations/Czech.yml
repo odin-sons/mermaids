@@ -31,7 +31,7 @@ mermaids_config_audio_underwater_kiss_desc: "Použít podvodní mix. Po vypnutí
 
 # Encounter
 mermaids_config_encounter_biomes: "Setkání - Biomy"
-mermaids_config_encounter_biomes_desc: "Biomy přirozeného výskytu. Zrušením všech voleb výskyt zakážete. Oceán umožní volné moře i při číhání u břehu."
+mermaids_config_encounter_biomes_desc: "Biomy přirozeného výskytu. Zrušením všech voleb výskyt zakážete. Ve všech biomech je nutná blízkost souše."
 mermaids_config_encounter_chancepercent: "Setkání - Šance (%)"
 mermaids_config_encounter_chancepercent_desc: "Šance na výskyt ve vhodných vodách každých 30 sekund."
 mermaids_config_encounter_faction: "Setkání - Frakce"

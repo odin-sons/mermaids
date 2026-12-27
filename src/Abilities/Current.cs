@@ -4,11 +4,17 @@ namespace Siren
 {
     internal sealed partial class Siren
     {
+        static bool LureSite(Vector3 position, Player target)
+        {
+            float depth = WaterHabitat.Depth(position);
+            return Rules.Shallow(depth) || (depth > 2 && OnBank(target));
+        }
+
         static bool SingingSite(ZDO z, Vector3 position) =>
             Settings.Shore.Value
             && Settings.Song.Value
             && z.GetBool(NetworkState.Ambush)
-            && Rules.Shallow(WaterHabitat.Depth(position));
+            && LureSite(position, FindPlayer(z.GetZDOID(NetworkState.Awareness)));
 
         internal static Vector3 Draw(
             Ship.Speed mode,

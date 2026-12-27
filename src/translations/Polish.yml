@@ -31,7 +31,7 @@ mermaids_config_audio_underwater_kiss_desc: "Odtwarzaj wersję podwodną. Wyłą
 
 # Encounter
 mermaids_config_encounter_biomes: "Spotkanie - Biomy"
-mermaids_config_encounter_biomes_desc: "Biomy, w których syreny pojawiają się naturalnie. Odznacz wszystkie, aby to wyłączyć. Ocean pozwala na otwarte wody nawet przy włączonej zasadzce przy brzegu."
+mermaids_config_encounter_biomes_desc: "Biomy, w których syreny pojawiają się naturalnie. Odznacz wszystkie, aby to wyłączyć. W każdym biomie w pobliżu musi być ląd."
 mermaids_config_encounter_chancepercent: "Spotkanie - Szansa (%)"
 mermaids_config_encounter_chancepercent_desc: "Szansa co 30 sekund na odpowiednich wodach."
 mermaids_config_encounter_faction: "Spotkanie - Frakcja"

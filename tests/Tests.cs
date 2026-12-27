@@ -896,8 +896,33 @@ class Tests
         Diving();
         Audio();
         RailApproach();
-        Check(Rules.MinimumSpawnAltitude(false) == -12f, "coastal spawn limit");
-        Check(Rules.MinimumSpawnAltitude(true) <= -26f, "allow deep Ocean floors");
+        bool Coast(float water, float shore) =>
+            Rules.CoastalHabitat(0, 0, (x, z) => x >= shore ? -.1f : x >= shore - 2 ? .5f : water);
+        Check(Coast(12, 48), "coast at both limits");
+        Check(!Coast(12.01f, 20), "deep ocean next to land");
+        Check(!Coast(4, 49), "submerged shelf without nearby land");
+        Check(!Coast(26, 100), "open ocean");
+        Check(!Coast(1.9f, 12), "shallow coastline");
+        Check(Rules.CoastalHabitat(0, 0, (x, z) => Math.Min(6, Math.Abs(x - 20) * .4f - .1f)), "island");
+        Check(!Rules.CoastalHabitat(0, 0, (x, z) => Math.Max(0, 6 - x * .5f)), "level shelf");
+        Check(!Rules.CoastalHabitat(0, 0, (x, z) => Math.Max(-.000002f, 6 - x * .5f)), "level interpolation");
+        Check(!Rules.CoastalHabitat(0, 0, (x, z) => x >= 20 ? -1 : 6), "cliff");
+        Check(Rules.HasShallows(0, 0, (x, z) => x == 48 ? .8f : 24), "rest at range limit");
+        Check(!Rules.HasShallows(0, 0, (x, z) => 24), "no foothold");
+        Check(!Rules.HasShallows(0, 0, (x, z) => x >= 48 && z >= 2 ? .2f : 24), "outside radius");
+        Check(!Rules.HasShallows(0, 0, (x, z) => .81f), "too deep to rest");
+        Check(!Rules.HasShallows(0, 0, (x, z) => -3), "land alone is not shallow water");
+        Check(Rules.HasShallows(0, 0, (x, z) => x > 12 ? .1f : 24), "vertical shelf");
+        Check(Rules.HasShallows(0, 0, (x, z) => x == 16 && z == 8 ? .2f : x == 8 ? -3 : 24),
+            "shoal behind an obstacle");
+        Check(Rules.BoardingLadder("Ladder", 2, 48 * 48), "boarding ladder at range limit");
+        Check(Rules.BoardingLadder("Hull", 3, 10), "custom boarding ladder");
+        Check(!Rules.BoardingLadder("$lu_box_name", 1.5f, 10), "deck storage is not a boarding ladder");
+        Check(!Rules.BoardingLadder("Ladder", 0, 10), "unusable ladder");
+        Check(!Rules.BoardingLadder("Ladder", 2, 48 * 48 + 1), "ladder beyond range");
+        Check(Rules.BankHeight(-.8f) && Rules.BankHeight(1.25f), "low support");
+        Check(!Rules.BankHeight(1.26f) && !Rules.BankHeight(-.81f), "out of reach");
+        Check(!Rules.CoastalHabitat(0, 0, (x, z) => x*x + z*z < 49 ? 5 : -1), "pond");
         Check(Rules.HasExit(0, 0, (x, z) => 4), "open water");
         Check(!Rules.HasExit(0, 0, (x, z) => 2), "no deep endpoint");
         Check(!Rules.HasExit(0, 0, (x, z) => x*x + z*z < 49 ? 5 : 0), "isolated pit");

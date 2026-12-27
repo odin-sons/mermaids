@@ -18,7 +18,7 @@ Mermaids now supports 24 languages, custom translations and a wider range of tai
 
 ### Changed
 
-- 🌊 **Swamp encounters** — Valheim controls natural spawns. Sirens need a deep-water exit and can sing when they reach shore.
+- 🌊 **Swamp encounters** — Valheim spawns Sirens near shore with a deep-water exit. Stranded swimmers are safe from forced pulls.
 - 🧜 **Standalone Siren** — Sirens now use their own prefab and keep their existing spawn ID.
 - ⚓ **Ship rocking** — Sirens build up each swing and need a reachable rail on a light, narrow enough hull.
 - 🛡️ **Shield defense** — Block grabs and nets. Valheim and installed mods determine when a block becomes a parry.

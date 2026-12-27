@@ -31,7 +31,7 @@ mermaids_config_audio_underwater_kiss_desc: "Отключите для восп�
 
 # Encounter
 mermaids_config_encounter_biomes: "Встреча - Биомы"
-mermaids_config_encounter_biomes_desc: "Отметьте биомы появления. Ocean разрешает встречи в открытом море. Снимите все отметки для отключения."
+mermaids_config_encounter_biomes_desc: "Отметьте биомы появления. Снимите все отметки для отключения. Во всех биомах рядом должна быть суша."
 mermaids_config_encounter_chancepercent: "Встреча - Шанс, %"
 mermaids_config_encounter_chancepercent_desc: "Вероятность появления за одну попытку каждые 30 секунд."
 mermaids_config_encounter_faction: "Встреча - Фракция"

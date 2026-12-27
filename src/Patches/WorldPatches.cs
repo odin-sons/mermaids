@@ -12,7 +12,7 @@ namespace Siren
         static void CheckWater(SpawnSystem.SpawnData __0, ref UnityEngine.Vector3 __1, ref bool __result)
         {
             if (__result && __0.m_prefab && __0.m_prefab == SirenSpawner.Prefab)
-                __result = WaterHabitat.HasExit(__1);
+                __result = WaterHabitat.CoastalHabitat(__1);
         }
 
         [HarmonyPatch(typeof(ObjectDB), "UpdateRegisters"), HarmonyPrefix]

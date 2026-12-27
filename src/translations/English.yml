@@ -31,7 +31,7 @@ mermaids_config_audio_underwater_kiss_desc: "Play the underwater mix. Disable to
 
 # Encounter
 mermaids_config_encounter_biomes: "Encounter - Biomes"
-mermaids_config_encounter_biomes_desc: "Natural spawn biomes. Clear all to disable. Ocean permits open water even with ShoreAmbush enabled."
+mermaids_config_encounter_biomes_desc: "Natural spawn biomes. Clear all to disable. All biomes require nearby land."
 mermaids_config_encounter_chancepercent: "Encounter - ChancePercent"
 mermaids_config_encounter_chancepercent_desc: "Chance per 30 seconds in eligible waters."
 mermaids_config_encounter_faction: "Encounter - Faction"

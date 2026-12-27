@@ -34,28 +34,21 @@ namespace Siren
                 m_spawnDistance = 95,
                 m_spawnRadiusMin = 12,
                 m_spawnRadiusMax = 30,
+                m_minAltitude = -Rules.MaxSpawnDepth,
                 m_maxAltitude = -Rules.SpawnDepth,
                 m_groundOffset = .5f,
                 m_maxLevel = 1,
             };
-            ApplyBiomes(null, EventArgs.Empty);
+            ApplyDefaults(null, EventArgs.Empty);
             list.m_spawners.Add(rule);
             Settings.Chance.SettingChanged += ApplyDefaults;
-            Settings.Biomes.SettingChanged += ApplyBiomes;
-        }
-
-        static void ApplyBiomes(object sender, EventArgs args)
-        {
-            // Only update our own entry. External replacement rules belong to their author.
-            rule.m_biome = (Heightmap.Biome)(int)Settings.Biomes.Value;
-            rule.m_minAltitude = Rules.MinimumSpawnAltitude(
-                (rule.m_biome & Heightmap.Biome.Ocean) != 0
-            );
-            ApplyDefaults(sender, args);
+            Settings.Biomes.SettingChanged += ApplyDefaults;
         }
 
         static void ApplyDefaults(object sender, EventArgs args)
         {
+            // Only update our own entry. External replacement rules belong to their author.
+            rule.m_biome = (Heightmap.Biome)(int)Settings.Biomes.Value;
             rule.m_spawnChance = Settings.Chance.Value;
             rule.m_enabled = rule.m_biome != 0 && rule.m_spawnChance > 0;
         }
@@ -65,7 +58,7 @@ namespace Siren
             if (owner != scene)
                 return;
             Settings.Chance.SettingChanged -= ApplyDefaults;
-            Settings.Biomes.SettingChanged -= ApplyBiomes;
+            Settings.Biomes.SettingChanged -= ApplyDefaults;
             if (list)
                 list.m_spawners.Remove(rule);
             owner = null;

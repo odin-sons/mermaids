@@ -37,6 +37,8 @@ Restart and join the server. Check the **connected client**'s `BepInEx/Debug/spa
 
 ## Expand World Data 1.86.0
 
+A spawn rule tells Valheim where and how often to try creating a creature. The prefab is the creature itself. Being able to summon `Siren` from the console only confirms the prefab loaded.
+
 In `expand_world_data.cfg`, set `Spawn data = On` under `[3. Data]`. Load the world and stop the server. In `expand_world/expand_spawns.yaml`, replace only the existing Siren entry. Keep the rest of the generated list intact. If your file predates Mermaids, back it up and compare it with a fresh export from a disposable profile with the same mods.
 
 ```yaml
@@ -65,7 +67,7 @@ We tested the examples separately in solo play and with one client on a dedicate
 
 Swim near an unprotected Swamp coast. Use a fresh zone with no existing Siren nearby. Wait for a natural encounter. A console spawn skips the rule. Check the stars and whether the Siren responds to you. The interval controls attempts. Even at 100%, the game can reject every candidate.
 
-Both examples retain the water check. A candidate needs at least 2 m of water and a straight passage at least 1.6 m deep reaching water at least 3.25 m deep at 36 m. The wider altitude range in the YAML cannot bypass that check. The check samples terrain and cannot guarantee a path around logs or structures.
+Both examples retain the water check. A candidate needs 2–12 m of water, both dry terrain and shallow water within 48 m and a straight passage at least 1.6 m deep reaching water at least 3.25 m deep at 36 m. The same checks apply when a world spawn rule selects a custom biome. The Mermaids biome setting lists vanilla biomes only. Changing the biome name or widening the altitude range cannot bypass the habitat checks. The check samples terrain and cannot guarantee a path around logs or structures.
 
 Stop the server and restore the chosen tool's files from backup. Remove only files created for this test. Restart with the Mermaids chance still at zero and check that no new natural Sirens appear. Existing creatures may remain. Use a fresh test world or restore the original world backup before testing the other tool. Restore the original Mermaids settings and restart to resume regular encounters.
 

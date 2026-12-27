@@ -31,7 +31,7 @@ mermaids_config_audio_underwater_kiss_desc: "播放水下混音。关闭后轮�
 
 # Encounter
 mermaids_config_encounter_biomes: "遭遇 - 生态群系"
-mermaids_config_encounter_biomes_desc: "海妖自然生成的区域。取消全部选择可关闭自然生成。勾选海洋后，即使启用岸边伏击，海妖也能在外海出现。"
+mermaids_config_encounter_biomes_desc: "海妖自然生成的区域。取消全部选择可关闭自然生成。所有区域都需要靠近陆地。"
 mermaids_config_encounter_chancepercent: "遭遇 - 概率 (%)"
 mermaids_config_encounter_chancepercent_desc: "在符合条件的水域中，每 30 秒出现一次的概率。"
 mermaids_config_encounter_faction: "遭遇 - 阵营"

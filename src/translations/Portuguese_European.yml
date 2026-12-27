@@ -31,7 +31,7 @@ mermaids_config_audio_underwater_kiss_desc: "Usar a mistura subaquática. Desati
 
 # Encounter
 mermaids_config_encounter_biomes: "Encontro - Biomas"
-mermaids_config_encounter_biomes_desc: "Biomas onde a sereia surge naturalmente. Desmarque todos para impedir o aparecimento. Oceano permite o aparecimento em mar aberto mesmo com a emboscada costeira ativa."
+mermaids_config_encounter_biomes_desc: "Biomas onde a sereia surge naturalmente. Desmarque todos para impedir o aparecimento. Todos os biomas exigem terra firme nas proximidades."
 mermaids_config_encounter_chancepercent: "Encontro - Probabilidade (%)"
 mermaids_config_encounter_chancepercent_desc: "Probabilidade a cada 30 segundos em águas adequadas."
 mermaids_config_encounter_faction: "Encontro - Fação"

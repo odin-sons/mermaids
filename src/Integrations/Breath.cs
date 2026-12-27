@@ -167,6 +167,7 @@ namespace Siren
                 || !p
                 || State(z) != ActionId.Dive
                 || !SirenAI.MayTarget(z, p)
+                || !WaterHabitat.CanPull(p)
                 || !z.GetBool(NetworkState.Spent)
                 || z.GetZDOID(NetworkState.Target) != p.GetZDOID()
             )

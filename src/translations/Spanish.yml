@@ -31,7 +31,7 @@ mermaids_config_audio_underwater_kiss_desc: "Usar la mezcla submarina. Desactiva
 
 # Encounter
 mermaids_config_encounter_biomes: "Encuentro - Biomas"
-mermaids_config_encounter_biomes_desc: "Biomas de aparición natural. Desmarca todos para desactivarla. Océano permite apariciones en mar abierto incluso con la emboscada costera activada."
+mermaids_config_encounter_biomes_desc: "Biomas de aparición natural. Desmarca todos para desactivarla. En todos los biomas debe haber tierra firme cerca."
 mermaids_config_encounter_chancepercent: "Encuentro - Probabilidad (%)"
 mermaids_config_encounter_chancepercent_desc: "Probabilidad cada 30 segundos en aguas aptas."
 mermaids_config_encounter_faction: "Encuentro - Facción"

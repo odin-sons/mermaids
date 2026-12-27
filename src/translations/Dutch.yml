@@ -31,7 +31,7 @@ mermaids_config_audio_underwater_kiss_desc: "Gebruik de onderwatermix. Schakel u
 
 # Encounter
 mermaids_config_encounter_biomes: "Ontmoeting - Biomen"
-mermaids_config_encounter_biomes_desc: "Biomen waar sirenes van nature verschijnen. Deselecteer alle om dit uit te zetten. Oceaan staat open water toe, ook bij een hinderlaag aan de kust."
+mermaids_config_encounter_biomes_desc: "Biomen waar sirenes van nature verschijnen. Deselecteer alle om dit uit te zetten. In elk bioom moet er land in de buurt zijn."
 mermaids_config_encounter_chancepercent: "Ontmoeting - Kans (%)"
 mermaids_config_encounter_chancepercent_desc: "Kans per 30 seconden in geschikt water."
 mermaids_config_encounter_faction: "Ontmoeting - Factie"

@@ -31,7 +31,7 @@ mermaids_config_audio_underwater_kiss_desc: "Su altı ses karışımını kullan
 
 # Encounter
 mermaids_config_encounter_biomes: "Karşılaşma - Biyomlar"
-mermaids_config_encounter_biomes_desc: "Doğal oluşum bölgeleri. Tüm seçimleri kaldırarak kapatın. Okyanus, kıyı pususu açıkken de açık denize izin verir."
+mermaids_config_encounter_biomes_desc: "Doğal oluşum bölgeleri. Tüm seçimleri kaldırarak kapatın. Her biyomda yakınlarda kara bulunmalıdır."
 mermaids_config_encounter_chancepercent: "Karşılaşma - Olasılık (%)"
 mermaids_config_encounter_chancepercent_desc: "Uygun sularda her 30 saniyede bir ortaya çıkma olasılığı."
 mermaids_config_encounter_faction: "Karşılaşma - Taraf"

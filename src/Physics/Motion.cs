@@ -32,7 +32,9 @@ namespace Siren
             )
                 return false;
             var z = captor.View.GetZDO();
-            return Siren.State(z) == ActionId.Dive
+            return SirenAI.MayTarget(z, p)
+                && Siren.State(z) == ActionId.Dive
+                && WaterHabitat.CanPull(p)
                 && Rules.Face(Siren.Age(z))
                 && z.GetZDOID(NetworkState.Target) == p.GetZDOID()
                 && !captor.Escaped(p, z)
@@ -61,6 +63,10 @@ namespace Siren
                 var d = s.transform.position - p.transform.position;
                 if (action == ActionId.Swim)
                     s.Part(p, data);
+                if ((action == ActionId.Net || action == ActionId.Haul
+                    || action == ActionId.Dive || Siren.Singing(data))
+                    && !WaterHabitat.CanPull(p))
+                    continue;
                 if (action == ActionId.Net)
                     s.CheckNetGuard(p, data);
                 if (

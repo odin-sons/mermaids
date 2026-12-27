@@ -31,7 +31,7 @@ mermaids_config_audio_underwater_kiss_desc: "Víz alatti hangkeverés. Kikapcsol
 
 # Encounter
 mermaids_config_encounter_biomes: "Találkozás - Életközösségek"
-mermaids_config_encounter_biomes_desc: "Természetes előfordulási területek. Üresen nincs megjelenés. Az Óceán a parti les mellett is engedi a nyílt vizet."
+mermaids_config_encounter_biomes_desc: "Természetes előfordulási területek. Üresen nincs megjelenés. Minden biomban szárazföldnek kell lennie a közelben."
 mermaids_config_encounter_chancepercent: "Találkozás - Esély (%)"
 mermaids_config_encounter_chancepercent_desc: "Megjelenési esély megfelelő vízben 30 másodpercenként."
 mermaids_config_encounter_faction: "Találkozás - Frakció"

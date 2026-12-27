@@ -31,7 +31,7 @@ mermaids_config_audio_underwater_kiss_desc: "Unterwassermischung abspielen. Deak
 
 # Encounter
 mermaids_config_encounter_biomes: "Begegnung - Biome"
-mermaids_config_encounter_biomes_desc: "Biome, in denen Sirenen natürlich erscheinen. Leeren zum Deaktivieren. Ozean erlaubt offenes Wasser auch bei aktiviertem Uferhinterhalt."
+mermaids_config_encounter_biomes_desc: "Biome, in denen Sirenen natürlich erscheinen. Leeren zum Deaktivieren. In allen Biomen muss Land in der Nähe sein."
 mermaids_config_encounter_chancepercent: "Begegnung - Chance (%)"
 mermaids_config_encounter_chancepercent_desc: "Chance alle 30 Sekunden in geeigneten Gewässern."
 mermaids_config_encounter_faction: "Begegnung - Fraktion"

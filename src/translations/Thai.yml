@@ -31,7 +31,7 @@ mermaids_config_audio_underwater_kiss_desc: "ใช้เสียงที่�
 
 # Encounter
 mermaids_config_encounter_biomes: "การเผชิญหน้า - ชีวนิเวศ"
-mermaids_config_encounter_biomes_desc: "พื้นที่เกิดตามธรรมชาติ ยกเลิกทุกตัวเลือกเพื่อปิด เลือกมหาสมุทรเพื่อให้เกิดกลางทะเลได้แม้เปิดการซุ่มโจมตีริมฝั่ง"
+mermaids_config_encounter_biomes_desc: "พื้นที่เกิดตามธรรมชาติ ยกเลิกทุกตัวเลือกเพื่อปิด ทุกพื้นที่ต้องมีแผ่นดินอยู่ใกล้ ๆ"
 mermaids_config_encounter_chancepercent: "การเผชิญหน้า - โอกาส (%)"
 mermaids_config_encounter_chancepercent_desc: "โอกาสเกิดทุก 30 วินาทีในแหล่งน้ำที่เหมาะสม"
 mermaids_config_encounter_faction: "การเผชิญหน้า - ฝ่าย"
