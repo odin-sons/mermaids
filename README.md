@@ -16,9 +16,9 @@
 Look for Sirens in shallow water with access to the open sea in the Swamp and Mistlands. They can also sing from the side of a moving boat. Lightning deals 1.5× damage by default.
 
 - **Song** draws players toward the Siren. Taking the helm or holding fast protects you from the song.
-- **Ship attacks** include rocking the hull and pulling exposed players overboard. Face the Siren and raise a parry-capable weapon or shield just before her hands reach you. A strong roll can break a player's grip.
+- **Ship attacks** include rocking the hull and pulling exposed players overboard. Face the Siren and block the grab. A parry also stuns her. A strong roll can break a player's grip.
 - **Close combat** includes tail strikes, poison attacks and grabs. Hold jump for 1.8 seconds or swim away to escape an underwater grab.
-- **Nets** can be parried. Once caught, start a melee swing with a cutting, piercing or lightning weapon to escape. Area attacks do not cut the net. Lightning damage travels back to the Siren.
+- **Nets** can be blocked or parried. Once caught, start a melee swing with a cutting, piercing or lightning weapon to escape. Area attacks do not cut the net. Lightning damage travels back to the Siren.
 - **Loot** at the default resource rate includes 1–2 amber pearls, 1–2 bloodbags and a 25% chance of a ruby. A silver necklace (40%) is a separate valuable.
 - **Reinforcements.** By default, the Siren directs up to four nearby leeches to attack the player. If none are available, she summons up to three.
 
@@ -161,9 +161,9 @@ The author uses **fogrew** on all social platforms. For detailed logs, set `Log 
 Ищите сирен на мелководье с выходом в открытое море на Болотах и в Туманных землях. Сирена также может петь, ухватившись за борт движущегося судна. По умолчанию она получает в 1,5 раза больше урона от молний.
 
 - **Пение** притягивает игроков к сирене. Пение не действует на тех, кто держится за поручень или управляет кораблём.
-- **Атаки на корабль.** Сирена раскачивает судно и стаскивает игроков за борт. Чтобы парировать захват, повернитесь к сирене и поднимите щит или оружие с возможностью парирования перед самым касанием её рук. При сильном крене игрок может потерять опору.
+- **Атаки на корабль.** Сирена раскачивает судно и стаскивает игроков за борт. Повернитесь к сирене и заблокируйте захват. Парирование также оглушит её. При сильном крене игрок может потерять опору.
 - **Ближний бой.** Сирена бьёт хвостом, отравляет и хватает игроков. Чтобы вырваться из подводного захвата, удерживайте кнопку прыжка 1,8 секунды или плывите от сирены.
-- **Сеть** можно парировать. Если вас поймали, начните обычный взмах оружием с режущим, колющим или электрическим уроном. Атаки по площади сеть не режут. Урон молнией передаётся по тросу обратно сирене.
+- **Сеть** можно заблокировать или парировать. Если вас поймали, начните обычный взмах оружием с режущим, колющим или электрическим уроном. Атаки по площади сеть не режут. Урон молнией передаётся по тросу обратно сирене.
 - **Добыча** при обычном количестве ресурсов — 1–2 янтарные жемчужины, 1–2 мешочка с кровью и рубин с вероятностью 25%. Отдельно может выпасть серебряное колье (40%) для продажи.
 - **Призыв существ.** По умолчанию сирена направляет на игрока до четырёх пиявок поблизости. Если их рядом нет, она призывает до трёх новых.
 

@@ -2,6 +2,10 @@
 
 This changelog is inspired by [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Mermaids follows [Semantic Versioning 2.0.0](https://semver.org/).
 
+## [Unreleased]
+
+- 🛡️ **Shield defense** — Block grabs and nets. Valheim and installed mods determine when a block becomes a parry.
+
 ## [1.1.0] - In development
 
 **Manual upgrades** require [ValheimModding-YamlDotNet](https://thunderstore.io/c/valheim/p/ValheimModding/YamlDotNet/). Copy its `plugins` contents into `BepInEx/plugins/` on the server and each client. Mod managers handle this automatically.

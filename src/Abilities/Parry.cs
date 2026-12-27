@@ -11,7 +11,7 @@ namespace Siren
         // RPC_Stagger to the attacker owner. Suppress the launch during the round trip.
         internal bool GuardSnatch(Player p, ZDO data, long stamp, Ship ship)
         {
-            return Parry.PerfectBlock(body, p, stamp, -SnatchOut(data, ship), Age(data));
+            return Parry.TryBlock(body, p, stamp, -SnatchOut(data, ship), Age(data));
         }
 
         internal void CheckNetGuard(Player p, ZDO data)
@@ -34,14 +34,14 @@ namespace Siren
                 return;
             if (
                 p.IsBlocking()
-                && Parry.PerfectBlock(
+                && Parry.TryBlock(
                     body,
                     p,
                     data.GetLong(NetworkState.Start),
                     Flat(p.transform.position - transform.position).normalized
                 )
             )
-                BreakNet(p, data, true);
+                BreakNet(p, data, Parry.Parried);
         }
 
         void BreakNet(Player p, ZDO data, bool guard)
