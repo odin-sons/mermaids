@@ -59,3 +59,5 @@ Direct item spawns skip death loot rolls. To test loot, kill the creature as a p
 ## Optional mod guides
 
 [Drop That](integrations/drop-that.md) · [Creature Level and Loot Control](integrations/cllc.md) · [Epic Loot](integrations/epic-loot.md)
+
+[Custom Siren spawns with Spawn That or Expand World Data](integrations/custom-spawns.md)
