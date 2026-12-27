@@ -1,6 +1,9 @@
 name: Translation
 description: Correct a translation, share a review or contribute a new language.
 title: "[Translation] "
+type: Task
+labels: ["🌐 area: localization"]
+projects: ["odin-sons/3"]
 body:
   - type: markdown
     attributes:

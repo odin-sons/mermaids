@@ -1,0 +1,34 @@
+name: Development task
+description: Plan a specific change with acceptance criteria.
+type: Task
+projects: ["odin-sons/3"]
+body:
+  - type: markdown
+    attributes:
+      value: Start the title with an action verb and name the concrete outcome, e.g. **Enforce server settings**.
+  - type: textarea
+    id: goal
+    attributes:
+      label: Goal
+      description: What should someone be able to do when this is complete?
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Context and references
+      description: Add background, constraints, links, screenshots, sketches or short clips. Explain what each reference illustrates.
+  - type: textarea
+    id: criteria
+    attributes:
+      label: Acceptance criteria
+      description: Replace the example with one observable outcome per checkbox.
+      placeholder: |
+        - [ ] Leaving a server restores the player's local settings.
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Verification notes
+      description: Include special setup or reproduction steps. Record actual test results in the project matrix.
