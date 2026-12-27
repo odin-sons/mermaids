@@ -10,6 +10,21 @@ namespace Siren
                 ? -frame.forward * Mathf.Sign(right.x - left.x)
                 : frame.right * side;
 
+        // Check both hands against the local wave before committing to a rock.
+        internal static bool WithinReach(Ship ship, Vector3 left, Vector3 right)
+        {
+            bool Reachable(Vector3 local)
+            {
+                var point = ship.transform.TransformPoint(local);
+                float y = point.y;
+                point.y = ZoneSystem.instance.m_waterLevel;
+                float water = Floating.GetLiquidLevel(point, 1f, LiquidType.Water);
+                // A server can lack a loaded water volume at the hull.
+                return Rules.ReachableGrip(y - (water <= -10000f ? point.y : water));
+            }
+            return Reachable(left) && Reachable(right);
+        }
+
         internal static bool Find(
             Ship ship,
             Vector3 from,

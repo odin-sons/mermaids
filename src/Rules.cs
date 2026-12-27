@@ -371,6 +371,16 @@ namespace Siren
 
         internal const int RockDuration = 6000;
 
+        // Use the vanilla longship as the upper limit for mass and beam.
+        internal const float MaxRockMass = 2000f;
+        internal const float MaxRockBeam = 8f;
+        internal const float MaxGripHeight = 1.15f;
+
+        internal static bool CanRock(float mass, float beam) =>
+            mass > 0 && mass <= MaxRockMass && beam > 0 && beam <= MaxRockBeam;
+
+        internal static bool ReachableGrip(float height) => height >= 0 && height <= MaxGripHeight;
+
         // The tall posts at either end do not provide a usable grip.
         internal static float RailLimit(float length) => length * .25f;
 
@@ -475,17 +485,34 @@ namespace Siren
         internal static float Slide(float slope, float speed) =>
             -Math.Sign(slope) * speed * Smooth((Math.Abs(slope) - .208f) / .134f);
 
-        internal static float Roll(long age, float angle, float speed, float limit, float side)
+        // A pull and a push share a two-second cycle with the grip animation and sound.
+        internal static float RockSwing(float seconds)
         {
-            if (age < 0 || age >= RockDuration)
+            float strength = .22f + .78f * Smooth(seconds / 4.4f);
+            return strength * (float)Math.Sin(seconds * Math.PI);
+        }
+
+        internal static float RollTorque(
+            long age, float angle, float speed, float limit, float side,
+            float inverseInertia, float lever
+        )
+        {
+            if (age < 0 || age >= RockDuration || !(inverseInertia > 0) || !(lever > 0))
                 return 0;
-            // Damped roll servo with a soft stop and an eased final return.
-            float envelope = Smooth(age / 450f) * Smooth((RockDuration - age) / 850f);
-            float target = side * limit * envelope * (float)Math.Sin(age * Math.PI / 1000);
-            float torque = (target - angle) * .82f - speed * 8.5f;
-            if (Math.Abs(angle) >= limit && torque * angle > 0)
-                torque = 0;
-            return Math.Max(-16, Math.Min(16, torque));
+
+            float target = side * limit * RockSwing(age * .001f);
+            // Roll is in degrees, angular velocity in radians per second.
+            float drive = (target - angle) * .82f - speed * 8.5f;
+            if (Math.Abs(angle) >= limit && drive * angle > 0)
+                return 0;
+
+            // Limit both hand force and acceleration on light hulls. Blend out the
+            // grip without resetting the ship's angular velocity on release.
+            const float maxForce = 4000f;
+            float grip = Smooth(age / 450f) * Smooth((RockDuration - age) / 550f);
+            float maxTorque = Math.Min(maxForce * lever, 16f / inverseInertia);
+            float torque = drive / (inverseInertia + 1f / (2000f * lever));
+            return grip * Math.Max(-maxTorque, Math.Min(maxTorque, torque));
         }
 
         internal const float Reach = 2.15f;
