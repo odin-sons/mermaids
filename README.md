@@ -19,17 +19,24 @@ Look for Sirens in shallow water with access to the open sea in the Swamp and Mi
 - **Ship attacks** include rocking the hull and pulling exposed players overboard. Face the Siren and raise a parry-capable weapon or shield just before her hands reach you. A strong roll can break a player's grip.
 - **Close combat** includes tail strikes, poison attacks and grabs. Hold jump for 1.8 seconds or swim away to escape an underwater grab.
 - **Nets** can be parried. Once caught, start a melee swing with a cutting, piercing or lightning weapon to escape. Area attacks do not cut the net. Lightning damage travels back to the Siren.
-- **Loot** at the default resource rate includes 1–2 amber pearls, 1–2 bloodbags and a 25% chance of a ruby. A silver necklace (40%) is a separate valuable.
 - **Reinforcements.** By default, the Siren directs up to four nearby leeches to attack the player. If none are available, she summons up to three.
 
 ### Siren rewards
 
-All three drops roll independently. Their chances and quantities do not scale with stars or world resource rates by default.
+[Drop That row IDs and loot examples](https://github.com/odin-sons/mermaids/blob/HEAD/docs/integrations/drop-that.md)
 
-| Item | Chance | Use |
-| --- | ---: | --- |
-| Siren Tail | 20% | Trophy for an item stand |
-| Siren Necklace | 8% | Trinket. Doubles your base drying rate. At full adrenaline, Second Wind restores 35 stamina if Wet. The meter also resets when dry. Heat bonuses are additive. Rain and immersion still refresh Wet. |
+Each row rolls separately. These are the defaults for an unstarred Siren at the standard resource rate. **Scaling** means stars and world resource rates can affect the drop.
+
+| Prefab ID | Amount | Chance | Scaling |
+| --- | ---: | ---: | --- |
+| `AmberPearl` | 1–2 | 100% | Yes |
+| `Bloodbag` | 1–2 | 100% | Yes |
+| `Ruby` | 1 | 25% | Yes |
+| `SilverNecklace` | 1 | 40% | No |
+| `TrophySirenTail` | 1 | 20% | No |
+| `SirenNecklace` | 1 | 8% | No |
+
+**Siren Tail** is a trophy for an item stand. **Siren Necklace** is a trinket that doubles your base drying rate. Heat bonuses are additive. Rain and immersion still refresh Wet. At full adrenaline, Second Wind restores 35 stamina if Wet. The meter also resets when dry.
 
 ### Installation
 
@@ -166,17 +173,24 @@ The author uses **fogrew** on all social platforms. For detailed logs, set `Log 
 - **Атаки на корабль.** Сирена раскачивает судно и стаскивает игроков за борт. Чтобы парировать захват, повернитесь к сирене и поднимите щит или оружие с возможностью парирования перед самым касанием её рук. При сильном крене игрок может потерять опору.
 - **Ближний бой.** Сирена бьёт хвостом, отравляет и хватает игроков. Чтобы вырваться из подводного захвата, удерживайте кнопку прыжка 1,8 секунды или плывите от сирены.
 - **Сеть** можно парировать. Если вас поймали, начните обычный взмах оружием с режущим, колющим или электрическим уроном. Атаки по площади сеть не режут. Урон молнией передаётся по тросу обратно сирене.
-- **Добыча** при обычном количестве ресурсов — 1–2 янтарные жемчужины, 1–2 мешочка с кровью и рубин с вероятностью 25%. Отдельно может выпасть серебряное колье (40%) для продажи.
 - **Призыв существ.** По умолчанию сирена направляет на игрока до четырёх пиявок поблизости. Если их рядом нет, она призывает до трёх новых.
 
 ### Награды за сирену
 
-Шанс каждого предмета рассчитывается отдельно. По умолчанию звёзды и множитель ресурсов мира не влияют на количество и вероятность выпадения этих трёх предметов.
+[Идентификаторы строк и примеры для Drop That](https://github.com/odin-sons/mermaids/blob/HEAD/docs/integrations/drop-that.md)
 
-| Предмет | Шанс | Применение |
-| --- | ---: | --- |
-| Хвост сирены | 20% | Трофей для стойки |
-| Ожерелье сирены | 8% | Оберег. Удваивает базовую скорость высыхания. При полной шкале адреналина «Второе дыхание» восстанавливает 35 выносливости в состоянии «Мокрый». Шкала сбрасывается и у сухого игрока. Бонус от тепла прибавляется отдельно. Дождь и погружение по-прежнему обновляют состояние «Мокрый». |
+Игра рассчитывает каждую строку отдельно. В таблице приведены значения для сирены без звёзд при обычном количестве ресурсов в мире. В последнем столбце указано, влияют ли на добычу звёзды и множитель ресурсов.
+
+| ID предмета | Количество | Шанс | Масштабирование |
+| --- | ---: | ---: | --- |
+| `AmberPearl` | 1–2 | 100% | Да |
+| `Bloodbag` | 1–2 | 100% | Да |
+| `Ruby` | 1 | 25% | Да |
+| `SilverNecklace` | 1 | 40% | Нет |
+| `TrophySirenTail` | 1 | 20% | Нет |
+| `SirenNecklace` | 1 | 8% | Нет |
+
+**Хвост сирены** — трофей для стойки. **Ожерелье сирены** — оберег, удваивающий базовую скорость высыхания. Бонус от тепла прибавляется отдельно. Дождь и погружение по-прежнему обновляют состояние «Мокрый». При полной шкале адреналина «Второе дыхание» восстанавливает 35 выносливости в состоянии «Мокрый». Шкала сбрасывается и у сухого игрока.
 
 ### Установка
 
