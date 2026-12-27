@@ -161,6 +161,9 @@ class Tests
         Check(Rules.ReachableGrip(0) && Rules.ReachableGrip(1.15f), "grip limits");
         Check(!Rules.ReachableGrip(1.16f) && !Rules.ReachableGrip(-.01f), "high or submerged rail");
         Check(!Rules.ReachableGrip(float.NaN), "invalid water height");
+        Check(Rules.OnOuterRail(0) && Rules.OnOuterRail(.1f), "rounded outer lip");
+        Check(!Rules.OnOuterRail(.11f) && !Rules.OnOuterRail(1.66f), "recessed deck");
+        Check(!Rules.OnOuterRail(float.NaN), "invalid rail offset");
         Check(
             Rules.RockCycle(0) == 0
                 && Rules.RockCycle(1.99f) == 0

@@ -453,6 +453,7 @@ namespace Siren
         }
 
         Ship lastShip;
+        bool hasContact;
         Ship approachShip;
         float approachSide;
 
@@ -580,17 +581,16 @@ namespace Siren
                 left = leftContact;
                 right = rightContact;
                 side = lastSide;
-                return true;
+                return hasContact;
             }
-            if (!Rail.Find(ship, transform.position, out left, out right, out side))
-                return false;
+            hasContact = Rail.Find(ship, transform.position, out left, out right, out side);
             lastShip = ship;
             lastPoint = point;
             refresh = Time.time + .35f;
             leftContact = left;
             rightContact = right;
             lastSide = side;
-            return true;
+            return hasContact;
         }
 
         // Follow successive corners outside the float box between rail attacks.

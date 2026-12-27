@@ -381,6 +381,9 @@ namespace Siren
 
         internal static bool ReachableGrip(float height) => height >= 0 && height <= MaxGripHeight;
 
+        // Allow a rounded lip, but never follow a sloped collider into the deck.
+        internal static bool OnOuterRail(float inset) => inset >= 0 && inset <= .1f;
+
         // The tall posts at either end do not provide a usable grip.
         internal static float RailLimit(float length) => length * .25f;
 

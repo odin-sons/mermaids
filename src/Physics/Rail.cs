@@ -49,12 +49,14 @@ namespace Siren
             {
                 result = default;
                 float high = -1;
+                float closest = float.PositiveInfinity;
                 Vector3 start = center + along * z + outward * (width + 1);
+                float limit = 1 + width * .84f;
                 for (float h = -.35f; h < 2.1f; h += .025f)
                 {
                     var ray = new Ray(start + frame.up * h, -outward);
-                    float best = 1 + width * .84f;
-                    bool found = false;
+                    float best = limit;
+                    Vector3 candidate = default;
                     foreach (var c in parts)
                     {
                         if (
@@ -65,12 +67,18 @@ namespace Siren
                         )
                             continue;
                         best = hit.distance;
-                        result = hit.point;
-                        high = h;
-                        found = true;
+                        candidate = hit.point;
                     }
-                    if (!found && high > 0)
-                        break;
+                    // A deck or cabin behind the hull is not a handhold. Keep scanning
+                    // across gaps so a raised gunwale cannot be mistaken for empty air.
+                    if (best >= limit)
+                        continue;
+                    closest = Mathf.Min(closest, best);
+                    if (Rules.OnOuterRail(best - closest))
+                    {
+                        high = h;
+                        result = candidate;
+                    }
                 }
                 if (high < 0)
                     return false;
