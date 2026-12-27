@@ -10,3 +10,5 @@ Mermaids compiles ConfigSync.cs directly. Top-level types are internal, nullable
 - A CCS installation loads only the ServerSync persistence patches. When joining a ServerSync host, temporary entries use the same packet reader without starting another version check or changing persistent config tags.
 
 Saving during the session serializes the original local values, including for administrators and unlocked servers. Shutdown or a new connection clears the session and any pending fragments.
+
+When no previous version handler exists, the client forwards unmatched version announcements to Mermaids. The CCS failure panel can display sanitized IDs and nonzero minimum versions. ServerSync does not transmit the required flag, so these are diagnostic hints. They do not affect admission.
