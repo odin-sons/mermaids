@@ -699,13 +699,7 @@ namespace Siren
                     if (RoundHull(ship))
                         return true;
                     if (!Contact(ship, out var left, out var right, out var side))
-                    {
-                        var box = ship.m_floatCollider;
-                        var fallback =
-                            box.center + Vector3.right * (approachSide * (box.size.x * .5f + .38f));
-                        FollowRail(ship, box.transform.TransformPoint(fallback), true);
-                        return true;
-                    }
+                        return false;
                     if (ready && !sing && !Rail.WithinReach(ship, left, right))
                     {
                         if (!AtRail() || now < z.GetLong(NetworkState.Song))

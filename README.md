@@ -104,7 +104,7 @@ Edit the `[Siren]` section of the config file while the game or server is stoppe
 | `Encounter - ChancePercent` | `20` | Spawn chance (%) every 30 seconds in eligible waters. Set to `0` to disable natural spawns. |
 | `Song - Enabled` | `true` | Enables shore, combat and rail songs, including the pull on boats. Braking during rocking depends on `Song - ShipAttraction` alone. |
 | `Song - Radius` | `18` | Song range in metres. |
-| `Rock - Enabled` | `true` | Rock ships up to 2,000 kg and 8 m wide when both grips are within 1.15 m above water. Roll builds over successive pulls. |
+| `Rock - Enabled` | `true` | Roll builds over successive pulls on ships up to 2,000 kg and 8 m wide. Both palms need an unobstructed visible edge within 1.15 m above the water. |
 | `Tail - Push` | `12` | Higher values push swimmers farther away. Set to `0` to keep damage without knockback. |
 | `Tail - Radius` | `1.85` | Strike range in metres. Above 1.85 m, hits can reach beyond the visible tail. |
 | `Wail - Prefabs` | `Leech:3` | Use exact prefab names, e.g. `Leech:3, Serpent:1`. In Valheim's console, type `spawn Lee` and press Tab to complete the name without running the command. |
@@ -194,7 +194,7 @@ The author uses **fogrew** on all social platforms. For detailed logs, set `Log 
 | `Encounter - ChancePercent` | `20` | Шанс появления в процентах. Проверка проходит каждые 30 секунд при подходящих условиях. Значение `0` отключает естественное появление. |
 | `Song - Enabled` | `true` | Включает пение на берегу, в бою и у борта, включая притягивание кораблей. Торможение при раскачивании регулирует отдельно `Song - ShipAttraction`. |
 | `Song - Radius` | `18` | Радиус действия пения в метрах. |
-| `Rock - Enabled` | `true` | Сирена постепенно раскачивает суда массой до 2 000 кг и шириной до 8 м, если обе точки хватки не выше 1,15 м над водой. |
+| `Rock - Enabled` | `true` | Сирена постепенно раскачивает суда массой до 2 000 кг и шириной до 8 м, если обеим ладоням доступен открытый край борта не выше 1,15 м над водой. |
 | `Tail - Push` | `12` | Чем больше значение, тем дальше удар отбрасывает пловца. При `0` остаётся только урон. |
 | `Tail - Radius` | `1.85` | Дальность удара в метрах. При значениях выше 1,85 м хвост может задеть пловца за пределами анимации. |
 | `Wail - Prefabs` | `Leech:3` | Точные имена префабов, например `Leech:3, Serpent:1`. Для автодополнения в консоли Valheim наберите `spawn Lee` и нажмите Tab, не нажимая Enter. |

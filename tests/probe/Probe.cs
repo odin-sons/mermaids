@@ -420,6 +420,41 @@ public class Probe : BaseUnityPlugin
 
     void Advance(double t) => ZNet.instance.SetNetTime(ZNet.instance.GetTimeSeconds() + t);
 
+    void CheckVisibleRail(Ship ship, Vector3 contact, float side)
+    {
+        var type = AccessTools.TypeByName("Siren.VisibleRail");
+        var locate = AccessTools.Method(type, "Locate");
+        var clear = AccessTools.Method(type, "Clear");
+        var shield = GameObject.CreatePrimitive(PrimitiveType.Cube);
+        shield.GetComponent<Collider>().enabled = false;
+        shield.transform.SetParent(ship.transform, false);
+        shield.transform.localScale = new Vector3(.06f, .6f, .6f);
+        shield.transform.localPosition = contact + Vector3.right * (side * .14f);
+        var profile = AccessTools.Constructor(type, new[] { typeof(Ship) })
+            .Invoke(new object[] { ship });
+        bool Free() => (bool)clear.Invoke(profile, new object[] { ship.transform, contact, side });
+        var objects = ship.GetComponentsInChildren<MeshRenderer>().Where(r => r.enabled).ToArray();
+        try
+        {
+            if (Free())
+                throw new System.Exception("A decorative shield must obstruct the palm");
+            shield.SetActive(false);
+            if (!Free())
+                throw new System.Exception("A hidden shield must not obstruct the palm");
+            foreach (var renderer in objects)
+                renderer.enabled = false;
+            if ((bool)locate.Invoke(profile, new object[] { contact, side, null }))
+                throw new System.Exception("An invisible hull cannot support the palm");
+            Logger.LogInfo("Visible rail and shield checks passed");
+        }
+        finally
+        {
+            foreach (var renderer in objects)
+                renderer.enabled = true;
+            Destroy(shield);
+        }
+    }
+
     void Sample()
     {
         var scene = SceneManager.CreateScene(
@@ -657,7 +692,8 @@ public class Probe : BaseUnityPlugin
         var found = AccessTools.Method("Siren.Rail:Find").Invoke(null, args);
         Logger.LogInfo($"Rail {found} {args[2]} {args[3]}");
         if (!(bool)found)
-            return;
+            throw new System.Exception("No visible Karve handholds");
+        CheckVisibleRail(ship, (Vector3)args[2], (float)args[4]);
         tr.Field("rail").SetValue(ship.transform);
         tr.Field("leftGrip").SetValue(args[2]);
         tr.Field("rightGrip").SetValue(args[3]);

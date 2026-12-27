@@ -45,6 +45,8 @@ namespace Siren
             var parts = ship.GetComponentsInChildren<Collider>();
             float width = box.size.x * .5f;
             float mid = local.z * side;
+            var model = VisibleRail.For(ship);
+            float bank = side;
             bool Trace(float z, out Vector3 result)
             {
                 result = default;
@@ -98,8 +100,8 @@ namespace Siren
                         min = hit.distance;
                         ok = true;
                     }
-                result = frame.InverseTransformPoint(result);
-                return ok;
+                return ok && model.Locate(frame.InverseTransformPoint(result), bank, out result)
+                    && model.Clear(frame, result, bank);
             }
             bool Pair(float center, out Vector3 a, out Vector3 b)
             {
@@ -110,12 +112,19 @@ namespace Siren
                     && (a - b).sqrMagnitude < .21f;
             }
             float extent = Rules.RailLimit(box.size.z);
-            if (Pair(Mathf.Clamp(mid, -extent, extent), out left, out right))
+            mid = Mathf.Clamp(mid, -extent, extent);
+            if (Pair(mid, out left, out right))
                 return true;
-            for (float d = extent - .32f; d > .1f; d -= .32f)
-                if (Mathf.Abs(mid) > d && Pair(Mathf.Sign(mid) * d, out left, out right))
+            // Look on both sides of a blocked grip without moving the Siren across the ship.
+            for (int step = 1; step <= 3; step++)
+            {
+                float offset = step * .32f;
+                if (mid - offset >= -extent && Pair(mid - offset, out left, out right))
                     return true;
-            return Pair(0, out left, out right);
+                if (mid + offset <= extent && Pair(mid + offset, out left, out right))
+                    return true;
+            }
+            return false;
         }
     }
 }
