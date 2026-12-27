@@ -551,6 +551,10 @@ namespace Siren
         internal const float ExitDepth = 3.25f;
         internal const int ExitDistance = 36;
 
+        // A spawn rule shares its altitude range across all selected biomes.
+        // Ocean floors can lie well below the coastal range. Use Valheim's default there.
+        internal static float MinimumSpawnAltitude(bool includesOcean) => includesOcean ? -1000f : -12f;
+
         // A straight, two-metre-wide corridor suits the local steering used by Sirens.
         internal static bool HasExit(float x, float z, Func<float, float, float> depth)
         {

@@ -896,6 +896,8 @@ class Tests
         Diving();
         Audio();
         RailApproach();
+        Check(Rules.MinimumSpawnAltitude(false) == -12f, "coastal spawn limit");
+        Check(Rules.MinimumSpawnAltitude(true) <= -26f, "allow deep Ocean floors");
         Check(Rules.HasExit(0, 0, (x, z) => 4), "open water");
         Check(!Rules.HasExit(0, 0, (x, z) => 2), "no deep endpoint");
         Check(!Rules.HasExit(0, 0, (x, z) => x*x + z*z < 49 ? 5 : 0), "isolated pit");

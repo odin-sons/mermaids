@@ -31,7 +31,8 @@ Wail - Prefabs = Leech:2
 ```
 
 - **Check the lock.** Join as a regular player with singing enabled locally. It should be off on the server and return to the local value after logout. Players can still adjust their own volume.
-- **Check encounters.** In a test world, temporarily set `Encounter - ChancePercent = 100` under `[Siren]` and swim near an Ocean shelf 2–12 m deep. This guarantees the chance roll only. A Siren still needs a valid site, an eligible player and room under the zone population limit. Restore the default `20` afterwards.
+- **Check encounters.** In a test world, temporarily set `Encounter - ChancePercent = 100` under `[Siren]` and enter open water in the Ocean biome. This guarantees the chance roll only. A Siren still needs a valid site, an eligible player and room under the zone population limit. Restore the default `20` afterwards.
+- **Depth range.** Including `Ocean` lifts the 12 m coastal depth limit for the entire rule, including any other selected biomes. The minimum depth and deep-water exit checks still apply.
 - **Disable natural spawns.** Set `Encounter - ChancePercent = 0`. Existing Sirens remain and console spawning still works.
 - **Check reinforcements.** Leave `Wail - Enabled` and `Wail - SpawnIfMissing` on. Stay in the water. A Siren can summon new creatures only while targeting a swimmer. A nearby wild leech prevents another group of leeches from spawning. The default `Wail - MaxCreatures = 4` includes eligible nearby wild creatures. Space, water depth and player bases can also limit the group. Use exact prefab IDs and counts from 1 to 12, separated by commas for multiple species. Clear the list to disable summons.
 
