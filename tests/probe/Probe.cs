@@ -1288,8 +1288,23 @@ public class Probe : BaseUnityPlugin
             z.Set("siren.snatchOut", testShip.transform.InverseTransformDirection(Vector3.right));
             return (bool)guard.Invoke(mob, new object[] { rider, z, attempt, testShip });
         }
-        if (Defend(.26f, Vector3.right) || Defend(.1f, Vector3.left))
-            throw new System.Exception("Invalid grip parry accepted");
+        if (Defend(.1f, Vector3.left))
+            throw new System.Exception("Blocked a grip from behind");
+        sailor.Field("m_stamina").SetValue(0f);
+        if (Defend(.5f, Vector3.right))
+            throw new System.Exception("Exhausted guard stopped a grip");
+        sailor.Field("m_stamina").SetValue(100f);
+        if (!Defend(.5f, Vector3.right) || z.GetInt("siren.state") != 8)
+            throw new System.Exception("Ordinary block must stop the grip without stunning");
+        float remaining = rider.GetStamina();
+        float durability = shield.m_durability;
+        if (
+            !(bool)guard.Invoke(mob, new object[] { rider, z, attempt, testShip })
+            || remaining != rider.GetStamina()
+            || durability != shield.m_durability
+        )
+            throw new System.Exception("Repeated grip contact charged the defender twice");
+        Logger.LogInfo("Ordinary grip block, exhaustion and direction verified");
         if (!Defend(.1f, Vector3.right) || z.GetInt("siren.state") != 10)
             throw new System.Exception(
                 $"Snatch parry failed blocking={rider.IsBlocking()} state={z.GetInt("siren.state")}"
@@ -1310,8 +1325,16 @@ public class Probe : BaseUnityPlugin
         z.Set("siren.aim", rider.GetCenterPoint());
         z.Set("siren.origin", actor.transform.position + Vector3.up * 1.5f);
         Physics.SyncTransforms();
-        AccessTools.Method("Siren.Siren:CheckNetGuard").Invoke(mob, new object[] { rider, z });
+        var checkNet = AccessTools.Method("Siren.Siren:CheckNetGuard");
         var result = rider.GetComponent<ZNetView>().GetZDO();
+        sailor.Field("m_blockTimer").SetValue(.5f);
+        checkNet.Invoke(mob, new object[] { rider, z });
+        if (result.GetBool("siren.netGuard") || result.GetLong("siren.escape") != netStart)
+            throw new System.Exception("Ordinary net block must escape without stunning");
+        Logger.LogInfo("Ordinary net block verified");
+        sailor.Field("m_blockTimer").SetValue(.1f);
+        z.Set("siren.start", ++netStart);
+        checkNet.Invoke(mob, new object[] { rider, z });
         if (!result.GetBool("siren.netGuard") || result.GetLong("siren.escape") != netStart)
             throw new System.Exception(
                 $"Net parry failed blocking={rider.IsBlocking()} standing={rider.GetStandingOnShip()} attached={rider.IsAttached()} blocked={AccessTools.Method("Siren.Siren:NetBlocked").Invoke(mob, new object[] { z, rider })} age={AccessTools.Method("Siren.Siren:Age").Invoke(null, new object[] { z })}"

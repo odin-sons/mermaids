@@ -325,9 +325,6 @@ namespace Siren
         internal static float ResistanceTime(float configured) =>
             configured > 2.15f ? Math.Min(2.15f, configured * .6f) : configured;
 
-        internal static bool TimedGuard(float elapsed, float bonus) =>
-            elapsed >= 0 && elapsed < .25f && bonus > 1;
-
         // A larger vanilla impulse lasts longer as Valheim dissipates push force each tick.
         internal static float TailPush(float configured) => configured * 3f;
 

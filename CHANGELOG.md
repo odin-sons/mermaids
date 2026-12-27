@@ -18,6 +18,7 @@ Mermaids now supports 24 languages, custom translations and a wider range of tai
 
 ### Changed
 
+- 🛡️ **Shield defense** — Block grabs and nets. Valheim and installed mods determine when a block becomes a parry.
 - 🔄 **New dependency** Mermaids now uses the shared `ValheimModding-YamlDotNet` package to load translations.
 - 🔄 **Tail strike range** Hits now use the full configured radius. Keep 1.85 m to match the animation.
 
@@ -31,7 +32,6 @@ Mermaids introduces the Siren, whose song draws swimmers and sailors into danger
 
 ### Added
 
-- 🔌 **Connection details** — Missing CCS notices include additional unmatched ServerSync IDs when available.
 - ✨ **Siren encounters** Sirens spawn in the Swamp and Mistlands. Ocean spawns are optional.
 - ✨ **Underwater attacks** Sirens lure swimmers with song, cast nets and drag victims underwater.
 - ✨ **Ship attacks** Sirens rock ships and pull sailors overboard. Hold on or parry to stay aboard.

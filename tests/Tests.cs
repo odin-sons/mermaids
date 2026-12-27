@@ -593,11 +593,6 @@ class Tests
                 && Rules.ResistanceTime(1.4f) == 1.4f,
             "legacy escape window"
         );
-        Check(Rules.TimedGuard(0, 1.5f) && Rules.TimedGuard(.249f, 2), "timed guard");
-        Check(
-            !Rules.TimedGuard(.25f, 2) && !Rules.TimedGuard(-1, 2) && !Rules.TimedGuard(.1f, 1),
-            "no passive parry"
-        );
         Check(
             Rules.TailImpact == 740 && Rules.SnatchContact == 600 && Rules.StunDuration == 1600,
             "telegraphs"
