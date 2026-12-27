@@ -119,6 +119,8 @@ A completed kiss poisons the player and drains 25 stamina or 18% of maximum brea
 
 ### Server settings
 
+[Server guide and prefab IDs](https://github.com/odin-sons/mermaids/blob/HEAD/docs/server-guide.md)
+
 Mermaids includes [ServerSync](https://github.com/blaxxun-boop/ServerSync). No separate installation is needed. Active [ConditionalConfigSync](https://github.com/shudnal/ConditionalConfigSync) (CCS 1.0.10+) takes priority. We recommend CCS for Hexium modpacks that support it.
 
 To disable Siren song for everyone, edit the server config and restart.
@@ -208,6 +210,8 @@ The author uses **fogrew** on all social platforms. For detailed logs, set `Log 
 Если сирена успевает поцеловать игрока, она отравляет его и отнимает 25 единиц выносливости или 18% максимального запаса воздуха при наличии совместимого мода. Параметр `Kiss - DrainResource = false` отключает расход выносливости и воздуха.
 
 ### Настройки сервера
+
+[Руководство для сервера и идентификаторы префабов](https://github.com/odin-sons/mermaids/blob/HEAD/docs/server-guide.md)
 
 ServerSync встроен в Mermaids. Если на сервере и у всех игроков активен [ConditionalConfigSync](https://github.com/shudnal/ConditionalConfigSync) (CCS 1.0.10+), он получает приоритет. Для сборок Hexium рекомендуем CCS, если он доступен.
 
