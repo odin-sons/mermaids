@@ -26,7 +26,7 @@ Maximum stars = One
 Shift level up chance for no star vanilla creatures = 0
 ```
 
-In the test profile, use this `CreatureConfig.yml`. Restart, try the [two console levels](../server-guide.md#prefab-ids) and compare with an [ocean encounter](../server-guide.md#restrict-encounters-to-the-ocean). Restore both files and restart afterwards.
+In the test profile, use this `CreatureConfig.yml`. Restart, try the [two console levels](../server-guide.md#prefab-ids) and compare with a [natural Swamp encounter](../server-guide.md#finding-a-siren). Restore both files and restart afterwards.
 
 ```yaml
 Siren:

@@ -31,7 +31,7 @@ mermaids_config_audio_underwater_kiss_desc: "Bruk undervannsmiksen. Slå av for 
 
 # Encounter
 mermaids_config_encounter_biomes: "Møte - Biomer"
-mermaids_config_encounter_biomes_desc: "Biomer der sirener dukker opp naturlig. Fjern alle valg for å slå av. Hav tillater åpent vann selv med bakhold ved land."
+mermaids_config_encounter_biomes_desc: "Biomer der sirener dukker opp naturlig. Fjern alle valg for å slå av. Alle biomer krever land i nærheten."
 mermaids_config_encounter_chancepercent: "Møte - Sjanse (%)"
 mermaids_config_encounter_chancepercent_desc: "Sjanse hvert 30. sekund i egnet vann."
 mermaids_config_encounter_faction: "Møte - Fraksjon"

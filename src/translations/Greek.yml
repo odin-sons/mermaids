@@ -31,7 +31,7 @@ mermaids_config_audio_underwater_kiss_desc: "Χρήση της υποβρύχι�
 
 # Encounter
 mermaids_config_encounter_biomes: "Συνάντηση - Βιότοποι"
-mermaids_config_encounter_biomes_desc: "Περιοχές όπου εμφανίζονται φυσικά οι Σειρήνες. Αποεπιλέξτε όλες τις περιοχές για να σταματήσουν οι εμφανίσεις. Η επιλογή Ωκεανός επιτρέπει εμφανίσεις στα ανοιχτά ακόμη και με ενεργή την ενέδρα στην ακτή."
+mermaids_config_encounter_biomes_desc: "Περιοχές όπου εμφανίζονται φυσικά οι Σειρήνες. Αποεπιλέξτε όλες τις περιοχές για να σταματήσουν οι εμφανίσεις. Σε όλες τις περιοχές απαιτείται κοντινή στεριά."
 mermaids_config_encounter_chancepercent: "Συνάντηση - Πιθανότητα (%)"
 mermaids_config_encounter_chancepercent_desc: "Πιθανότητα εμφάνισης κάθε 30 δευτερόλεπτα σε κατάλληλα νερά."
 mermaids_config_encounter_faction: "Συνάντηση - Παράταξη"

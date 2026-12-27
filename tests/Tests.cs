@@ -896,8 +896,15 @@ class Tests
         Diving();
         Audio();
         RailApproach();
-        Check(Rules.MinimumSpawnAltitude(false) == -12f, "coastal spawn limit");
-        Check(Rules.MinimumSpawnAltitude(true) <= -26f, "allow deep Ocean floors");
+        bool Coast(float water, float shore) =>
+            Rules.CoastalHabitat(0, 0, (x, z) => x >= shore ? -1 : water);
+        Check(Coast(12, 48), "coast at both limits");
+        Check(!Coast(12.01f, 20), "deep ocean next to land");
+        Check(!Coast(4, 49), "submerged shelf without nearby land");
+        Check(!Coast(26, 100), "open ocean");
+        Check(!Coast(1.9f, 12), "shallow coastline");
+        Check(Rules.CoastalHabitat(0, 0, (x, z) => x == 20 && z == 8 ? -1 : 6), "island");
+        Check(!Rules.CoastalHabitat(0, 0, (x, z) => x*x + z*z < 49 ? 5 : -1), "pond");
         Check(Rules.HasExit(0, 0, (x, z) => 4), "open water");
         Check(!Rules.HasExit(0, 0, (x, z) => 2), "no deep endpoint");
         Check(!Rules.HasExit(0, 0, (x, z) => x*x + z*z < 49 ? 5 : 0), "isolated pit");

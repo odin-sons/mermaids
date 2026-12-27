@@ -11,8 +11,8 @@ namespace Siren
             return ZoneSystem.instance.m_waterLevel - h;
         }
 
-        internal static bool HasExit(Vector3 point) =>
-            Rules.HasExit(point.x, point.z, SampleDepth);
+        internal static bool CoastalHabitat(Vector3 point) =>
+            Rules.CoastalHabitat(point.x, point.z, SampleDepth);
 
         static float SampleDepth(float x, float z) => Depth(new Vector3(x, 0, z));
     }

@@ -17,7 +17,7 @@ Mermaids includes ServerSync. A server with active ConditionalConfigSync (CCS) r
 
 ### Restrict encounters to the ocean
 
-This example locks gameplay settings for regular players, disables singing and allows open-water encounters only. It also asks for two leeches when a Siren calls for help.
+This example locks gameplay settings for regular players, disables singing and restricts natural encounters to coastal water classified as Ocean. It also asks for two leeches when a Siren calls for help.
 
 ```ini
 [General]
@@ -31,8 +31,8 @@ Wail - Prefabs = Leech:2
 ```
 
 - **Check the lock.** Join as a regular player with singing enabled locally. It should be off on the server and return to the local value after logout. Players can still adjust their own volume.
-- **Check encounters.** In a test world, temporarily set `Encounter - ChancePercent = 100` under `[Siren]` and enter open water in the Ocean biome. This guarantees the chance roll only. A Siren still needs a valid site, an eligible player and room under the zone population limit. Restore the default `20` afterwards.
-- **Depth range.** Including `Ocean` lifts the 12 m coastal depth limit for the entire rule, including any other selected biomes. The minimum depth and deep-water exit checks still apply.
+- **Check encounters.** In a test world, temporarily set `Encounter - ChancePercent = 100` under `[Siren]` and swim near an island with shallow water in the Ocean biome. This guarantees the chance roll only. A Siren still needs a valid site, an eligible player and room under the zone population limit. Restore the default `20` afterwards.
+- **Depth range.** Every biome requires water 2–12 m deep and dry terrain within 48 m. The terrain check samples a 4 m grid. A small rock, a floating platform or a ship alone cannot provide a shore. In a vanilla world, `Ocean` alone may yield no encounters. If the shallows belong to Plains, include `Plains` even if the adjacent deep water is Ocean.
 - **Disable natural spawns.** Set `Encounter - ChancePercent = 0`. Existing Sirens remain and console spawning still works.
 - **Check reinforcements.** Leave `Wail - Enabled` and `Wail - SpawnIfMissing` on. Stay in the water. A Siren can summon new creatures only while targeting a swimmer. A nearby wild leech prevents another group of leeches from spawning. The default `Wail - MaxCreatures = 4` includes eligible nearby wild creatures. Space, water depth and player bases can also limit the group. Use exact prefab IDs and counts from 1 to 12, separated by commas for multiple species. Clear the list to disable summons.
 

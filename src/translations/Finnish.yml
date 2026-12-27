@@ -31,7 +31,7 @@ mermaids_config_audio_underwater_kiss_desc: "Käytä vedenalaista miksausta. Poi
 
 # Encounter
 mermaids_config_encounter_biomes: "Kohtaaminen - Biomit"
-mermaids_config_encounter_biomes_desc: "Luontaiset esiintymisalueet. Tyhjennä valinnat estääksesi ilmestymisen. Valtameri sallii avoveden myös rantaväijytyksessä."
+mermaids_config_encounter_biomes_desc: "Luontaiset esiintymisalueet. Tyhjennä valinnat estääksesi ilmestymisen. Kaikilla alueilla lähellä on oltava maata."
 mermaids_config_encounter_chancepercent: "Kohtaaminen - Todennäköisyys (%)"
 mermaids_config_encounter_chancepercent_desc: "Ilmestymismahdollisuus sopivissa vesissä 30 sekunnin välein."
 mermaids_config_encounter_faction: "Kohtaaminen - Ryhmittymä"

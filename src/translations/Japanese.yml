@@ -31,7 +31,7 @@ mermaids_config_audio_underwater_kiss_desc: "水中用のミックスを使用�
 
 # Encounter
 mermaids_config_encounter_biomes: "遭遇 - バイオーム"
-mermaids_config_encounter_biomes_desc: "自然に出現する地域。すべて外すと出現しない。海を選ぶと岸辺の待ち伏せが有効でも沖に出現する。"
+mermaids_config_encounter_biomes_desc: "自然に出現する地域。すべて外すと出現しない。どの地域でも近くに陸地が必要です。"
 mermaids_config_encounter_chancepercent: "遭遇 - 出現率 (%)"
 mermaids_config_encounter_chancepercent_desc: "適した水域で30秒ごとに出現する確率。"
 mermaids_config_encounter_faction: "遭遇 - 勢力"

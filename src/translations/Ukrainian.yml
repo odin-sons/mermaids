@@ -31,7 +31,7 @@ mermaids_config_audio_underwater_kiss_desc: "Відтворювати підво
 
 # Encounter
 mermaids_config_encounter_biomes: "Зустріч - Біоми"
-mermaids_config_encounter_biomes_desc: "Біоми природної появи сирен. Зніміть усі позначки, щоб вимкнути появу. Океан дозволяє появу у відкритому морі навіть з увімкненою засідкою біля берега."
+mermaids_config_encounter_biomes_desc: "Біоми природної появи сирен. Зніміть усі позначки, щоб вимкнути появу. У всіх біомах поруч має бути суходіл."
 mermaids_config_encounter_chancepercent: "Зустріч - Імовірність (%)"
 mermaids_config_encounter_chancepercent_desc: "Імовірність появи кожні 30 секунд у придатних водоймах."
 mermaids_config_encounter_faction: "Зустріч - Фракція"

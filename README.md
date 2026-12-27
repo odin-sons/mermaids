@@ -106,7 +106,7 @@ Edit the `[Siren]` section of the config file while the game or server is stoppe
 
 | Setting | Default | Effect |
 | --- | --- | --- |
-| `Encounter - Biomes` | `Swamp` | Biomes where Sirens can spawn. `Ocean` enables open water spawns. |
+| `Encounter - Biomes` | `Swamp` | Spawn biomes. Sirens need water 2–12 m deep within 48 m of land. |
 | `Encounter - ChancePercent` | `20` | Spawn chance (%) every 30 seconds in eligible waters. Set to `0` to disable natural spawns. |
 | `Song - Enabled` | `true` | Enables shore, combat and rail songs, including the pull on boats. Braking during rocking depends on `Song - ShipAttraction` alone. |
 | `Song - Radius` | `18` | Song range in metres. |
@@ -119,7 +119,7 @@ Edit the `[Siren]` section of the config file while the game or server is stoppe
 
 The file also contains faction, damage, cooldown and individual attack settings. Audio levels are local to each player. Set a volume to `0` to mute that sound.
 
-To restrict encounters to the open sea, set `Encounter - Biomes = Ocean`. Biome changes affect future spawns. Keep the default `Undead` faction if you want leeches to stay neutral toward the Siren.
+For Ocean islands, set `Encounter - Biomes = Ocean`. The shallows must also be in the Ocean biome. Biome changes affect future spawns. Keep the default `Undead` faction if you want leeches to stay neutral toward the Siren.
 
 A completed kiss poisons the player and drains 25 stamina or 18% of maximum breath with a supported diving mod. Set `Kiss - DrainResource = false` to disable the resource cost.
 
@@ -207,7 +207,7 @@ The author uses **fogrew** on all social platforms. For detailed logs, set `Log 
 
 | Параметр | По умолчанию | Назначение |
 | --- | --- | --- |
-| `Encounter - Biomes` | `Swamp` | Биомы появления сирены. `Ocean` разрешает появление в открытом море. |
+| `Encounter - Biomes` | `Swamp` | Биомы появления сирены. Нужна глубина 2–12 м и суша в пределах 48 м. |
 | `Encounter - ChancePercent` | `20` | Шанс появления в процентах. Проверка проходит каждые 30 секунд при подходящих условиях. Значение `0` отключает естественное появление. |
 | `Song - Enabled` | `true` | Включает пение на берегу, в бою и у борта, включая притягивание кораблей. Торможение при раскачивании регулирует отдельно `Song - ShipAttraction`. |
 | `Song - Radius` | `18` | Радиус действия пения в метрах. |
@@ -220,7 +220,7 @@ The author uses **fogrew** on all social platforms. For detailed logs, set `Log 
 
 Также можно выбрать фракцию, настроить урон и интервалы между атаками, отключить отдельные способности. Громкость каждый игрок настраивает у себя. Значение `0` отключает соответствующий звук.
 
-Чтобы сирены появлялись только в океане, задайте `Encounter - Biomes = Ocean`. Изменение действует на новые появления. Оставьте фракцию `Undead`, чтобы пиявки сохраняли нейтралитет к сирене.
+Для встреч у океанических островов задайте `Encounter - Biomes = Ocean`. Само мелководье должно относиться к биому «Океан». Изменение действует на новые появления. Оставьте фракцию `Undead`, чтобы пиявки сохраняли нейтралитет к сирене.
 
 Если сирена успевает поцеловать игрока, она отравляет его и отнимает 25 единиц выносливости или 18% максимального запаса воздуха при наличии совместимого мода. Параметр `Kiss - DrainResource = false` отключает расход выносливости и воздуха.
 
