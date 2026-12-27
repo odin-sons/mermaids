@@ -18,6 +18,7 @@ Mermaids now supports 24 languages, custom translations and a wider range of tai
 
 ### Changed
 
+- ⚓ **Ship rocking** — Sirens build up each swing and need a reachable rail on a light, narrow enough hull.
 - 🛡️ **Shield defense** — Block grabs and nets. Valheim and installed mods determine when a block becomes a parry.
 - 🔄 **New dependency** Mermaids now uses the shared `ValheimModding-YamlDotNet` package to load translations.
 - 🔄 **Tail strike range** Hits now use the full configured radius. Keep 1.85 m to match the animation.

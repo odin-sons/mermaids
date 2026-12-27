@@ -45,7 +45,7 @@ namespace Siren
                 Vector3.up
             );
             var palm = Quaternion.LookRotation(rail.up, outward);
-            float wave = Mathf.Sin(t * Mathf.PI);
+            float wave = Rules.RockSwing(t);
             var root = bones[0];
             root.rotation = face;
             bones[1].localRotation = Quaternion.identity;

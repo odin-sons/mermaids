@@ -420,6 +420,41 @@ public class Probe : BaseUnityPlugin
 
     void Advance(double t) => ZNet.instance.SetNetTime(ZNet.instance.GetTimeSeconds() + t);
 
+    void CheckVisibleRail(Ship ship, Vector3 contact, float side)
+    {
+        var type = AccessTools.TypeByName("Siren.VisibleRail");
+        var locate = AccessTools.Method(type, "Locate");
+        var clear = AccessTools.Method(type, "Clear");
+        var shield = GameObject.CreatePrimitive(PrimitiveType.Cube);
+        shield.GetComponent<Collider>().enabled = false;
+        shield.transform.SetParent(ship.transform, false);
+        shield.transform.localScale = new Vector3(.06f, .6f, .6f);
+        shield.transform.localPosition = contact + Vector3.right * (side * .14f);
+        var profile = AccessTools.Constructor(type, new[] { typeof(Ship) })
+            .Invoke(new object[] { ship });
+        bool Free() => (bool)clear.Invoke(profile, new object[] { ship.transform, contact, side });
+        var objects = ship.GetComponentsInChildren<MeshRenderer>().Where(r => r.enabled).ToArray();
+        try
+        {
+            if (Free())
+                throw new System.Exception("A decorative shield must obstruct the palm");
+            shield.SetActive(false);
+            if (!Free())
+                throw new System.Exception("A hidden shield must not obstruct the palm");
+            foreach (var renderer in objects)
+                renderer.enabled = false;
+            if ((bool)locate.Invoke(profile, new object[] { contact, side, null }))
+                throw new System.Exception("An invisible hull cannot support the palm");
+            Logger.LogInfo("Visible rail and shield checks passed");
+        }
+        finally
+        {
+            foreach (var renderer in objects)
+                renderer.enabled = true;
+            Destroy(shield);
+        }
+    }
+
     void Sample()
     {
         var scene = SceneManager.CreateScene(
@@ -637,7 +672,8 @@ public class Probe : BaseUnityPlugin
             }
         Logger.LogInfo($"Snatch maximum palm error {maxMiss} m");
         tr.Field("hasGrip").SetValue(false);
-        var roll = AccessTools.Method("Siren.Rules:Roll");
+        var roll = AccessTools.Method("Siren.Rules:RollTorque");
+        var inverseInertia = AccessTools.Method("Siren.Siren:InverseInertia");
         rb.constraints =
             RigidbodyConstraints.FreezeRotationX
             | RigidbodyConstraints.FreezeRotationY
@@ -656,7 +692,8 @@ public class Probe : BaseUnityPlugin
         var found = AccessTools.Method("Siren.Rail:Find").Invoke(null, args);
         Logger.LogInfo($"Rail {found} {args[2]} {args[3]}");
         if (!(bool)found)
-            return;
+            throw new System.Exception("No visible Karve handholds");
+        CheckVisibleRail(ship, (Vector3)args[2], (float)args[4]);
         tr.Field("rail").SetValue(ship.transform);
         tr.Field("leftGrip").SetValue(args[2]);
         tr.Field("rightGrip").SetValue(args[3]);
@@ -797,12 +834,15 @@ public class Probe : BaseUnityPlugin
                         );
                     }
                 }
-                float acc = (float)
+                var handhold = ((Vector3)args[2] + (Vector3)args[3]) * .5f;
+                float lever = Mathf.Abs(handhold.x - rb.centerOfMass.x);
+                float inverse = (float)inverseInertia.Invoke(null, new object[] { rb, Vector3.forward });
+                float torque = (float)
                     roll.Invoke(
                         null,
-                        new object[] { (long)frame * 20, angle, rb.angularVelocity.z, 20f, 1f }
+                        new object[] { (long)frame * 20, angle, rb.angularVelocity.z, 20f, 1f, inverse, lever }
                     );
-                rb.AddTorque(Vector3.forward * acc, ForceMode.Acceleration);
+                rb.AddTorque(Vector3.forward * torque, ForceMode.Force);
                 world.Simulate(0.02f);
             }
         }
@@ -827,6 +867,34 @@ public class Probe : BaseUnityPlugin
         var sea = Vector3.up * ZoneSystem.instance.m_waterLevel;
         var testShip = Instantiate(ZNetScene.instance.GetPrefab("Karve"), sea, Quaternion.identity)
             .GetComponent<Ship>();
+        var rockCheck = AccessTools.Method("Siren.Siren:CanRock");
+        bool Eligible() => (bool)rockCheck.Invoke(null, new object[] { testShip });
+        var body = testShip.GetComponent<Rigidbody>();
+        var originalMass = body.mass;
+        var originalSize = testShip.m_floatCollider.size;
+        try
+        {
+            if (!Eligible())
+                throw new System.Exception("Stock Karve rejected");
+            body.mass = 2500;
+            if (Eligible())
+                throw new System.Exception("Heavy narrow Karve accepted");
+            body.mass = 500;
+            testShip.m_floatCollider.size = new Vector3(9, originalSize.y, originalSize.z);
+            if (Eligible())
+                throw new System.Exception("Light wide Karve accepted");
+            var reach = AccessTools.Method("Siren.Rail:WithinReach");
+            bool Grip(float left, float right) =>
+                (bool)reach.Invoke(null, new object[] { testShip, Vector3.up * left, Vector3.up * right });
+            if (!Grip(.8f, .8f) || Grip(2, .8f) || Grip(.8f, 2))
+                throw new System.Exception("Both handholds must be reachable");
+            Logger.LogInfo("Rock mass, beam and grip checks passed");
+        }
+        finally
+        {
+            body.mass = originalMass;
+            testShip.m_floatCollider.size = originalSize;
+        }
         var rider = Instantiate(
                 ZNetScene.instance.GetPrefab("Player"),
                 sea + Vector3.up,

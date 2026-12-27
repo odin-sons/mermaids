@@ -192,6 +192,7 @@ namespace Siren
                     || p.IsAttached()
                     || p.GetControlledShip()
                     || !ground.TryGetComponent<Ship>(out var vessel)
+                    || !Siren.CanRock(vessel)
                 )
                     return default;
                 foreach (var s in Siren.Active)

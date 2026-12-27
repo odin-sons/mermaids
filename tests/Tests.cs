@@ -154,6 +154,16 @@ class Tests
                 }
             }
         }
+        Check(Rules.CanRock(2000, 8), "longship mass and beam");
+        Check(!Rules.CanRock(2001, 4), "heavy narrow ship");
+        Check(!Rules.CanRock(500, 8.01f), "light wide ship");
+        Check(!Rules.CanRock(0, 4) && !Rules.CanRock(500, float.NaN), "invalid hull");
+        Check(Rules.ReachableGrip(0) && Rules.ReachableGrip(1.15f), "grip limits");
+        Check(!Rules.ReachableGrip(1.16f) && !Rules.ReachableGrip(-.01f), "high or submerged rail");
+        Check(!Rules.ReachableGrip(float.NaN), "invalid water height");
+        Check(Rules.OnOuterRail(0) && Rules.OnOuterRail(.1f), "rounded outer lip");
+        Check(!Rules.OnOuterRail(.11f) && !Rules.OnOuterRail(1.66f), "recessed deck");
+        Check(!Rules.OnOuterRail(float.NaN), "invalid rail offset");
         Check(
             Rules.RockCycle(0) == 0
                 && Rules.RockCycle(1.99f) == 0
@@ -938,7 +948,8 @@ class Tests
             "shore bounds"
         );
         Check(
-            Rules.Roll(-1, 1, 1, 20, 1) == 0 && Rules.Roll(6000, 1, 1, 20, 1) == 0,
+            Rules.RollTorque(-1, 1, 1, 20, 1, .001f, 2) == 0
+                && Rules.RollTorque(6000, 1, 1, 20, 1, .001f, 2) == 0,
             "stop controller"
         );
         Check(
@@ -951,15 +962,34 @@ class Tests
                 rate = 0,
                 low = 0,
                 high = 0;
+            var peaks = new float[6];
+            float maxTorque = 0;
             for (int t = 0; t < 6000; t += 20)
             {
-                rate += .02f * Rules.Roll(t, angle, rate, 20, side);
+                float torque = Rules.RollTorque(t, angle, rate, 20, side, 1f / 1320, 2);
+                rate += .02f * torque / 1320;
+                maxTorque = Math.Max(maxTorque, Math.Abs(torque));
+                peaks[t / 1000] = Math.Max(peaks[t / 1000], Math.Abs(angle));
                 angle += rate * .02f * 57.29578f;
                 low = Math.Min(angle, low);
                 high = Math.Max(angle, high);
             }
-            Check(low < -15 && high > 15 && high < 25 && low > -25, "bounded alternating roll");
+            Check(maxTorque <= 8000, "limited grip force");
+            Check(peaks[0] < peaks[2] && peaks[2] < peaks[4], "successive roll peaks");
+            Check(low < -14 && high > 14 && high < 23 && low > -23, "bounded alternating roll");
+            Check(
+                Rules.RollTorque(500, 0, 0, 20, side, .001f, 2) * side / 1000
+                    > Rules.RollTorque(500, 0, 0, 20, side, .0005f, 2) * side / 2000,
+                "same beam and grip, heavier hull accelerates less"
+            );
         }
+        Check(
+            Rules.RockSwing(.5f) < Rules.RockSwing(2.5f)
+                && Rules.RockSwing(2.5f) < Rules.RockSwing(4.5f),
+            "pulls build up over three cycles"
+        );
+        Check(Rules.RollTorque(500, 0, 0, 20, 1, 0, 2) == 0, "locked axis");
+        Check(Rules.RollTorque(500, 0, 0, 20, 1, .001f, 0) == 0, "no leverage");
         Check(Rules.Exposed(false, 2) && !Rules.Exposed(false, 2.2f), "arm reach");
         Check(!Rules.Exposed(true, 1), "secured rider");
         Check(
