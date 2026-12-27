@@ -262,6 +262,30 @@ namespace Siren
 
         static bool missingSprite;
 
+        static Shader creatureShader;
+
+        // Valheim loads creature shaders from bundles. Shader.Find can miss those assets.
+        static Shader CreatureShader()
+        {
+            if (creatureShader)
+                return creatureShader;
+            if (!ZNetScene.instance)
+                return null;
+            foreach (var name in new[] { "Boar", "Deer", "Troll" })
+            {
+                var prefab = ZNetScene.instance.GetPrefab(name);
+                if (!prefab)
+                    continue;
+                foreach (var skin in prefab.GetComponentsInChildren<SkinnedMeshRenderer>(true))
+                {
+                    var source = skin.sharedMaterial;
+                    if (source && source.shader && source.shader.isSupported && source.HasProperty("_MainTex"))
+                        return creatureShader = source.shader;
+                }
+            }
+            return null;
+        }
+
         static Shader SupportedShader(string name)
         {
             var shader = Shader.Find(name);
@@ -367,18 +391,7 @@ namespace Siren
             renderer.localBounds = new Bounds(Vector3.zero, new Vector3(4, 5, 5));
             renderer.quality = SkinQuality.Bone2;
             renderer.allowOcclusionWhenDynamic = false;
-            Shader native = null;
-            foreach (var other in GetComponentsInChildren<SkinnedMeshRenderer>(true))
-                if (
-                    other != renderer
-                    && other.sharedMaterial
-                    && other.sharedMaterial.shader
-                    && other.sharedMaterial.shader.isSupported
-                )
-                {
-                    native = other.sharedMaterial.shader;
-                    break;
-                }
+            var native = CreatureShader();
             var shader =
                 native
                 ?? SupportedShader("Standard")

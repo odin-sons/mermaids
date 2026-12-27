@@ -49,8 +49,6 @@ namespace Siren
 
         void Start()
         {
-            foreach (var r in GetComponentsInChildren<Renderer>(true))
-                r.forceRenderingOff = true;
             if (SystemInfo.graphicsDeviceType != UnityEngine.Rendering.GraphicsDeviceType.Null)
                 rig = gameObject.AddComponent<Rig>();
         }
