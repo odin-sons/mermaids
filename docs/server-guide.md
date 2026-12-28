@@ -1,6 +1,6 @@
 # Mermaids 1.1.0 server guide
 
-[Server settings](#server-settings) · [Finding a Siren](#finding-a-siren) · [Prefab IDs](#prefab-ids)
+[Server settings](#server-settings) · [Finding a Siren](#finding-a-siren) · [Spawn checks](#how-natural-spawns-work) · [Prefab IDs](#prefab-ids) · [Mod guides](#optional-mod-guides)
 
 ## Server settings
 
@@ -32,18 +32,36 @@ Wail - Prefabs = Leech:2
 
 - **Check the lock.** Join as a regular player with singing enabled locally. It should be off on the server and return to the local value after logout. Players can still adjust their own volume.
 - **Check encounters.** In a test world, temporarily set `Encounter - ChancePercent = 100` under `[Siren]` and swim near an island with shallow water in the Ocean biome. This guarantees the chance roll only. A Siren still needs a valid site, an eligible player and room under the zone population limit. Restore the default `20` afterwards.
-- **Depth range.** Every biome requires water 2–12 m deep and dry terrain within 48 m. The area must also include water up to 0.8 m deep. A cliff without shallows or a level shelf without dry ground does not qualify. A small rock, a floating platform or a ship alone cannot provide a shore. In a vanilla world, `Ocean` alone may yield no encounters. If the spawn site belongs to Plains, include `Plains` even if the adjacent deep water is Ocean. Nearby land and shallows can belong to other biomes.
+- **Ocean islands.** Check [how natural spawns work](#how-natural-spawns-work) before changing the spawn chance. In a vanilla world, `Ocean` alone may yield no encounters. If the spawn site belongs to Plains, include `Plains` even if the adjacent deep water is Ocean. Nearby land and shallows can belong to other biomes.
 - **Disable natural spawns.** Set `Encounter - ChancePercent = 0`. Existing Sirens remain and console spawning still works.
 - **Swimmer safety.** If a swimmer has neither shallow water nor an active boarding ladder within 48 m, Sirens can still attack but cannot pull them closer or drag them underwater. The climbable storage boxes from Longship Upgrades do not count as boarding ladders. The check samples nearby terrain without testing a route or remaining stamina. A submerged shelf or a ship can qualify for rest without enabling natural spawns. A low rock or platform can expose a standing player to a grab over deep water. Ships retain their own attacks.
 - **Check reinforcements.** Leave `Wail - Enabled` and `Wail - SpawnIfMissing` on. Stay in the water. A Siren can summon new creatures only while targeting a swimmer. A nearby wild leech prevents another group of leeches from spawning. The default `Wail - MaxCreatures = 4` includes eligible nearby wild creatures. Space, water depth and player bases can also limit the group. Use exact prefab IDs and counts from 1 to 12, separated by commas for multiple species. Clear the list to disable summons.
 
 ## Finding a Siren
 
-On a fresh installation, look along the **Swamp coast**. Existing configurations retain their biome selections. The default world spawn rule uses a 20% roll every 30 seconds. Valheim controls attempts, population and base protection. The default rule looks for water 2–12 m deep with a clear route to deeper water. A Siren can sing when she reaches the shallows.
+Start on the **Swamp coast**. Swamp is the default for new configurations. Upgrades keep your biome choices. A Siren that spawned offshore can start singing when she reaches the shallows.
+
+### How natural spawns work
+
+Mermaids adds one Siren rule to Valheim’s world spawner. Valheim decides when to try and where to look. Mermaids can reject an unsuitable spot. It never schedules a second attempt of its own.
+
+| Step | Who checks it? | What happens? |
+| --- | --- | --- |
+| 1. Try an encounter | Valheim | The default rule gives a 20% chance every 30 seconds in eligible zones. Population limits still apply. |
+| 2. Pick a spot | Valheim | The game checks the selected biome, base protection and other placement rules. A failed check ends the test for that spot. |
+| 3. Check the coast | Mermaids | The water must be 2–12 m deep. Within 48 m there must be both dry ground and shallows up to 0.8 m deep. |
+| 4. Check for a way out | Mermaids | At least one straight stretch of water must let the Siren swim toward deeper water. This keeps her out of isolated pools and narrow ditches. |
+| 5. Spawn the Siren | Valheim | If the spot passes and the remaining game rules allow it, Valheim creates the Siren. |
+
+**Why a 100% chance can still produce no Sirens.** A steep island can have dry land nearby but no shallows. A swamp pool can have shallows but no deep exit. Raising the chance only changes the roll in step 1.
+
+For the exit check, Mermaids samples 12 directions. At least one must reach water 3.25 m deep or deeper at 36 m. Every metre along that line, the water must be at least 1.6 m deep at the sample and at four points 1 m around it. This checks the shape of the seabed. It does not test collisions with objects or look for winding routes.
+
+**What counts as shore?** Mermaids checks terrain height. A floating platform or a decorative rock alone cannot supply dry land. A ship ladder can help a swimmer escape after an encounter starts, but it cannot make a spawn site valid.
+
+The extra checks apply only to `Siren` positions evaluated by Valheim’s world spawner, including rules edited with [Spawn That or Expand World Data](integrations/custom-spawns.md). They leave other creatures alone. The console command `spawn Siren` bypasses these checks.
 
 [ESP](https://github.com/JereKuusela/valheim-esp#creature-spawning) shows the zone rule. The actual position and level can vary. Choose one tool to edit a given rule. With Spawn That, export the current world spawners again after changing the mod list. Reusing an old numeric index can create a second rule. With Expand World Data, check the Siren entry in `expand_spawns.yaml`. Test each tool separately.
-
-To check the creature or its loot immediately, use a solo console command below. This bypasses the encounter rules.
 
 ## Prefab IDs
 
