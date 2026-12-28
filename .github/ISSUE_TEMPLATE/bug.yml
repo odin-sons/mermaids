@@ -1,0 +1,73 @@
+name: Bug report
+description: Report unexpected behavior in Mermaids.
+title: "[Bug] "
+type: Bug
+projects: ["odin-sons/3"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This report is public. Leave out personal details. Please do not upload a full log.
+  - type: textarea
+    id: actual
+    attributes:
+      label: What happened?
+      description: Describe the problem and how often it happens.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Include the location, actions and relevant settings.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: references
+    attributes:
+      label: Screenshots, recordings or related issues
+      description: Hide personal details before attaching files. Share log excerpts separately below.
+  - type: input
+    id: mermaids
+    attributes:
+      label: Mermaids version
+    validations:
+      required: true
+  - type: input
+    id: valheim
+    attributes:
+      label: Valheim version
+    validations:
+      required: true
+  - type: dropdown
+    id: mode
+    attributes:
+      label: How were you playing?
+      description: A player-hosted world runs on a player's game client. A dedicated server runs separately.
+      options:
+        - Single player
+        - Multiplayer hosted by me or another player
+        - Dedicated server
+        - Multiplayer, unsure who hosts
+    validations:
+      required: true
+  - type: markdown
+    attributes:
+      value: |
+        **Optional log excerpt**
+
+        1. Open a local copy of `BepInEx/LogOutput.log`. Use Ctrl+F (Cmd+F on Mac) to find `Mermaids`, `Error` or `Exception`. Copy only the relevant lines into a new local text file.
+        2. Search that excerpt for `Users`, `/home/`, `SteamID`, `7656`, `PlayFab`, `IP`, `join code`, `password`, `token` and `https://`. Replace private values with `[redacted]`.
+        3. Read the remaining lines for names, email addresses, server addresses and secrets that the search missed. Crop screenshots before attaching them. If unsure, skip the excerpt.
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Redacted log excerpt
+      description: Paste only the lines you checked. Include relevant plugin names and versions if available.
+      render: text

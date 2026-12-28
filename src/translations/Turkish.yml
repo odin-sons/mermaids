@@ -1,0 +1,181 @@
+# Categories
+mermaids_category_general: "Genel"
+mermaids_category_logging: "1 - Günlük"
+mermaids_category_siren: "Siren"
+
+# Audio
+mermaids_config_audio_interrupted_kiss: "Ses - Yarıda kalan öpücük"
+mermaids_config_audio_interrupted_kiss_desc: "Kurban öpücükten önce kurtulduğunda çıkan çığlık. Yerel ses düzeyi (%). 0 sesi kapatır."
+mermaids_config_audio_leech_call: "Ses - Sülük çağrısı"
+mermaids_config_audio_leech_call_desc: "Yardım çağrısı. Yerel ses düzeyi (%). 0 sesi kapatır."
+mermaids_config_audio_net_cast: "Ses - Ağ atma"
+mermaids_config_audio_net_cast_desc: "Ağırlıklı ağın Sirenin elinden çıkışı. Yerel ses düzeyi (%). 0 sesi kapatır."
+mermaids_config_audio_net_catch: "Ses - Ağa takılma"
+mermaids_config_audio_net_catch_desc: "Ağın hedefi sarması. Yerel ses düzeyi (%). 0 sesi kapatır."
+mermaids_config_audio_sailor_snatch: "Ses - Denizciyi yakalama"
+mermaids_config_audio_sailor_snatch_desc: "Küpeşteye atılıp denizciyi denize çekme. Yerel ses düzeyi (%). 0 sesi kapatır."
+mermaids_config_audio_ship_rocking: "Ses - Gemiyi sallama"
+mermaids_config_audio_ship_rocking_desc: "Zorlanma sesleri ve ahşap gıcırtıları. Yerel ses düzeyi (%). 0 sesi kapatır."
+mermaids_config_audio_shore_humming: "Ses - Kıyıda mırıldanma"
+mermaids_config_audio_shore_humming_desc: "Sığ suda beklerken hafifçe mırıldanma. Yerel ses düzeyi (%). 0 sesi kapatır."
+mermaids_config_audio_siren_song: "Ses - Sirenin şarkısı"
+mermaids_config_audio_siren_song_desc: "Kıyıda ve küpeştede kurbanları cezbeden şarkı. Yerel ses düzeyi (%). 0 sesi kapatır."
+mermaids_config_audio_swimmer_grab: "Ses - Yüzücüyü yakalama"
+mermaids_config_audio_swimmer_grab_desc: "Yüzücüyü tutup su altına çekme. Yerel ses düzeyi (%). 0 sesi kapatır."
+mermaids_config_audio_tail_strike: "Ses - Kuyruk darbesi"
+mermaids_config_audio_tail_strike_desc: "Su altında kuyruk savurma. Yerel ses düzeyi (%). 0 sesi kapatır."
+mermaids_config_audio_tidal_kiss: "Ses - Gelgit öpücüğü"
+mermaids_config_audio_tidal_kiss_desc: "Su altında zehirli öpücük. Yerel ses düzeyi (%). 0 sesi kapatır."
+mermaids_config_audio_underwater_kiss: "Ses - Su altı öpücüğü"
+mermaids_config_audio_underwater_kiss_desc: "Su altı ses karışımını kullanır. Beş özgün sesi sırayla çalmak için kapatın."
+
+# Encounter
+mermaids_config_encounter_biomes: "Karşılaşma - Biyomlar"
+mermaids_config_encounter_biomes_desc: "Doğal oluşum bölgeleri. Tüm seçimleri kaldırarak kapatın. Her biyomda yakınlarda kara bulunmalıdır."
+mermaids_config_encounter_chancepercent: "Karşılaşma - Olasılık (%)"
+mermaids_config_encounter_chancepercent_desc: "Uygun sularda her 30 saniyede bir ortaya çıkma olasılığı."
+mermaids_config_encounter_faction: "Karşılaşma - Taraf"
+mermaids_config_encounter_faction_desc: "Diğer yaratıklarla ilişkileri belirler. Siren oyuncuları avlamaya devam eder. Taraf değişirse sülükler düşman olabilir."
+mermaids_config_encounter_shoreambush: "Karşılaşma - Kıyı pususu"
+mermaids_config_encounter_shoreambush_desc: "Kovalamadan önce sığ suda bekleyip şarkı söyler."
+mermaids_config_encounter_swimspeed: "Karşılaşma - Yüzme hızı"
+mermaids_config_encounter_swimspeed_desc: "Saniyede metre cinsinden yüzme hızı."
+
+# Flank
+mermaids_config_flank_duration: "Kuşatma - Süre"
+mermaids_config_flank_duration_desc: "En uzun takip süresi (sn)."
+mermaids_config_flank_enabled: "Kuşatma - Etkinleştir"
+mermaids_config_flank_enabled_desc: "Darbe alınca oyuncunun etrafından dolaşıp arkadan yakalamaya çalışır."
+
+# General
+mermaids_config_general_lock_configuration: "Ayarları kilitle"
+mermaids_config_general_lock_configuration_desc: "Kilitli ayarları yalnızca sunucu ve yöneticileri değiştirebilir."
+
+# Grab
+mermaids_config_grab_cooldown: "Yakalama - Bekleme süresi"
+mermaids_config_grab_cooldown_desc: "Kurbanı bıraktıktan sonra beklenecek süre (sn)."
+mermaids_config_grab_enabled: "Yakalama - Etkinleştir"
+mermaids_config_grab_enabled_desc: "Yüzücüyü su altına çeker. Öpücük için gereklidir."
+mermaids_config_grab_interruptshriek: "Yakalama - Kesilme çığlığı"
+mermaids_config_grab_interruptshriek_desc: "Öpücükten önce yakalama kesilirse çığlık atar."
+mermaids_config_grab_resistanceseconds: "Yakalama - Direnme süresi"
+mermaids_config_grab_resistanceseconds_desc: "Kurtulmak için kesintisiz çaba süresi. 2,15 sn üzerindeki eski değerlerin %60’ı alınır, üst sınır 2,15 sn."
+mermaids_config_grab_shoregrab: "Yakalama - Kıyıda yakalama"
+mermaids_config_grab_shoregrab_desc: "Karaya vurduğunda yakındaki oyuncuyu tutup suya çeker."
+
+# Kiss
+mermaids_config_kiss_drainresource: "Öpücük - Kaynak tüketimi"
+mermaids_config_kiss_drainresource_desc: "Temasta oksijen veya dayanıklılık tüketir."
+mermaids_config_kiss_enabled: "Öpücük - Etkinleştir"
+mermaids_config_kiss_enabled_desc: "Su altındaki kurbanı bir kez öper."
+mermaids_config_kiss_lockyaw: "Öpücük - Yön kilidi"
+mermaids_config_kiss_lockyaw_desc: "Kamerayı serbest bırakarak kurbanı Sirene döndürür."
+mermaids_config_kiss_oxygenpercent: "Öpücük - Oksijen (%)"
+mermaids_config_kiss_oxygenpercent_desc: "Uyumlu dalış modunda temasta kaybedilen azami hava yüzdesi."
+mermaids_config_kiss_poison: "Öpücük - Zehir"
+mermaids_config_kiss_poison_desc: "Öpücük başına zehir hasarı."
+mermaids_config_kiss_stamina: "Öpücük - Dayanıklılık"
+mermaids_config_kiss_stamina_desc: "Uyumlu oksijen sistemi yoksa kaybedilen dayanıklılık."
+
+# Logging
+mermaids_config_logging_enabled: "Etkinleştir"
+mermaids_config_logging_enabled_desc: "Bu istemcide Mermaids günlüğünü açar."
+mermaids_config_logging_encounter_diagnostics: "Karşılaşma tanılaması"
+mermaids_config_logging_encounter_diagnostics_desc: "Yetenek zamanlarını, savuşturmaları, çekiş hızını, kameradaki su seviyesini ve sisi Info düzeyinde kaydeder. Testten sonra kapatın."
+mermaids_config_logging_log_level: "Günlük düzeyi"
+mermaids_config_logging_log_level_desc: "Bu düzey ve üzeri kaydedilir. BepInEx dinleyici filtreleri geçerlidir."
+
+# Net
+mermaids_config_net_enabled: "Ağ - Etkinleştir"
+mermaids_config_net_enabled_desc: "Sığ suda duran veya kaçan hedefe savuşturulabilir ağ atar. Kesme, delme, odun kesme, kazma veya yıldırım hasarı ağı yırtar."
+
+# Rock
+mermaids_config_rock_breakgrip: "Sallama - Tutuşu boz"
+mermaids_config_rock_breakgrip_desc: "Şiddetli yalpada dümenciyi yerinden eder ve tutunmayı zorlaştırır."
+mermaids_config_rock_cooldown: "Sallama - Bekleme süresi"
+mermaids_config_rock_cooldown_desc: "Denemeler arasındaki süre (sn)."
+mermaids_config_rock_damagepercycle: "Sallama - Döngü hasarı"
+mermaids_config_rock_damagepercycle_desc: "Her itme ve çekme döngüsünde gövdeye verilen ezme hasarı. Üç döngü."
+mermaids_config_rock_enabled: "Sallama - Etkinleştir"
+mermaids_config_rock_enabled_desc: "İçinde yolcu olan gemiyi yakından itip çeker."
+mermaids_config_rock_rolldegrees: "Sallama - Yalpa açısı (°)"
+mermaids_config_rock_rolldegrees_desc: "Hedef eğim. Sınıra yaklaşırken yavaşlar."
+mermaids_config_rock_slidespeed: "Sallama - Kayma hızı"
+mermaids_config_rock_slidespeed_desc: "Şiddetli yalpada ayaktaki yolcuların aşağı doğru azami kayma hızı."
+
+# Snatch
+mermaids_config_snatch_cooldown: "Denize çekme - Bekleme süresi"
+mermaids_config_snatch_cooldown_desc: "Denemeler arasındaki süre (sn)."
+mermaids_config_snatch_edgedistance: "Denize çekme - Kenara uzaklık"
+mermaids_config_snatch_edgedistance_desc: "Gövde kenarından içeri doğru azami mesafe (m)."
+mermaids_config_snatch_enabled: "Denize çekme - Etkinleştir"
+mermaids_config_snatch_enabled_desc: "Küpeşte yakınında tutunmayan bir denizciyi yakalamaya çalışır."
+mermaids_config_snatch_pullspeed: "Denize çekme - Çekiş hızı"
+mermaids_config_snatch_pullspeed_desc: "Azami yatay çekiş hızı (m/sn)."
+
+# Song
+mermaids_config_song_atrail: "Şarkı - Küpeştede"
+mermaids_config_song_atrail_desc: "Küpeşteye tutunup mürettebata yakından şarkı söyler."
+mermaids_config_song_brake: "Şarkı - Frenleme"
+mermaids_config_song_brake_desc: "Şarkı söyleyen Sirenin yanında ve küpeşteye tutunduğunda azami yavaşlama."
+mermaids_config_song_cooldown: "Şarkı - Bekleme süresi"
+mermaids_config_song_cooldown_desc: "Şarkılar arasındaki süre (sn)."
+mermaids_config_song_driftspeed: "Şarkı - Sürüklenme hızı"
+mermaids_config_song_driftspeed_desc: "Yana doğru veya dururken hedef sürüklenme hızı (m/sn)."
+mermaids_config_song_enabled: "Şarkı - Etkinleştir"
+mermaids_config_song_enabled_desc: "Kıyıda ve küpeştede dört saniye boyunca cezbeder. Gemileri çekmek için gereklidir."
+mermaids_config_song_pullspeed: "Şarkı - Çekiş hızı"
+mermaids_config_song_pullspeed_desc: "Azami yatay çekiş hızı (m/sn)."
+mermaids_config_song_radius: "Şarkı - Yarıçap"
+mermaids_config_song_radius_desc: "Şarkının duyulduğu mesafe (m)."
+mermaids_config_song_shipattraction: "Şarkı - Gemileri çek"
+mermaids_config_song_shipattraction_desc: "Kıyıdan şarkıyla gemileri çeker, küpeşteye tutununca yavaşlatır. Yelkenler etkilenmez."
+
+# Tail
+mermaids_config_tail_cooldown: "Kuyruk darbesi - Bekleme süresi"
+mermaids_config_tail_cooldown_desc: "Darbeler arasındaki süre (sn)."
+mermaids_config_tail_damage: "Kuyruk darbesi - Hasar"
+mermaids_config_tail_damage_desc: "Zırh öncesi ezme hasarı."
+mermaids_config_tail_enabled: "Kuyruk darbesi - Etkinleştir"
+mermaids_config_tail_enabled_desc: "Yakındaki yüzücülere kuyruğuyla vurur."
+mermaids_config_tail_push: "Kuyruk darbesi - Geri itme"
+mermaids_config_tail_push_desc: "Yüzücüyü itme gücü. 0 yalnızca hasar verir."
+mermaids_config_tail_radius: "Kuyruk darbesi - Yarıçap"
+mermaids_config_tail_radius_desc: "Menzil (m). 1,85 m üzerinde görünür temas olmadan vurabilir."
+
+# Wail
+mermaids_config_wail_cooldown: "Çığlık - Bekleme süresi"
+mermaids_config_wail_cooldown_desc: "Çağrılar arasındaki süre (sn)."
+mermaids_config_wail_enabled: "Çığlık - Etkinleştir"
+mermaids_config_wail_enabled_desc: "Seçilen yaratıkları savaşa çağırır."
+mermaids_config_wail_healthpercent: "Çığlık - Sağlık (%)"
+mermaids_config_wail_healthpercent_desc: "Sağlık bu yüzdeye veya altına düştüğünde yardım çağırabilir."
+mermaids_config_wail_maxcreatures: "Çığlık - Yaratık sınırı"
+mermaids_config_wail_maxcreatures_desc: "Vahşi olanlar dahil çağrı başına toplam yaratık sayısı."
+mermaids_config_wail_offensivecall: "Çığlık - Saldırı çağrısı"
+mermaids_config_wail_offensivecall_desc: "Tam sağlıkta bile yüzücülere karşı yardım çağırır."
+mermaids_config_wail_prefabs: "Çığlık - Yaratıklar"
+mermaids_config_wail_prefabs_desc: "Prefab:adet (1–12), ör. Leech:3, Serpent:1. Çağrıları kapatmak için boş bırakın."
+mermaids_config_wail_radius: "Çığlık - Yarıçap"
+mermaids_config_wail_radius_desc: "Yaratık arama yarıçapı (m)."
+mermaids_config_wail_spawnifmissing: "Çığlık - Eksik yaratıkları oluştur"
+mermaids_config_wail_spawnifmissing_desc: "Yalnızca yakında aynı türden yoksa açıkta yaratık oluşturur."
+
+# Creature
+mermaids_siren: "Siren"
+
+# Items
+mermaids_trophysirentail: "Siren kuyruğu"
+mermaids_trophysirentail_desc: "Eşya standında sergilenebilen bir Siren ganimeti."
+mermaids_trophysirentail_lore: "Sirenin şarkısı denizcileri delirtirmiş. Dalgaların altında evlerinin ışıklarını gördüklerine yemin edip denize atlarlarmış."
+mermaids_sirennecklace: "Siren kolyesi"
+mermaids_sirennecklace_desc: "Altın boncuklara dizilmiş turkuaz bir kolye ucu."
+
+# Status effects
+mermaids_drying_name: "Hızlı kuruma"
+mermaids_drying: "Temel kuruma hızını ikiye katlar."
+mermaids_secondwind: "İkinci nefes"
+mermaids_secondwind_desc: "İkinci nefes ıslakken 35 dayanıklılık yeniler."
+
+# Connection errors
+mermaids_requires_ccs: "Bu sunucuda Mermaids için ConditionalConfigSync gerekiyor. Modu yükleyin veya etkinleştirin ve Valheim'ı yeniden başlatın."

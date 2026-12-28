@@ -1,0 +1,181 @@
+# Categories
+mermaids_category_general: "全般"
+mermaids_category_logging: "1 - ログ"
+mermaids_category_siren: "セイレーン"
+
+# Audio
+mermaids_config_audio_interrupted_kiss: "音声 - 中断時の悲鳴"
+mermaids_config_audio_interrupted_kiss_desc: "口づけの前に獲物が逃れたときの悲鳴。 個別音量（%）。0で消音。"
+mermaids_config_audio_leech_call: "音声 - 蛭の呼び声"
+mermaids_config_audio_leech_call_desc: "援軍を呼ぶ声。 個別音量（%）。0で消音。"
+mermaids_config_audio_net_cast: "音声 - 投網"
+mermaids_config_audio_net_cast_desc: "重り付きの網が手を離れる音。 個別音量（%）。0で消音。"
+mermaids_config_audio_net_catch: "音声 - 網での捕獲"
+mermaids_config_audio_net_catch_desc: "網が獲物を締め付ける音。 個別音量（%）。0で消音。"
+mermaids_config_audio_sailor_snatch: "音声 - 船乗りの捕獲"
+mermaids_config_audio_sailor_snatch_desc: "舷側に飛びかかり船乗りを海に引きずり込む音。 個別音量（%）。0で消音。"
+mermaids_config_audio_ship_rocking: "音声 - 船揺らし"
+mermaids_config_audio_ship_rocking_desc: "力む声と木材のきしみ。 個別音量（%）。0で消音。"
+mermaids_config_audio_shore_humming: "音声 - 岸辺の鼻歌"
+mermaids_config_audio_shore_humming_desc: "浅瀬で待つ間の静かな鼻歌。 個別音量（%）。0で消音。"
+mermaids_config_audio_siren_song: "音声 - セイレーンの歌"
+mermaids_config_audio_siren_song_desc: "岸辺や船べりで獲物を誘う歌。 個別音量（%）。0で消音。"
+mermaids_config_audio_swimmer_grab: "音声 - 泳者の捕獲"
+mermaids_config_audio_swimmer_grab_desc: "泳いでいる相手を捕らえ水中に引き込む音。 個別音量（%）。0で消音。"
+mermaids_config_audio_tail_strike: "音声 - 尾撃"
+mermaids_config_audio_tail_strike_desc: "水中で尾を振り払う音。 個別音量（%）。0で消音。"
+mermaids_config_audio_tidal_kiss: "音声 - 潮の口づけ"
+mermaids_config_audio_tidal_kiss_desc: "水中で毒を与える口づけの音。 個別音量（%）。0で消音。"
+mermaids_config_audio_underwater_kiss: "音声 - 水中の口づけ"
+mermaids_config_audio_underwater_kiss_desc: "水中用のミックスを使用。無効にすると元の5種類の音を順に再生。"
+
+# Encounter
+mermaids_config_encounter_biomes: "遭遇 - バイオーム"
+mermaids_config_encounter_biomes_desc: "自然に出現する地域。すべて外すと出現しない。どの地域でも近くに陸地が必要です。"
+mermaids_config_encounter_chancepercent: "遭遇 - 出現率 (%)"
+mermaids_config_encounter_chancepercent_desc: "適した水域で30秒ごとに出現する確率。"
+mermaids_config_encounter_faction: "遭遇 - 勢力"
+mermaids_config_encounter_faction_desc: "他の生物との関係を決める。プレイヤーは常に狙われる。勢力によっては蛭が敵対する。"
+mermaids_config_encounter_shoreambush: "遭遇 - 岸辺の待ち伏せ"
+mermaids_config_encounter_shoreambush_desc: "追跡前に浅瀬で歌いながら待つ。"
+mermaids_config_encounter_swimspeed: "遭遇 - 泳ぐ速さ"
+mermaids_config_encounter_swimspeed_desc: "泳ぐ速さ（m/秒）。"
+
+# Flank
+mermaids_config_flank_duration: "回り込み - 持続時間"
+mermaids_config_flank_duration_desc: "最大追跡時間（秒）。"
+mermaids_config_flank_enabled: "回り込み - 有効"
+mermaids_config_flank_enabled_desc: "攻撃を受けると背後に回ってプレイヤーを捕まえようとする。"
+
+# General
+mermaids_config_general_lock_configuration: "設定をロック"
+mermaids_config_general_lock_configuration_desc: "ロックした設定を変更できるのはサーバーと管理者のみ。"
+
+# Grab
+mermaids_config_grab_cooldown: "捕獲 - 再使用時間"
+mermaids_config_grab_cooldown_desc: "獲物を放した後の待ち時間（秒）。"
+mermaids_config_grab_enabled: "捕獲 - 有効"
+mermaids_config_grab_enabled_desc: "泳いでいる相手を水中に引き込む。口づけに必要。"
+mermaids_config_grab_interruptshriek: "捕獲 - 中断時の悲鳴"
+mermaids_config_grab_interruptshriek_desc: "口づけの前に捕獲を阻止されると悲鳴を上げる。"
+mermaids_config_grab_resistanceseconds: "捕獲 - 抵抗時間"
+mermaids_config_grab_resistanceseconds_desc: "脱出に必要な連続抵抗時間。旧設定で2.15秒を超える値は60%に短縮し、上限は2.15秒。"
+mermaids_config_grab_shoregrab: "捕獲 - 岸辺での捕獲"
+mermaids_config_grab_shoregrab_desc: "岸に乗り上げたとき近くのプレイヤーを捕らえて水辺に引きずる。"
+
+# Kiss
+mermaids_config_kiss_drainresource: "口づけ - 消耗"
+mermaids_config_kiss_drainresource_desc: "接触時に酸素かスタミナを奪う。"
+mermaids_config_kiss_enabled: "口づけ - 有効"
+mermaids_config_kiss_enabled_desc: "捕らえた相手に水中で一度だけ口づけする。"
+mermaids_config_kiss_lockyaw: "口づけ - 向きを固定"
+mermaids_config_kiss_lockyaw_desc: "カメラは固定せず、体をセイレーンに向ける。"
+mermaids_config_kiss_oxygenpercent: "口づけ - 酸素 (%)"
+mermaids_config_kiss_oxygenpercent_desc: "対応する潜水MOD使用時に接触で失う空気の割合（最大量比）。"
+mermaids_config_kiss_poison: "口づけ - 毒"
+mermaids_config_kiss_poison_desc: "口づけ1回ごとの毒ダメージ。"
+mermaids_config_kiss_stamina: "口づけ - スタミナ"
+mermaids_config_kiss_stamina_desc: "対応する酸素システムがない場合のスタミナ消費量。"
+
+# Logging
+mermaids_config_logging_enabled: "有効"
+mermaids_config_logging_enabled_desc: "このクライアントでMermaidsのログを記録する。"
+mermaids_config_logging_encounter_diagnostics: "遭遇の診断"
+mermaids_config_logging_encounter_diagnostics_desc: "能力の使用時刻、受け流し、引く速さ、カメラ位置の水位と霧をInfoで記録。テスト後は無効にする。"
+mermaids_config_logging_log_level: "ログレベル"
+mermaids_config_logging_log_level_desc: "指定以上のレベルを記録。BepInExのリスナーフィルターも適用。"
+
+# Net
+mermaids_config_net_enabled: "網 - 有効"
+mermaids_config_net_enabled_desc: "浅瀬で足を止めた相手や逃げる相手に網を投げる。受け流し可能。斬り、刺し、伐採、つるはし、雷ダメージで破れる。"
+
+# Rock
+mermaids_config_rock_breakgrip: "船揺らし - 手を離させる"
+mermaids_config_rock_breakgrip_desc: "大きく傾くと舵取りを舵から引き離し、乗員がつかまりにくくなる。"
+mermaids_config_rock_cooldown: "船揺らし - 再使用時間"
+mermaids_config_rock_cooldown_desc: "試行間隔（秒）。"
+mermaids_config_rock_damagepercycle: "船揺らし - 1往復のダメージ"
+mermaids_config_rock_damagepercycle_desc: "押して引くたびに船体に与える打撃ダメージ。計3往復。"
+mermaids_config_rock_enabled: "船揺らし - 有効"
+mermaids_config_rock_enabled_desc: "近くで人が乗った船を押したり引いたりする。"
+mermaids_config_rock_rolldegrees: "船揺らし - 傾き (°)"
+mermaids_config_rock_rolldegrees_desc: "目標の傾斜角。限界付近で減速する。"
+mermaids_config_rock_slidespeed: "船揺らし - 滑る速さ"
+mermaids_config_rock_slidespeed_desc: "船が大きく傾いたとき立っている乗員が滑り落ちる最高速度。"
+
+# Snatch
+mermaids_config_snatch_cooldown: "引きずり下ろし - 再使用時間"
+mermaids_config_snatch_cooldown_desc: "試行間隔（秒）。"
+mermaids_config_snatch_edgedistance: "引きずり下ろし - 船べりからの距離"
+mermaids_config_snatch_edgedistance_desc: "船体の縁から内側への最大距離（m）。"
+mermaids_config_snatch_enabled: "引きずり下ろし - 有効"
+mermaids_config_snatch_enabled_desc: "船べりで何にもつかまっていない船乗りを狙う。"
+mermaids_config_snatch_pullspeed: "引きずり下ろし - 引く速さ"
+mermaids_config_snatch_pullspeed_desc: "水平方向に引く最高速度（m/秒）。"
+
+# Song
+mermaids_config_song_atrail: "歌 - 船べり"
+mermaids_config_song_atrail_desc: "船べりにつかまり乗員の近くで歌う。"
+mermaids_config_song_brake: "歌 - 減速"
+mermaids_config_song_brake_desc: "歌うセイレーンの近くや船べりにつかまっている間の最大減速度。"
+mermaids_config_song_cooldown: "歌 - 再使用時間"
+mermaids_config_song_cooldown_desc: "歌の間隔（秒）。"
+mermaids_config_song_driftspeed: "歌 - 漂流速度"
+mermaids_config_song_driftspeed_desc: "横方向または停止時の目標漂流速度（m/秒）。"
+mermaids_config_song_enabled: "歌 - 有効"
+mermaids_config_song_enabled_desc: "岸辺や船べりで4秒間誘う。船の誘引に必要。"
+mermaids_config_song_pullspeed: "歌 - 引く速さ"
+mermaids_config_song_pullspeed_desc: "水平方向に引く最高速度（m/秒）。"
+mermaids_config_song_radius: "歌 - 半径"
+mermaids_config_song_radius_desc: "歌が聞こえる距離（m）。"
+mermaids_config_song_shipattraction: "歌 - 船の誘引"
+mermaids_config_song_shipattraction_desc: "岸辺の歌で船を引き寄せ、船べりにつかまって減速させる。帆には影響しない。"
+
+# Tail
+mermaids_config_tail_cooldown: "尾撃 - 再使用時間"
+mermaids_config_tail_cooldown_desc: "攻撃間隔（秒）。"
+mermaids_config_tail_damage: "尾撃 - ダメージ"
+mermaids_config_tail_damage_desc: "防御力適用前の打撃ダメージ。"
+mermaids_config_tail_enabled: "尾撃 - 有効"
+mermaids_config_tail_enabled_desc: "近くを泳ぐ相手を尾でなぎ払う。"
+mermaids_config_tail_push: "尾撃 - ノックバック"
+mermaids_config_tail_push_desc: "泳ぐ相手を押し返す強さ。0でダメージのみ。"
+mermaids_config_tail_radius: "尾撃 - 半径"
+mermaids_config_tail_radius_desc: "射程（m）。1.85 mを超えると尾が触れなくても当たる場合がある。"
+
+# Wail
+mermaids_config_wail_cooldown: "呼び声 - 再使用時間"
+mermaids_config_wail_cooldown_desc: "呼び声の間隔（秒）。"
+mermaids_config_wail_enabled: "呼び声 - 有効"
+mermaids_config_wail_enabled_desc: "指定した生物を戦いに呼ぶ。"
+mermaids_config_wail_healthpercent: "呼び声 - 体力 (%)"
+mermaids_config_wail_healthpercent_desc: "体力がこの割合以下になると緊急の救援を要請できる。"
+mermaids_config_wail_maxcreatures: "呼び声 - 生物数の上限"
+mermaids_config_wail_maxcreatures_desc: "野生も含む1回あたりの生物の総数。"
+mermaids_config_wail_offensivecall: "呼び声 - 攻撃要請"
+mermaids_config_wail_offensivecall_desc: "体力が満タンでも泳ぐ相手に対して援軍を呼ぶ。"
+mermaids_config_wail_prefabs: "呼び声 - 生物"
+mermaids_config_wail_prefabs_desc: "Prefab名:数（1–12）。例 Leech:3, Serpent:1。空欄で呼び声を無効化。"
+mermaids_config_wail_radius: "呼び声 - 半径"
+mermaids_config_wail_radius_desc: "生物の探索半径（m）。"
+mermaids_config_wail_spawnifmissing: "呼び声 - 不足する生物を出現させる"
+mermaids_config_wail_spawnifmissing_desc: "近くに同じ生物がいない場合のみ沖に出現させる。"
+
+# Creature
+mermaids_siren: "セイレーン"
+
+# Items
+mermaids_trophysirentail: "セイレーンの尾"
+mermaids_trophysirentail_desc: "アイテムスタンドに飾れるセイレーンのトロフィー。"
+mermaids_trophysirentail_lore: "セイレーンの歌は船乗りを狂わせるという。波の下に故郷の灯が見えると言い張って、彼らは海へ身を投げた。"
+mermaids_sirennecklace: "セイレーンの首飾り"
+mermaids_sirennecklace_desc: "金の玉を連ねた紐に下がるトルコ石のペンダント。"
+
+# Status effects
+mermaids_drying_name: "速乾"
+mermaids_drying: "基本の乾燥速度が2倍になる。"
+mermaids_secondwind: "息を吹き返す"
+mermaids_secondwind_desc: "濡れているときに「息を吹き返す」でスタミナが35回復する。"
+
+# Connection errors
+mermaids_requires_ccs: "このサーバーで Mermaids を使うには ConditionalConfigSync が必要です。インストールまたは有効化してから Valheim を再起動してください。"

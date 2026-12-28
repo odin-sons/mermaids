@@ -1,0 +1,181 @@
+# Categories
+mermaids_category_general: "Allmänt"
+mermaids_category_logging: "1 - Loggning"
+mermaids_category_siren: "Siren"
+
+# Audio
+mermaids_config_audio_interrupted_kiss: "Ljud - Avbruten kyss"
+mermaids_config_audio_interrupted_kiss_desc: "Skri när greppet bryts före kyssen. Lokal volym i procent. Ange 0 för att stänga av ljudet."
+mermaids_config_audio_leech_call: "Ljud - Rop på blodiglar"
+mermaids_config_audio_leech_call_desc: "Rop på förstärkning. Lokal volym i procent. Ange 0 för att stänga av ljudet."
+mermaids_config_audio_net_cast: "Ljud - Nätkast"
+mermaids_config_audio_net_cast_desc: "Det tyngdförsedda nätet lämnar sirenens händer. Lokal volym i procent. Ange 0 för att stänga av ljudet."
+mermaids_config_audio_net_catch: "Ljud - Fångst i nät"
+mermaids_config_audio_net_catch_desc: "Nätet dras åt kring målet. Lokal volym i procent. Ange 0 för att stänga av ljudet."
+mermaids_config_audio_sailor_snatch: "Ljud - Ryck över bord"
+mermaids_config_audio_sailor_snatch_desc: "Sirenen kastar sig över relingen och drar en sjöman över bord. Lokal volym i procent. Ange 0 för att stänga av ljudet."
+mermaids_config_audio_ship_rocking: "Ljud - Skeppsgungning"
+mermaids_config_audio_ship_rocking_desc: "Ansträngda läten och knarrande trä när sirenen gungar skeppet. Lokal volym i procent. Ange 0 för att stänga av ljudet."
+mermaids_config_audio_shore_humming: "Ljud - Nynnande vid stranden"
+mermaids_config_audio_shore_humming_desc: "Svagt nynnande i väntan på grunt vatten. Lokal volym i procent. Ange 0 för att stänga av ljudet."
+mermaids_config_audio_siren_song: "Ljud - Sirensång"
+mermaids_config_audio_siren_song_desc: "Locksång vid stranden och relingen. Lokal volym i procent. Ange 0 för att stänga av ljudet."
+mermaids_config_audio_swimmer_grab: "Ljud - Grepp om simmare"
+mermaids_config_audio_swimmer_grab_desc: "Sirenen griper en simmare och drar ned offret under vattnet. Lokal volym i procent. Ange 0 för att stänga av ljudet."
+mermaids_config_audio_tail_strike: "Ljud - Stjärtslag"
+mermaids_config_audio_tail_strike_desc: "Svep med stjärten under vattnet. Lokal volym i procent. Ange 0 för att stänga av ljudet."
+mermaids_config_audio_tidal_kiss: "Ljud - Tidvattenskyss"
+mermaids_config_audio_tidal_kiss_desc: "Giftig kyss under vattnet. Lokal volym i procent. Ange 0 för att stänga av ljudet."
+mermaids_config_audio_underwater_kiss: "Ljud - Undervattenskyss"
+mermaids_config_audio_underwater_kiss_desc: "Spela undervattensmixen. Stäng av för att växla mellan de fem ursprungliga kyssljuden."
+
+# Encounter
+mermaids_config_encounter_biomes: "Möte - Biomer"
+mermaids_config_encounter_biomes_desc: "Biomer där sirener dyker upp naturligt. Avmarkera alla för att förhindra det. I alla biomer måste det finnas land i närheten."
+mermaids_config_encounter_chancepercent: "Möte - Chans (%)"
+mermaids_config_encounter_chancepercent_desc: "Chans var 30:e sekund i lämpliga vatten."
+mermaids_config_encounter_faction: "Möte - Fraktion"
+mermaids_config_encounter_faction_desc: "Fraktion i Valheim som styr relationen till andra varelser. Sirenen jagar fortfarande spelare. Andra fraktioner kan göra blodiglar fientliga."
+mermaids_config_encounter_shoreambush: "Möte - Bakhåll vid stranden"
+mermaids_config_encounter_shoreambush_desc: "Vänta och sjung på grunt vatten innan jakten börjar."
+mermaids_config_encounter_swimspeed: "Möte - Simhastighet"
+mermaids_config_encounter_swimspeed_desc: "Simhastighet i meter per sekund."
+
+# Flank
+mermaids_config_flank_duration: "Kringgående - Varaktighet"
+mermaids_config_flank_duration_desc: "Längsta jakttid i sekunder."
+mermaids_config_flank_enabled: "Kringgående - Aktivera"
+mermaids_config_flank_enabled_desc: "Efter en träff försöker sirenen simma runt spelaren och gripa tag bakifrån."
+
+# General
+mermaids_config_general_lock_configuration: "Lås inställningar"
+mermaids_config_general_lock_configuration_desc: "Endast servern och dess administratörer får ändra låsta inställningar."
+
+# Grab
+mermaids_config_grab_cooldown: "Grepp - Väntetid"
+mermaids_config_grab_cooldown_desc: "Sekunder efter att greppet släppts."
+mermaids_config_grab_enabled: "Grepp - Aktivera"
+mermaids_config_grab_enabled_desc: "Dra ned en simmare under vattnet. Krävs för kyssen."
+mermaids_config_grab_interruptshriek: "Grepp - Skri vid avbrott"
+mermaids_config_grab_interruptshriek_desc: "Ge ifrån sig ett skri om greppet bryts före kyssen."
+mermaids_config_grab_resistanceseconds: "Grepp - Tid för att ta sig loss"
+mermaids_config_grab_resistanceseconds_desc: "Oavbruten kamp för att komma loss. Äldre värden över 2,15 sekunder minskas till 60 %, dock högst 2,15 sekunder."
+mermaids_config_grab_shoregrab: "Grepp - Grepp på stranden"
+mermaids_config_grab_shoregrab_desc: "En strandad siren kan gripa tag i en spelare i närheten och dra spelaren mot vattnet."
+
+# Kiss
+mermaids_config_kiss_drainresource: "Kyss - Töm resurser"
+mermaids_config_kiss_drainresource_desc: "Minska syre eller uthållighet vid kontakt."
+mermaids_config_kiss_enabled: "Kyss - Aktivera"
+mermaids_config_kiss_enabled_desc: "Kyss det fångade offret en gång under vattnet."
+mermaids_config_kiss_lockyaw: "Kyss - Vänd offret"
+mermaids_config_kiss_lockyaw_desc: "Vänd offrets kropp mot sirenen utan att låsa kameran."
+mermaids_config_kiss_oxygenpercent: "Kyss - Syre (%)"
+mermaids_config_kiss_oxygenpercent_desc: "Andel av den maximala luftreserven som går förlorad vid kontakt om en dykmodd som stöds används."
+mermaids_config_kiss_poison: "Kyss - Gift"
+mermaids_config_kiss_poison_desc: "Giftskada per kyss."
+mermaids_config_kiss_stamina: "Kyss - Uthållighet"
+mermaids_config_kiss_stamina_desc: "Förlorad uthållighet om inget syresystem som stöds finns tillgängligt."
+
+# Logging
+mermaids_config_logging_enabled: "Aktivera"
+mermaids_config_logging_enabled_desc: "Aktivera loggmeddelanden från Mermaids på den här klienten."
+mermaids_config_logging_encounter_diagnostics: "Mötesdiagnostik"
+mermaids_config_logging_encounter_diagnostics_desc: "Logga tider för förmågor, pareringar, draghastigheter, vattennivå vid kameran och dimma på nivån Info. Stäng av efter testet."
+mermaids_config_logging_log_level: "Loggnivå"
+mermaids_config_logging_log_level_desc: "Ta med den här nivån och högre. Filtren för BepInEx-lyssnare gäller fortfarande."
+
+# Net
+mermaids_config_net_enabled: "Nät - Aktivera"
+mermaids_config_net_enabled_desc: "Kasta ett nät som kan pareras mot stillastående eller flyende mål på grunt vatten. Hugg, stick, trädfällningsskada, hackskada eller blixtar förstör nätet."
+
+# Rock
+mermaids_config_rock_breakgrip: "Gungning - Bryt greppet"
+mermaids_config_rock_breakgrip_desc: "Slit bort rorsmannen från rodret och försvaga besättningens grepp vid kraftig krängning."
+mermaids_config_rock_cooldown: "Gungning - Väntetid"
+mermaids_config_rock_cooldown_desc: "Sekunder mellan försöken."
+mermaids_config_rock_damagepercycle: "Gungning - Skada per cykel"
+mermaids_config_rock_damagepercycle_desc: "Krosskada på skrovet per fullständig knuff och dragning. Tre cykler."
+mermaids_config_rock_enabled: "Gungning - Aktivera"
+mermaids_config_rock_enabled_desc: "Knuffa och dra ett bemannat skepp på nära håll."
+mermaids_config_rock_rolldegrees: "Gungning - Krängningsvinkel (°)"
+mermaids_config_rock_rolldegrees_desc: "Önskad krängningsvinkel. Rörelsen bromsas nära gränsen."
+mermaids_config_rock_slidespeed: "Gungning - Glidhastighet"
+mermaids_config_rock_slidespeed_desc: "Högsta hastighet när stående passagerare glider nedför däcket vid kraftig krängning."
+
+# Snatch
+mermaids_config_snatch_cooldown: "Ryck över bord - Väntetid"
+mermaids_config_snatch_cooldown_desc: "Sekunder mellan försöken."
+mermaids_config_snatch_edgedistance: "Ryck över bord - Avstånd från kanten"
+mermaids_config_snatch_edgedistance_desc: "Största avstånd inåt från skrovkanten i meter."
+mermaids_config_snatch_enabled: "Ryck över bord - Aktivera"
+mermaids_config_snatch_enabled_desc: "Försök gripa en sjöman som står nära relingen utan att hålla i sig."
+mermaids_config_snatch_pullspeed: "Ryck över bord - Draghastighet"
+mermaids_config_snatch_pullspeed_desc: "Högsta horisontella draghastighet i meter per sekund."
+
+# Song
+mermaids_config_song_atrail: "Sång - Vid relingen"
+mermaids_config_song_atrail_desc: "Grip tag i relingen och sjung för besättningen på nära håll."
+mermaids_config_song_brake: "Sång - Inbromsning"
+mermaids_config_song_brake_desc: "Största inbromsning nära den sjungande sirenen och när hon håller i relingen."
+mermaids_config_song_cooldown: "Sång - Väntetid"
+mermaids_config_song_cooldown_desc: "Sekunder mellan sångerna."
+mermaids_config_song_driftspeed: "Sång - Drifthastighet"
+mermaids_config_song_driftspeed_desc: "Önskad avdrift i sidled eller vid stillastående i meter per sekund."
+mermaids_config_song_enabled: "Sång - Aktivera"
+mermaids_config_song_enabled_desc: "Locka i fyra sekunder vid stranden och relingen. Krävs för att locka till sig skepp."
+mermaids_config_song_pullspeed: "Sång - Draghastighet"
+mermaids_config_song_pullspeed_desc: "Högsta horisontella draghastighet i meter per sekund."
+mermaids_config_song_radius: "Sång - Radie"
+mermaids_config_song_radius_desc: "Avstånd i meter där sången hörs."
+mermaids_config_song_shipattraction: "Sång - Locka skepp"
+mermaids_config_song_shipattraction_desc: "Locka skepp med sång från stranden och bromsa dem när sirenen håller i relingen. Seglen påverkas inte."
+
+# Tail
+mermaids_config_tail_cooldown: "Stjärtslag - Väntetid"
+mermaids_config_tail_cooldown_desc: "Sekunder mellan slagen."
+mermaids_config_tail_damage: "Stjärtslag - Skada"
+mermaids_config_tail_damage_desc: "Krosskada före avdrag för rustning."
+mermaids_config_tail_enabled: "Stjärtslag - Aktivera"
+mermaids_config_tail_enabled_desc: "Slå till simmare i närheten med stjärten."
+mermaids_config_tail_push: "Stjärtslag - Knuff"
+mermaids_config_tail_push_desc: "Hur hårt stjärtslaget knuffar bort simmare. Vid 0 gör det bara skada."
+mermaids_config_tail_radius: "Stjärtslag - Radie"
+mermaids_config_tail_radius_desc: "Räckvidd i meter. Över 1,85 m kan slaget träffa utan synlig kontakt."
+
+# Wail
+mermaids_config_wail_cooldown: "Nödrop - Väntetid"
+mermaids_config_wail_cooldown_desc: "Sekunder mellan ropen."
+mermaids_config_wail_enabled: "Nödrop - Aktivera"
+mermaids_config_wail_enabled_desc: "Kalla in valda varelser i striden."
+mermaids_config_wail_healthpercent: "Nödrop - Hälsa (%)"
+mermaids_config_wail_healthpercent_desc: "Tillåt nödrop när hälsan når eller understiger den här procentandelen."
+mermaids_config_wail_maxcreatures: "Nödrop - Max antal varelser"
+mermaids_config_wail_maxcreatures_desc: "Totalt antal varelser per rop, inklusive vilda varelser."
+mermaids_config_wail_offensivecall: "Nödrop - Anfallsrop"
+mermaids_config_wail_offensivecall_desc: "Kalla på hjälp mot simmare även vid full hälsa."
+mermaids_config_wail_prefabs: "Nödrop - Varelsetyper"
+mermaids_config_wail_prefabs_desc: "Prefab:antal (1–12), t.ex. Leech:3, Serpent:1. Töm fältet för att stänga av ropen."
+mermaids_config_wail_radius: "Nödrop - Radie"
+mermaids_config_wail_radius_desc: "Sökradie för varelser i meter."
+mermaids_config_wail_spawnifmissing: "Nödrop - Skapa saknade varelser"
+mermaids_config_wail_spawnifmissing_desc: "Skapa varelser längre ut i vattnet bara om inga av samma sort finns i närheten."
+
+# Creature
+mermaids_siren: "Siren"
+
+# Items
+mermaids_trophysirentail: "Sirenstjärt"
+mermaids_trophysirentail_desc: "En sirentrofé att visa upp på ett föremålsställ."
+mermaids_trophysirentail_lore: "Det sägs att sirenens sång drev sjömän till vansinne. De kastade sig över bord och svor att de såg ljusen hemifrån under vågorna."
+mermaids_sirennecklace: "Sirenens halsband"
+mermaids_sirennecklace_desc: "Ett turkost hänge på en tråd med gyllene pärlor."
+
+# Status effects
+mermaids_drying_name: "Snabbtorkning"
+mermaids_drying: "Fördubblar din normala torkhastighet."
+mermaids_secondwind: "Nya krafter"
+mermaids_secondwind_desc: "Nya krafter återställer 35 uthållighet när du är våt."
+
+# Connection errors
+mermaids_requires_ccs: "Mermaids kräver ConditionalConfigSync på den här servern. Installera eller aktivera det och starta om Valheim."

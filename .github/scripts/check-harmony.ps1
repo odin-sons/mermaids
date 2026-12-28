@@ -10,7 +10,18 @@ $game = [Mono.Cecil.AssemblyDefinition]::ReadAssembly((Resolve-Path "$Managed/as
 $mod = [Mono.Cecil.AssemblyDefinition]::ReadAssembly((Resolve-Path $Plugin).Path)
 $count = 0
 try {
+    if ($mod.MainModule.AssemblyReferences.Name -notcontains 'YamlDotNet' -or
+        $mod.MainModule.GetType('YamlDotNet.Serialization.DeserializerBuilder')) {
+        throw 'Mermaids.dll must reference the shared YamlDotNet assembly'
+    }
+    foreach ($file in Get-ChildItem "$PSScriptRoot/../../src/translations" -File -Filter '*.yml') {
+        if ($mod.MainModule.Resources.Name -cnotcontains "Siren.translations.$($file.Name)") {
+            throw "Missing embedded translation for $($file.Name)"
+        }
+    }
     foreach ($type in $mod.MainModule.Types) {
+        # ServerSync owns its patches and uses named Harmony arguments.
+        if ($type.Namespace -eq 'ServerSync') { continue }
         foreach ($patch in $type.Methods) {
             foreach ($attr in $patch.CustomAttributes) {
                 if ($attr.AttributeType.FullName -ne 'HarmonyLib.HarmonyPatch') { continue }

@@ -1,0 +1,47 @@
+name: Translation
+description: Correct a translation, share a review or contribute a new language.
+title: "[Translation] "
+type: Task
+labels: ["🌐 area: localization"]
+projects: ["odin-sons/3"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping translate Mermaids! Write in your own language.
+        A single line is welcome. You can paste text or attach screenshots without editing any files.
+  - type: input
+    id: language
+    attributes:
+      label: Language
+      description: Include the regional variant if relevant.
+      placeholder: Português do Brasil
+    validations:
+      required: true
+  - type: dropdown
+    id: contribution
+    attributes:
+      label: What would you like to do?
+      options:
+        - Correct existing text
+        - Share a translation review
+        - Add a new language
+    validations:
+      required: true
+  - type: textarea
+    id: translation
+    attributes:
+      label: Translation or review
+      description: |
+        For a correction, include the current wording and your suggested replacement.
+        For a review, tell us what you checked and whether it sounds natural.
+        For a new language, pair each original line with your translation. Partial translations are welcome.
+      placeholder: |
+        Siren Necklace → Colar da Sereia
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Where does the text appear?
+      description: Mention the item, effect or setting, or attach a screenshot. If a term appears in Valheim itself, the game's wording is helpful too.

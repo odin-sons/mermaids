@@ -1,0 +1,181 @@
+# Categories
+mermaids_category_general: "General"
+mermaids_category_logging: "1 - Logging"
+mermaids_category_siren: "Siren"
+
+# Audio
+mermaids_config_audio_interrupted_kiss: "Audio - Interrupted Kiss"
+mermaids_config_audio_interrupted_kiss_desc: "Shriek when a grab is interrupted before the kiss. Local volume in percent. Set to 0 to mute."
+mermaids_config_audio_leech_call: "Audio - Leech Call"
+mermaids_config_audio_leech_call_desc: "Call for reinforcements. Local volume in percent. Set to 0 to mute."
+mermaids_config_audio_net_cast: "Audio - Net Cast"
+mermaids_config_audio_net_cast_desc: "The weighted net leaving the Siren's hands. Local volume in percent. Set to 0 to mute."
+mermaids_config_audio_net_catch: "Audio - Net Catch"
+mermaids_config_audio_net_catch_desc: "The net closing around the target. Local volume in percent. Set to 0 to mute."
+mermaids_config_audio_sailor_snatch: "Audio - Sailor Snatch"
+mermaids_config_audio_sailor_snatch_desc: "Lunging over the rail to pull a sailor overboard. Local volume in percent. Set to 0 to mute."
+mermaids_config_audio_ship_rocking: "Audio - Ship Rocking"
+mermaids_config_audio_ship_rocking_desc: "Effort and timber creaks while rocking a ship. Local volume in percent. Set to 0 to mute."
+mermaids_config_audio_shore_humming: "Audio - Shore Humming"
+mermaids_config_audio_shore_humming_desc: "Quiet humming while waiting in the shallows. Local volume in percent. Set to 0 to mute."
+mermaids_config_audio_siren_song: "Audio - Siren Song"
+mermaids_config_audio_siren_song_desc: "Attraction song at the shore and at the ship's rail. Local volume in percent. Set to 0 to mute."
+mermaids_config_audio_swimmer_grab: "Audio - Swimmer Grab"
+mermaids_config_audio_swimmer_grab_desc: "Grabbing a swimmer and pulling them underwater. Local volume in percent. Set to 0 to mute."
+mermaids_config_audio_tail_strike: "Audio - Tail Strike"
+mermaids_config_audio_tail_strike_desc: "Underwater tail sweep. Local volume in percent. Set to 0 to mute."
+mermaids_config_audio_tidal_kiss: "Audio - Tidal Kiss"
+mermaids_config_audio_tidal_kiss_desc: "Poisonous underwater kiss. Local volume in percent. Set to 0 to mute."
+mermaids_config_audio_underwater_kiss: "Audio - Underwater Kiss"
+mermaids_config_audio_underwater_kiss_desc: "Play the underwater mix. Disable to rotate the five original kiss sounds."
+
+# Encounter
+mermaids_config_encounter_biomes: "Encounter - Biomes"
+mermaids_config_encounter_biomes_desc: "Natural spawn biomes. Clear all to disable. All biomes require nearby land."
+mermaids_config_encounter_chancepercent: "Encounter - ChancePercent"
+mermaids_config_encounter_chancepercent_desc: "Chance per 30 seconds in eligible waters."
+mermaids_config_encounter_faction: "Encounter - Faction"
+mermaids_config_encounter_faction_desc: "Valheim faction for creature relations. The Siren still hunts players. Other factions may make leeches hostile."
+mermaids_config_encounter_shoreambush: "Encounter - ShoreAmbush"
+mermaids_config_encounter_shoreambush_desc: "Sing in shallow water when a player approaches the shore."
+mermaids_config_encounter_swimspeed: "Encounter - SwimSpeed"
+mermaids_config_encounter_swimspeed_desc: "Swimming speed in metres per second."
+
+# Flank
+mermaids_config_flank_duration: "Flank - Duration"
+mermaids_config_flank_duration_desc: "Maximum pursuit time in seconds."
+mermaids_config_flank_enabled: "Flank - Enabled"
+mermaids_config_flank_enabled_desc: "Circle a player after being hit and try a rear grab."
+
+# General
+mermaids_config_general_lock_configuration: "Lock Configuration"
+mermaids_config_general_lock_configuration_desc: "Only the server and its admins may edit locked settings."
+
+# Grab
+mermaids_config_grab_cooldown: "Grab - Cooldown"
+mermaids_config_grab_cooldown_desc: "Seconds after release."
+mermaids_config_grab_enabled: "Grab - Enabled"
+mermaids_config_grab_enabled_desc: "Drag a swimmer underwater. Required for the kiss."
+mermaids_config_grab_interruptshriek: "Grab - InterruptShriek"
+mermaids_config_grab_interruptshriek_desc: "Play a shriek on interruption before the kiss."
+mermaids_config_grab_resistanceseconds: "Grab - ResistanceSeconds"
+mermaids_config_grab_resistanceseconds_desc: "Continuous effort to escape. Legacy values above 2.15 seconds scale to 60 percent, capped at 2.15."
+mermaids_config_grab_shoregrab: "Grab - ShoreGrab"
+mermaids_config_grab_shoregrab_desc: "Catch a nearby player while stranded on a bank and drag them toward water."
+
+# Kiss
+mermaids_config_kiss_drainresource: "Kiss - DrainResource"
+mermaids_config_kiss_drainresource_desc: "Drain oxygen or stamina on contact."
+mermaids_config_kiss_enabled: "Kiss - Enabled"
+mermaids_config_kiss_enabled_desc: "Kiss a submerged captive once."
+mermaids_config_kiss_lockyaw: "Kiss - LockYaw"
+mermaids_config_kiss_lockyaw_desc: "Turn the captive body toward the Siren while leaving the camera free."
+mermaids_config_kiss_oxygenpercent: "Kiss - OxygenPercent"
+mermaids_config_kiss_oxygenpercent_desc: "Percentage of maximum air lost on contact with a supported diving mod."
+mermaids_config_kiss_poison: "Kiss - Poison"
+mermaids_config_kiss_poison_desc: "Poison damage per kiss."
+mermaids_config_kiss_stamina: "Kiss - Stamina"
+mermaids_config_kiss_stamina_desc: "Stamina cost if no supported oxygen provider is available."
+
+# Logging
+mermaids_config_logging_enabled: "Enabled"
+mermaids_config_logging_enabled_desc: "Enable Mermaids log messages on this client."
+mermaids_config_logging_encounter_diagnostics: "Encounter diagnostics"
+mermaids_config_logging_encounter_diagnostics_desc: "Log ability timing, parries, pull speeds, camera water level and fog at Info level. Disable after testing."
+mermaids_config_logging_log_level: "Log level"
+mermaids_config_logging_log_level_desc: "Include this severity and higher. BepInEx listener filters still apply."
+
+# Net
+mermaids_config_net_enabled: "Net - Enabled"
+mermaids_config_net_enabled_desc: "Cast a parryable net at stalled or fleeing targets in the shallows. Slash, pierce, chop, pickaxe or lightning damage cuts the net."
+
+# Rock
+mermaids_config_rock_breakgrip: "Rock - BreakGrip"
+mermaids_config_rock_breakgrip_desc: "Dislodge the helmsman and loosen handholds during hard rolls."
+mermaids_config_rock_cooldown: "Rock - Cooldown"
+mermaids_config_rock_cooldown_desc: "Seconds between attempts."
+mermaids_config_rock_damagepercycle: "Rock - DamagePerCycle"
+mermaids_config_rock_damagepercycle_desc: "Blunt hull damage per full push and pull. Three cycles."
+mermaids_config_rock_enabled: "Rock - Enabled"
+mermaids_config_rock_enabled_desc: "Push and pull an occupied ship at close range."
+mermaids_config_rock_rolldegrees: "Rock - RollDegrees"
+mermaids_config_rock_rolldegrees_desc: "Target roll amplitude. The controller brakes near the limit."
+mermaids_config_rock_slidespeed: "Rock - SlideSpeed"
+mermaids_config_rock_slidespeed_desc: "Maximum downhill speed for standing passengers during a strong roll."
+
+# Snatch
+mermaids_config_snatch_cooldown: "Snatch - Cooldown"
+mermaids_config_snatch_cooldown_desc: "Seconds between attempts."
+mermaids_config_snatch_edgedistance: "Snatch - EdgeDistance"
+mermaids_config_snatch_edgedistance_desc: "Maximum distance inside the hull edge in metres."
+mermaids_config_snatch_enabled: "Snatch - Enabled"
+mermaids_config_snatch_enabled_desc: "Reach for an unbraced sailor near the gunwale."
+mermaids_config_snatch_pullspeed: "Snatch - PullSpeed"
+mermaids_config_snatch_pullspeed_desc: "Peak horizontal pull in metres per second."
+
+# Song
+mermaids_config_song_atrail: "Song - AtRail"
+mermaids_config_song_atrail_desc: "Reach for the rail and sing to the crew at close range."
+mermaids_config_song_brake: "Song - Brake"
+mermaids_config_song_brake_desc: "Maximum braking acceleration near the singer and during rail holds."
+mermaids_config_song_cooldown: "Song - Cooldown"
+mermaids_config_song_cooldown_desc: "Seconds between songs."
+mermaids_config_song_driftspeed: "Song - DriftSpeed"
+mermaids_config_song_driftspeed_desc: "Target lateral or stationary drift in metres per second."
+mermaids_config_song_enabled: "Song - Enabled"
+mermaids_config_song_enabled_desc: "Enable the four-second lure on shore and at the rail. Required for ship attraction."
+mermaids_config_song_pullspeed: "Song - PullSpeed"
+mermaids_config_song_pullspeed_desc: "Maximum horizontal pull in metres per second."
+mermaids_config_song_radius: "Song - Radius"
+mermaids_config_song_radius_desc: "Hearing range in metres."
+mermaids_config_song_shipattraction: "Song - ShipAttraction"
+mermaids_config_song_shipattraction_desc: "Attract boats during shore songs and slow them during rail holds. Sails are unaffected."
+
+# Tail
+mermaids_config_tail_cooldown: "Tail - Cooldown"
+mermaids_config_tail_cooldown_desc: "Seconds between sweeps."
+mermaids_config_tail_damage: "Tail - Damage"
+mermaids_config_tail_damage_desc: "Blunt damage, before armor."
+mermaids_config_tail_enabled: "Tail - Enabled"
+mermaids_config_tail_enabled_desc: "Sweep nearby swimmers with the tail."
+mermaids_config_tail_push: "Tail - Push"
+mermaids_config_tail_push_desc: "Knockback strength against swimmers. Set to 0 for damage only."
+mermaids_config_tail_radius: "Tail - Radius"
+mermaids_config_tail_radius_desc: "Strike range in metres. Beyond 1.85 m, hits may land without visible contact."
+
+# Wail
+mermaids_config_wail_cooldown: "Wail - Cooldown"
+mermaids_config_wail_cooldown_desc: "Seconds between calls."
+mermaids_config_wail_enabled: "Wail - Enabled"
+mermaids_config_wail_enabled_desc: "Call configured creatures into combat."
+mermaids_config_wail_healthpercent: "Wail - HealthPercent"
+mermaids_config_wail_healthpercent_desc: "Allow an emergency call at or below this health percentage."
+mermaids_config_wail_maxcreatures: "Wail - MaxCreatures"
+mermaids_config_wail_maxcreatures_desc: "Total creatures per call, including wild creatures."
+mermaids_config_wail_offensivecall: "Wail - OffensiveCall"
+mermaids_config_wail_offensivecall_desc: "Call against swimmers even at full health."
+mermaids_config_wail_prefabs: "Wail - Prefabs"
+mermaids_config_wail_prefabs_desc: "Prefab:count (1–12), e.g. Leech:3, Serpent:1. Clear to disable calls."
+mermaids_config_wail_radius: "Wail - Radius"
+mermaids_config_wail_radius_desc: "Creature search radius in metres."
+mermaids_config_wail_spawnifmissing: "Wail - Spawn missing creatures"
+mermaids_config_wail_spawnifmissing_desc: "Spawn creatures farther out in the water only if none of their kind are nearby."
+
+# Creature
+mermaids_siren: "Siren"
+
+# Items
+mermaids_trophysirentail: "Siren Tail"
+mermaids_trophysirentail_desc: "A Siren trophy for an item stand."
+mermaids_trophysirentail_lore: "They say the Siren’s song drove sailors mad. They leapt overboard, swearing they saw the lights of home beneath the waves."
+mermaids_sirennecklace: "Siren Necklace"
+mermaids_sirennecklace_desc: "A turquoise pendant on a strand of gold beads."
+
+# Status effects
+mermaids_drying_name: "Quick Drying"
+mermaids_drying: "Doubles your base drying rate."
+mermaids_secondwind: "Second Wind"
+mermaids_secondwind_desc: "Second Wind restores 35 stamina while Wet."
+
+# Connection errors
+mermaids_requires_ccs: "Mermaids requires ConditionalConfigSync on this server. Install or enable it and restart Valheim."

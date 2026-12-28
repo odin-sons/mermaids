@@ -1,0 +1,181 @@
+# Categories
+mermaids_category_general: "ทั่วไป"
+mermaids_category_logging: "1 - บันทึก"
+mermaids_category_siren: "ไซเรน"
+
+# Audio
+mermaids_config_audio_interrupted_kiss: "เสียง - จุมพิตที่ถูกขัดขวาง"
+mermaids_config_audio_interrupted_kiss_desc: "เสียงกรีดร้องเมื่อเหยื่อหลุดก่อนถูกจูบ ระดับเสียงเฉพาะเครื่อง (%) ตั้ง 0 เพื่อปิดเสียง"
+mermaids_config_audio_leech_call: "เสียง - เรียกปลิง"
+mermaids_config_audio_leech_call_desc: "เสียงเรียกกำลังเสริม ระดับเสียงเฉพาะเครื่อง (%) ตั้ง 0 เพื่อปิดเสียง"
+mermaids_config_audio_net_cast: "เสียง - ทอดแห"
+mermaids_config_audio_net_cast_desc: "เสียงแหถ่วงน้ำหนักหลุดจากมือไซเรน ระดับเสียงเฉพาะเครื่อง (%) ตั้ง 0 เพื่อปิดเสียง"
+mermaids_config_audio_net_catch: "เสียง - ติดแห"
+mermaids_config_audio_net_catch_desc: "เสียงแหรัดตัวเป้าหมาย ระดับเสียงเฉพาะเครื่อง (%) ตั้ง 0 เพื่อปิดเสียง"
+mermaids_config_audio_sailor_snatch: "เสียง - ฉุดลูกเรือ"
+mermaids_config_audio_sailor_snatch_desc: "เสียงพุ่งข้ามกราบเรือเพื่อฉุดลูกเรือลงน้ำ ระดับเสียงเฉพาะเครื่อง (%) ตั้ง 0 เพื่อปิดเสียง"
+mermaids_config_audio_ship_rocking: "เสียง - โยกเรือ"
+mermaids_config_audio_ship_rocking_desc: "เสียงออกแรงและเสียงไม้ลั่นขณะโยกเรือ ระดับเสียงเฉพาะเครื่อง (%) ตั้ง 0 เพื่อปิดเสียง"
+mermaids_config_audio_shore_humming: "เสียง - ฮัมเพลงริมฝั่ง"
+mermaids_config_audio_shore_humming_desc: "เสียงฮัมเพลงเบา ๆ ขณะรอในน้ำตื้น ระดับเสียงเฉพาะเครื่อง (%) ตั้ง 0 เพื่อปิดเสียง"
+mermaids_config_audio_siren_song: "เสียง - บทเพลงไซเรน"
+mermaids_config_audio_siren_song_desc: "เสียงเพลงล่อลวงที่ชายฝั่งและกราบเรือ ระดับเสียงเฉพาะเครื่อง (%) ตั้ง 0 เพื่อปิดเสียง"
+mermaids_config_audio_swimmer_grab: "เสียง - จับคนว่ายน้ำ"
+mermaids_config_audio_swimmer_grab_desc: "เสียงจับคนว่ายน้ำลากลงไปใต้น้ำ ระดับเสียงเฉพาะเครื่อง (%) ตั้ง 0 เพื่อปิดเสียง"
+mermaids_config_audio_tail_strike: "เสียง - ฟาดหาง"
+mermaids_config_audio_tail_strike_desc: "เสียงกวาดหางใต้น้ำ ระดับเสียงเฉพาะเครื่อง (%) ตั้ง 0 เพื่อปิดเสียง"
+mermaids_config_audio_tidal_kiss: "เสียง - จุมพิตแห่งกระแสน้ำ"
+mermaids_config_audio_tidal_kiss_desc: "เสียงจุมพิตอาบพิษใต้น้ำ ระดับเสียงเฉพาะเครื่อง (%) ตั้ง 0 เพื่อปิดเสียง"
+mermaids_config_audio_underwater_kiss: "เสียง - จุมพิตใต้น้ำ"
+mermaids_config_audio_underwater_kiss_desc: "ใช้เสียงที่ผสมสำหรับใต้น้ำ ปิดเพื่อสลับเล่นเสียงจูบเดิมทั้งห้าแบบ"
+
+# Encounter
+mermaids_config_encounter_biomes: "การเผชิญหน้า - ชีวนิเวศ"
+mermaids_config_encounter_biomes_desc: "พื้นที่เกิดตามธรรมชาติ ยกเลิกทุกตัวเลือกเพื่อปิด ทุกพื้นที่ต้องมีแผ่นดินอยู่ใกล้ ๆ"
+mermaids_config_encounter_chancepercent: "การเผชิญหน้า - โอกาส (%)"
+mermaids_config_encounter_chancepercent_desc: "โอกาสเกิดทุก 30 วินาทีในแหล่งน้ำที่เหมาะสม"
+mermaids_config_encounter_faction: "การเผชิญหน้า - ฝ่าย"
+mermaids_config_encounter_faction_desc: "กำหนดความสัมพันธ์กับสิ่งมีชีวิตอื่น ไซเรนยังคงล่าผู้เล่น การเปลี่ยนฝ่ายอาจทำให้ปลิงเป็นศัตรู"
+mermaids_config_encounter_shoreambush: "การเผชิญหน้า - ซุ่มโจมตีริมฝั่ง"
+mermaids_config_encounter_shoreambush_desc: "รอและร้องเพลงในน้ำตื้นก่อนออกไล่ล่า"
+mermaids_config_encounter_swimspeed: "การเผชิญหน้า - ความเร็วในการว่ายน้ำ"
+mermaids_config_encounter_swimspeed_desc: "ความเร็วในการว่ายน้ำเป็นเมตรต่อวินาที"
+
+# Flank
+mermaids_config_flank_duration: "การอ้อมข้าง - ระยะเวลา"
+mermaids_config_flank_duration_desc: "เวลาไล่ล่าสูงสุด (วินาที)"
+mermaids_config_flank_enabled: "การอ้อมข้าง - เปิดใช้"
+mermaids_config_flank_enabled_desc: "เมื่อถูกโจมตีจะว่ายอ้อมไปจับผู้เล่นจากด้านหลัง"
+
+# General
+mermaids_config_general_lock_configuration: "ล็อกการตั้งค่า"
+mermaids_config_general_lock_configuration_desc: "เฉพาะเซิร์ฟเวอร์และผู้ดูแลเท่านั้นที่แก้ไขค่าที่ล็อกได้"
+
+# Grab
+mermaids_config_grab_cooldown: "การจับ - คูลดาวน์"
+mermaids_config_grab_cooldown_desc: "เวลารอหลังปล่อยเหยื่อ (วินาที)"
+mermaids_config_grab_enabled: "การจับ - เปิดใช้"
+mermaids_config_grab_enabled_desc: "ลากคนว่ายน้ำลงไปใต้น้ำ จำเป็นสำหรับจุมพิต"
+mermaids_config_grab_interruptshriek: "การจับ - กรีดร้องเมื่อถูกขัดขวาง"
+mermaids_config_grab_interruptshriek_desc: "กรีดร้องหากเหยื่อหลุดก่อนถูกจูบ"
+mermaids_config_grab_resistanceseconds: "การจับ - เวลาดิ้นหนี"
+mermaids_config_grab_resistanceseconds_desc: "เวลาที่ต้องดิ้นต่อเนื่องเพื่อหลุด ค่าเดิมที่เกิน 2.15 วินาทีจะลดเหลือ 60% แต่ไม่เกิน 2.15 วินาที"
+mermaids_config_grab_shoregrab: "การจับ - จับบนฝั่ง"
+mermaids_config_grab_shoregrab_desc: "เมื่อติดอยู่บนฝั่งจะจับผู้เล่นใกล้ตัวลากไปทางน้ำ"
+
+# Kiss
+mermaids_config_kiss_drainresource: "จุมพิต - ลดทรัพยากร"
+mermaids_config_kiss_drainresource_desc: "ลดออกซิเจนหรือพละกำลังเมื่อสัมผัส"
+mermaids_config_kiss_enabled: "จุมพิต - เปิดใช้"
+mermaids_config_kiss_enabled_desc: "จูบเหยื่อที่จับไว้ใต้น้ำหนึ่งครั้ง"
+mermaids_config_kiss_lockyaw: "จุมพิต - หันหน้าเข้าหา"
+mermaids_config_kiss_lockyaw_desc: "หันตัวเหยื่อเข้าหาไซเรนโดยยังหมุนกล้องได้อิสระ"
+mermaids_config_kiss_oxygenpercent: "จุมพิต - ออกซิเจน (%)"
+mermaids_config_kiss_oxygenpercent_desc: "สัดส่วนอากาศที่เสียไปเทียบกับปริมาณสูงสุดเมื่อสัมผัส หากใช้ม็อดดำน้ำที่รองรับ"
+mermaids_config_kiss_poison: "จุมพิต - พิษ"
+mermaids_config_kiss_poison_desc: "ความเสียหายจากพิษต่อจุมพิต"
+mermaids_config_kiss_stamina: "จุมพิต - พละกำลัง"
+mermaids_config_kiss_stamina_desc: "พละกำลังที่เสียไปเมื่อไม่มีระบบออกซิเจนที่รองรับ"
+
+# Logging
+mermaids_config_logging_enabled: "เปิดใช้"
+mermaids_config_logging_enabled_desc: "บันทึกข้อความของ Mermaids ในเครื่องนี้"
+mermaids_config_logging_encounter_diagnostics: "วิเคราะห์การเผชิญหน้า"
+mermaids_config_logging_encounter_diagnostics_desc: "บันทึกจังหวะใช้ทักษะ การปัดป้อง ความเร็วในการดึง ระดับน้ำที่กล้องและหมอกที่ระดับ Info ปิดหลังทดสอบ"
+mermaids_config_logging_log_level: "ระดับบันทึก"
+mermaids_config_logging_log_level_desc: "บันทึกตั้งแต่ระดับนี้ขึ้นไป ตัวกรองของตัวรับข้อมูล BepInEx ยังมีผล"
+
+# Net
+mermaids_config_net_enabled: "แห - เปิดใช้"
+mermaids_config_net_enabled_desc: "ทอดแหใส่เป้าหมายที่หยุดหรือหนีในน้ำตื้น ปัดป้องได้ ทำลายแหด้วยการฟัน แทง ตัดไม้ ใช้อีเต้อ หรือสายฟ้า"
+
+# Rock
+mermaids_config_rock_breakgrip: "การโยกเรือ - ทำให้หลุดมือ"
+mermaids_config_rock_breakgrip_desc: "เมื่อเรือเอียงมาก คนถือหางเสือจะหลุดจากตำแหน่งและลูกเรือจะยึดเกาะได้ยากขึ้น"
+mermaids_config_rock_cooldown: "การโยกเรือ - คูลดาวน์"
+mermaids_config_rock_cooldown_desc: "ช่วงเวลาระหว่างการพยายามแต่ละครั้ง (วินาที)"
+mermaids_config_rock_damagepercycle: "การโยกเรือ - ความเสียหายต่อรอบ"
+mermaids_config_rock_damagepercycle_desc: "ความเสียหายแบบทุบต่อตัวเรือเมื่อผลักและดึงครบหนึ่งรอบ รวมสามรอบ"
+mermaids_config_rock_enabled: "การโยกเรือ - เปิดใช้"
+mermaids_config_rock_enabled_desc: "ผลักและดึงเรือที่มีคนอยู่จากระยะใกล้"
+mermaids_config_rock_rolldegrees: "การโยกเรือ - มุมเอียง (°)"
+mermaids_config_rock_rolldegrees_desc: "มุมเอียงเป้าหมาย การเคลื่อนไหวจะช้าลงเมื่อใกล้ขีดจำกัด"
+mermaids_config_rock_slidespeed: "การโยกเรือ - ความเร็วไถล"
+mermaids_config_rock_slidespeed_desc: "ความเร็วสูงสุดที่ผู้โดยสารซึ่งยืนอยู่ไถลลงเมื่อเรือเอียงมาก"
+
+# Snatch
+mermaids_config_snatch_cooldown: "การฉุดลงทะเล - คูลดาวน์"
+mermaids_config_snatch_cooldown_desc: "ช่วงเวลาระหว่างการพยายามแต่ละครั้ง (วินาที)"
+mermaids_config_snatch_edgedistance: "การฉุดลงทะเล - ระยะจากขอบเรือ"
+mermaids_config_snatch_edgedistance_desc: "ระยะสูงสุดจากขอบเรือเข้ามาด้านใน (เมตร)"
+mermaids_config_snatch_enabled: "การฉุดลงทะเล - เปิดใช้"
+mermaids_config_snatch_enabled_desc: "พยายามจับลูกเรือที่อยู่ใกล้กราบเรือและไม่ได้ยึดเกาะ"
+mermaids_config_snatch_pullspeed: "การฉุดลงทะเล - ความเร็วในการดึง"
+mermaids_config_snatch_pullspeed_desc: "ความเร็วสูงสุดในการดึงแนวราบ (ม./วินาที)"
+
+# Song
+mermaids_config_song_atrail: "บทเพลง - ที่กราบเรือ"
+mermaids_config_song_atrail_desc: "เกาะกราบเรือและร้องเพลงให้ลูกเรือฟังในระยะใกล้"
+mermaids_config_song_brake: "บทเพลง - การชะลอ"
+mermaids_config_song_brake_desc: "อัตราชะลอสูงสุดใกล้ไซเรนที่กำลังร้องเพลงและขณะเกาะกราบเรือ"
+mermaids_config_song_cooldown: "บทเพลง - คูลดาวน์"
+mermaids_config_song_cooldown_desc: "ช่วงเวลาระหว่างเพลง (วินาที)"
+mermaids_config_song_driftspeed: "บทเพลง - ความเร็วลอยตัว"
+mermaids_config_song_driftspeed_desc: "ความเร็วเป้าหมายขณะลอยไปด้านข้างหรืออยู่นิ่ง (ม./วินาที)"
+mermaids_config_song_enabled: "บทเพลง - เปิดใช้"
+mermaids_config_song_enabled_desc: "ล่อลวงนานสี่วินาทีที่ชายฝั่งและกราบเรือ จำเป็นสำหรับการดึงดูดเรือ"
+mermaids_config_song_pullspeed: "บทเพลง - ความเร็วในการดึง"
+mermaids_config_song_pullspeed_desc: "ความเร็วสูงสุดในการดึงแนวราบ (ม./วินาที)"
+mermaids_config_song_radius: "บทเพลง - รัศมี"
+mermaids_config_song_radius_desc: "ระยะที่ได้ยินเพลง (เมตร)"
+mermaids_config_song_shipattraction: "บทเพลง - ดึงดูดเรือ"
+mermaids_config_song_shipattraction_desc: "ร้องเพลงจากฝั่งเพื่อดึงดูดเรือและชะลอเรือเมื่อเกาะกราบเรือ ไม่มีผลต่อใบเรือ"
+
+# Tail
+mermaids_config_tail_cooldown: "การฟาดหาง - คูลดาวน์"
+mermaids_config_tail_cooldown_desc: "ช่วงเวลาระหว่างการฟาด (วินาที)"
+mermaids_config_tail_damage: "การฟาดหาง - ความเสียหาย"
+mermaids_config_tail_damage_desc: "ความเสียหายแบบทุบก่อนหักเกราะ"
+mermaids_config_tail_enabled: "การฟาดหาง - เปิดใช้"
+mermaids_config_tail_enabled_desc: "กวาดหางใส่คนที่ว่ายน้ำอยู่ใกล้ ๆ"
+mermaids_config_tail_push: "การฟาดหาง - แรงผลัก"
+mermaids_config_tail_push_desc: "แรงผลักคนว่ายน้ำ ตั้ง 0 เพื่อสร้างความเสียหายอย่างเดียว"
+mermaids_config_tail_radius: "การฟาดหาง - รัศมี"
+mermaids_config_tail_radius_desc: "ระยะโจมตี (เมตร) หากเกิน 1.85 เมตรอาจโดนแม้หางดูเหมือนแตะไม่ถึง"
+
+# Wail
+mermaids_config_wail_cooldown: "เสียงร้อง - คูลดาวน์"
+mermaids_config_wail_cooldown_desc: "ช่วงเวลาระหว่างการเรียก (วินาที)"
+mermaids_config_wail_enabled: "เสียงร้อง - เปิดใช้"
+mermaids_config_wail_enabled_desc: "เรียกสิ่งมีชีวิตที่กำหนดมาช่วยต่อสู้"
+mermaids_config_wail_healthpercent: "เสียงร้อง - พลังชีวิต (%)"
+mermaids_config_wail_healthpercent_desc: "เรียกกำลังเสริมฉุกเฉินได้เมื่อพลังชีวิตเหลือเท่านี้หรือต่ำกว่า"
+mermaids_config_wail_maxcreatures: "เสียงร้อง - จำนวนสูงสุด"
+mermaids_config_wail_maxcreatures_desc: "จำนวนสิ่งมีชีวิตต่อการเรียกหนึ่งครั้ง รวมตัวที่อยู่ตามธรรมชาติ"
+mermaids_config_wail_offensivecall: "เสียงร้อง - เรียกโจมตี"
+mermaids_config_wail_offensivecall_desc: "เรียกกำลังเสริมโจมตีคนว่ายน้ำแม้พลังชีวิตเต็ม"
+mermaids_config_wail_prefabs: "เสียงร้อง - สิ่งมีชีวิต"
+mermaids_config_wail_prefabs_desc: "Prefab:จำนวน (1–12) เช่น Leech:3, Serpent:1 เว้นว่างเพื่อปิดการเรียก"
+mermaids_config_wail_radius: "เสียงร้อง - รัศมี"
+mermaids_config_wail_radius_desc: "รัศมีค้นหาสิ่งมีชีวิต (เมตร)"
+mermaids_config_wail_spawnifmissing: "เสียงร้อง - สร้างสิ่งมีชีวิตที่ขาด"
+mermaids_config_wail_spawnifmissing_desc: "ให้เกิดในน้ำไกลออกไปเมื่อไม่มีตัวแบบเดียวกันอยู่ใกล้ ๆ เท่านั้น"
+
+# Creature
+mermaids_siren: "ไซเรน"
+
+# Items
+mermaids_trophysirentail: "หางไซเรน"
+mermaids_trophysirentail_desc: "ถ้วยรางวัลจากไซเรนสำหรับวางบนแท่นแสดงสิ่งของ"
+mermaids_trophysirentail_lore: "เล่ากันว่าเสียงเพลงของไซเรนทำให้ชาวเรือเสียสติ พวกเขากระโดดลงทะเล พลางสาบานว่าเห็นแสงไฟจากบ้านเกิดใต้เกลียวคลื่น"
+mermaids_sirennecklace: "สร้อยคอไซเรน"
+mermaids_sirennecklace_desc: "จี้สีเขียวอมฟ้าบนสายลูกปัดทองคำ"
+
+# Status effects
+mermaids_drying_name: "แห้งเร็ว"
+mermaids_drying: "เพิ่มอัตราการแห้งพื้นฐานเป็นสองเท่า"
+mermaids_secondwind: "ฮึดอีกครั้ง"
+mermaids_secondwind_desc: "ฮึดอีกครั้งฟื้นฟูพละกำลัง 35 หน่วยขณะตัวเปียก"
+
+# Connection errors
+mermaids_requires_ccs: "เซิร์ฟเวอร์นี้ต้องใช้ ConditionalConfigSync สำหรับ Mermaids โปรดติดตั้งหรือเปิดใช้งานแล้วเริ่ม Valheim ใหม่"

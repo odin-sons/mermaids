@@ -13,19 +13,37 @@ namespace Siren
                 Plugin.Log.LogError("Prefab Siren already exists. Skipping registration.");
                 return;
             }
-            var source = list.Find(x => x && x.name == "Neck");
-            if (!source)
-            {
-                Plugin.Log.LogError("Neck prefab missing");
-                return;
-            }
+            // Finish wiring the inactive template before any network or AI Awake runs.
             var holder = new GameObject("SirenTemplate");
             holder.SetActive(false);
             holder.transform.SetParent(scene.transform, false);
-            var prefab = Object.Instantiate(source, holder.transform, false);
-            prefab.name = Plugin.Prefab;
-            prefab.SetActive(true);
-            var c = prefab.GetComponent<Character>();
+            var prefab = new GameObject(Plugin.Prefab);
+            prefab.transform.SetParent(holder.transform, false);
+            prefab.layer = LayerMask.NameToLayer("character");
+            AddPhysics(prefab);
+            var view = prefab.AddComponent<ZNetView>();
+            view.m_type = ZDO.ObjectType.Prioritized;
+            var sync = prefab.AddComponent<ZSyncTransform>();
+            sync.m_syncBodyVelocity = true;
+            sync.m_characterParentSync = true;
+
+            // Character expects a Visual child. Rig animates the Mermaids mesh independently.
+            var visual = new GameObject("Visual");
+            visual.transform.SetParent(prefab.transform, false);
+            visual.AddComponent<Animator>().logWarnings = false;
+            visual.AddComponent<CharacterAnimEvent>();
+            prefab.AddComponent<ZSyncAnimation>();
+            var c = prefab.AddComponent<Humanoid>();
+            var eye = new GameObject("Eye").transform;
+            eye.SetParent(prefab.transform, false);
+            eye.localPosition = new Vector3(0, 1.94f, .55f);
+            c.m_eye = eye;
+            c.m_defaultItems = System.Array.Empty<GameObject>();
+            c.m_randomWeapon = System.Array.Empty<GameObject>();
+            c.m_randomArmor = System.Array.Empty<GameObject>();
+            c.m_randomShield = System.Array.Empty<GameObject>();
+            c.m_randomSets = System.Array.Empty<Humanoid.ItemSet>();
+            c.m_randomItems = System.Array.Empty<Humanoid.RandomItem>();
             c.m_name = "$mermaids_siren";
             c.m_faction = Settings.Faction.Value;
             c.m_damageModifiers.m_lightning = HitData.DamageModifier.Weak;
@@ -38,85 +56,61 @@ namespace Siren
             c.m_canSwim = true;
             c.m_staggerWhenBlocked = true;
             c.m_deathAnimation = false;
-            var flash = list.Find(x => x && x.name == "vfx_creature_death");
-            foreach (var effect in c.m_deathEffects.m_effectPrefabs)
-            {
-                if (!effect.m_prefab || !effect.m_prefab.TryGetComponent<Ragdoll>(out var ragdoll))
-                    continue;
-                foreach (var removal in ragdoll.m_removeEffect.m_effectPrefabs)
-                    if (
-                        removal.m_enabled
-                        && removal.m_prefab
-                        && removal.m_prefab.name.StartsWith("vfx_")
-                    )
-                    {
-                        flash = removal.m_prefab;
-                        break;
-                    }
-                if (flash)
-                    break;
-            }
-            if (!flash)
-                flash = list.Find(x => x && x.name == "vfx_corpse_destruction_small");
-            if (!flash)
-                foreach (var effect in c.m_deathEffects.m_effectPrefabs)
-                    if (effect.m_prefab && effect.m_prefab.name.StartsWith("vfx_"))
-                    {
-                        flash = effect.m_prefab;
-                        break;
-                    }
-            c.m_deathEffects = new EffectList();
+            var flash = list.Find(x => x && x.name == "vfx_corpse_destruction_small");
             if (flash)
                 c.m_deathEffects.m_effectPrefabs = new[]
                 {
                     new EffectList.EffectData { m_prefab = flash, m_enabled = true },
                 };
-            c.m_waterEffects = new EffectList();
-            var cap = prefab.GetComponent<CapsuleCollider>();
+            AddDrops(prefab.AddComponent<CharacterDrop>(), list);
+            var brain = prefab.AddComponent<SirenAI>();
+            brain.m_avoidWater = false;
+            brain.m_canBeAlerted = true;
+            prefab.AddComponent<Siren>();
+            list.Add(prefab);
+            SirenSpawner.Register(scene, prefab);
+            Plugin.Log.LogInfo("Registered Siren");
+        }
+
+        static void AddPhysics(GameObject prefab)
+        {
+            var cap = prefab.AddComponent<CapsuleCollider>();
             cap.direction = 1;
             cap.center = new Vector3(0, 1.26f, 0);
             cap.height = 2.26f;
             cap.radius = .34f;
-            var view = prefab.GetComponent<ZNetView>();
-            view.m_persistent = false;
-            var drops = prefab.GetComponent<CharacterDrop>();
-            if (drops)
+            var body = prefab.AddComponent<Rigidbody>();
+            body.mass = 70;
+            body.constraints = RigidbodyConstraints.FreezeRotation;
+        }
+
+        static void AddDrops(CharacterDrop drops, List<GameObject> list)
+        {
+            // Valheim uses an exclusive maximum for integer drop counts.
+            void AddDrop(string name, int maximum, float chance = 1f, bool unique = false)
             {
-                drops.m_drops = new List<CharacterDrop.Drop>();
-                // Valheim uses an exclusive maximum for integer drop counts.
-                void AddDrop(string name, int maximum, float chance = 1f, bool unique = false)
-                {
-                    var item = list.Find(x => x && x.name == name);
-                    if (item)
-                        drops.m_drops.Add(
-                            new CharacterDrop.Drop
-                            {
-                                m_prefab = item,
-                                m_amountMin = 1,
-                                m_amountMax = maximum + 1,
-                                m_chance = chance,
-                                m_levelMultiplier = !unique,
-                                m_dontScale = unique,
-                            }
-                        );
-                    else
-                        Plugin.Log.LogWarning($"Missing Siren drop {name}");
-                }
-                AddDrop("AmberPearl", 2);
-                AddDrop("Bloodbag", 2);
-                AddDrop("Ruby", 1, .25f);
-                AddDrop("SilverNecklace", 1, .40f, true);
-                AddDrop("TrophySirenTail", 1, .20f, true);
-                AddDrop("SirenNecklace", 1, .08f, true);
+                var item = list.Find(x => x && x.name == name);
+                if (item)
+                    drops.m_drops.Add(
+                        new CharacterDrop.Drop
+                        {
+                            m_prefab = item,
+                            m_amountMin = 1,
+                            m_amountMax = maximum + 1,
+                            m_chance = chance,
+                            m_levelMultiplier = !unique,
+                            m_dontScale = unique,
+                        }
+                    );
+                else
+                    Plugin.Log.LogWarning($"Missing Siren drop {name}");
             }
-            foreach (var lod in prefab.GetComponentsInChildren<LODGroup>(true))
-                lod.enabled = false;
-            foreach (var r in prefab.GetComponentsInChildren<Renderer>(true))
-                r.forceRenderingOff = true;
-            SirenAI.ReplaceOnTemplate(prefab);
-            prefab.AddComponent<Siren>();
-            list.Add(prefab);
-            Plugin.Log.LogInfo("Registered Siren");
+            AddDrop("AmberPearl", 2);
+            AddDrop("Bloodbag", 2);
+            AddDrop("Ruby", 1, .25f);
+            AddDrop("SilverNecklace", 1, .40f, true);
+            AddDrop("TrophySirenTail", 1, .20f, true);
+            AddDrop("SirenNecklace", 1, .08f, true);
         }
     }
 }

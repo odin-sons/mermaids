@@ -1,0 +1,181 @@
+# Categories
+mermaids_category_general: "일반"
+mermaids_category_logging: "1 - 로그"
+mermaids_category_siren: "세이렌"
+
+# Audio
+mermaids_config_audio_interrupted_kiss: "소리 - 중단된 입맞춤"
+mermaids_config_audio_interrupted_kiss_desc: "입맞춤 전에 붙잡기가 풀리면 지르는 비명. 개인 음량(%). 0은 음소거."
+mermaids_config_audio_leech_call: "소리 - 거머리 부르기"
+mermaids_config_audio_leech_call_desc: "지원을 요청하는 소리. 개인 음량(%). 0은 음소거."
+mermaids_config_audio_net_cast: "소리 - 그물 던지기"
+mermaids_config_audio_net_cast_desc: "무게추가 달린 그물이 손을 떠나는 소리. 개인 음량(%). 0은 음소거."
+mermaids_config_audio_net_catch: "소리 - 그물 포획"
+mermaids_config_audio_net_catch_desc: "그물이 대상을 조이는 소리. 개인 음량(%). 0은 음소거."
+mermaids_config_audio_sailor_snatch: "소리 - 선원 낚아채기"
+mermaids_config_audio_sailor_snatch_desc: "뱃전 위로 덮쳐 선원을 물에 끌어당기는 소리. 개인 음량(%). 0은 음소거."
+mermaids_config_audio_ship_rocking: "소리 - 배 흔들기"
+mermaids_config_audio_ship_rocking_desc: "힘쓰는 소리와 나무가 삐걱거리는 소리. 개인 음량(%). 0은 음소거."
+mermaids_config_audio_shore_humming: "소리 - 물가의 흥얼거림"
+mermaids_config_audio_shore_humming_desc: "얕은 물에서 기다리며 조용히 흥얼거리는 소리. 개인 음량(%). 0은 음소거."
+mermaids_config_audio_siren_song: "소리 - 세이렌의 노래"
+mermaids_config_audio_siren_song_desc: "물가와 뱃전에서 유혹하는 노래. 개인 음량(%). 0은 음소거."
+mermaids_config_audio_swimmer_grab: "소리 - 수영자 붙잡기"
+mermaids_config_audio_swimmer_grab_desc: "헤엄치는 사람을 붙잡아 물속으로 끌어가는 소리. 개인 음량(%). 0은 음소거."
+mermaids_config_audio_tail_strike: "소리 - 꼬리치기"
+mermaids_config_audio_tail_strike_desc: "물속에서 꼬리를 휘두르는 소리. 개인 음량(%). 0은 음소거."
+mermaids_config_audio_tidal_kiss: "소리 - 밀물의 입맞춤"
+mermaids_config_audio_tidal_kiss_desc: "물속에서 독을 전하는 입맞춤 소리. 개인 음량(%). 0은 음소거."
+mermaids_config_audio_underwater_kiss: "소리 - 수중 입맞춤"
+mermaids_config_audio_underwater_kiss_desc: "수중 음향을 사용합니다. 끄면 기존 입맞춤 소리 5개를 번갈아 재생합니다."
+
+# Encounter
+mermaids_config_encounter_biomes: "조우 - 생물 군계"
+mermaids_config_encounter_biomes_desc: "자연 생성 지역입니다. 모두 해제하면 생성되지 않습니다. 모든 지역에서 근처에 육지가 있어야 합니다."
+mermaids_config_encounter_chancepercent: "조우 - 확률 (%)"
+mermaids_config_encounter_chancepercent_desc: "적합한 수역에서 30초마다 나타날 확률입니다."
+mermaids_config_encounter_faction: "조우 - 세력"
+mermaids_config_encounter_faction_desc: "다른 생물과의 관계를 정합니다. 세이렌은 계속 플레이어를 사냥하며 세력에 따라 거머리가 적대할 수 있습니다."
+mermaids_config_encounter_shoreambush: "조우 - 해안 매복"
+mermaids_config_encounter_shoreambush_desc: "추격 전에 얕은 물에서 노래하며 기다립니다."
+mermaids_config_encounter_swimspeed: "조우 - 수영 속도"
+mermaids_config_encounter_swimspeed_desc: "초당 이동 거리(m)입니다."
+
+# Flank
+mermaids_config_flank_duration: "우회 - 지속 시간"
+mermaids_config_flank_duration_desc: "최대 추격 시간(초)입니다."
+mermaids_config_flank_enabled: "우회 - 활성화"
+mermaids_config_flank_enabled_desc: "공격을 받으면 플레이어 뒤로 돌아가 붙잡으려 합니다."
+
+# General
+mermaids_config_general_lock_configuration: "설정 잠금"
+mermaids_config_general_lock_configuration_desc: "서버와 서버 관리자만 잠긴 설정을 변경할 수 있습니다."
+
+# Grab
+mermaids_config_grab_cooldown: "붙잡기 - 재사용 대기시간"
+mermaids_config_grab_cooldown_desc: "놓아준 뒤 대기하는 시간(초)입니다."
+mermaids_config_grab_enabled: "붙잡기 - 활성화"
+mermaids_config_grab_enabled_desc: "수영 중인 대상을 물속으로 끌어갑니다. 입맞춤에 필요합니다."
+mermaids_config_grab_interruptshriek: "붙잡기 - 중단 시 비명"
+mermaids_config_grab_interruptshriek_desc: "입맞춤 전에 붙잡기가 풀리면 비명을 지릅니다."
+mermaids_config_grab_resistanceseconds: "붙잡기 - 저항 시간"
+mermaids_config_grab_resistanceseconds_desc: "탈출에 필요한 연속 저항 시간입니다. 기존 값이 2.15초를 넘으면 60%로 줄이며 최대 2.15초입니다."
+mermaids_config_grab_shoregrab: "붙잡기 - 물가에서 붙잡기"
+mermaids_config_grab_shoregrab_desc: "뭍에 갇히면 근처 플레이어를 붙잡아 물 쪽으로 끌어갑니다."
+
+# Kiss
+mermaids_config_kiss_drainresource: "입맞춤 - 자원 소모"
+mermaids_config_kiss_drainresource_desc: "접촉 시 산소나 기력을 소모시킵니다."
+mermaids_config_kiss_enabled: "입맞춤 - 활성화"
+mermaids_config_kiss_enabled_desc: "물속에서 붙잡은 대상에게 한 번 입을 맞춥니다."
+mermaids_config_kiss_lockyaw: "입맞춤 - 방향 고정"
+mermaids_config_kiss_lockyaw_desc: "카메라는 자유롭게 두고 대상의 몸만 세이렌 쪽으로 돌립니다."
+mermaids_config_kiss_oxygenpercent: "입맞춤 - 산소 (%)"
+mermaids_config_kiss_oxygenpercent_desc: "호환되는 잠수 모드에서 접촉 시 잃는 최대 산소량의 비율입니다."
+mermaids_config_kiss_poison: "입맞춤 - 독"
+mermaids_config_kiss_poison_desc: "입맞춤 한 번당 독 피해입니다."
+mermaids_config_kiss_stamina: "입맞춤 - 기력"
+mermaids_config_kiss_stamina_desc: "호환되는 산소 시스템이 없을 때 잃는 기력입니다."
+
+# Logging
+mermaids_config_logging_enabled: "활성화"
+mermaids_config_logging_enabled_desc: "이 클라이언트에서 Mermaids 로그를 기록합니다."
+mermaids_config_logging_encounter_diagnostics: "조우 진단"
+mermaids_config_logging_encounter_diagnostics_desc: "능력 사용 시점, 쳐내기, 당기는 속도, 카메라 수위와 안개를 Info 수준으로 기록합니다. 시험 후 끄세요."
+mermaids_config_logging_log_level: "로그 수준"
+mermaids_config_logging_log_level_desc: "이 수준 이상을 기록합니다. BepInEx 수신기 필터도 적용됩니다."
+
+# Net
+mermaids_config_net_enabled: "그물 - 활성화"
+mermaids_config_net_enabled_desc: "얕은 물에서 멈추거나 도망치는 대상에게 그물을 던집니다. 쳐내거나 베기, 관통, 벌목, 곡괭이, 번개 피해로 찢을 수 있습니다."
+
+# Rock
+mermaids_config_rock_breakgrip: "배 흔들기 - 손 놓게 하기"
+mermaids_config_rock_breakgrip_desc: "배가 심하게 기울면 조타수가 키를 놓고 선원들이 버티기 어려워집니다."
+mermaids_config_rock_cooldown: "배 흔들기 - 재사용 대기시간"
+mermaids_config_rock_cooldown_desc: "시도 간격(초)입니다."
+mermaids_config_rock_damagepercycle: "배 흔들기 - 주기당 피해"
+mermaids_config_rock_damagepercycle_desc: "한 번 밀고 당길 때 선체에 주는 둔기 피해입니다. 총 3회 반복합니다."
+mermaids_config_rock_enabled: "배 흔들기 - 활성화"
+mermaids_config_rock_enabled_desc: "가까이에서 사람이 탄 배를 밀고 당깁니다."
+mermaids_config_rock_rolldegrees: "배 흔들기 - 기울기 (°)"
+mermaids_config_rock_rolldegrees_desc: "목표 기울기입니다. 한계에 가까워지면 감속합니다."
+mermaids_config_rock_slidespeed: "배 흔들기 - 미끄러짐 속도"
+mermaids_config_rock_slidespeed_desc: "배가 심하게 기울 때 서 있는 승객이 아래로 미끄러지는 최대 속도입니다."
+
+# Snatch
+mermaids_config_snatch_cooldown: "선원 낚아채기 - 재사용 대기시간"
+mermaids_config_snatch_cooldown_desc: "시도 간격(초)입니다."
+mermaids_config_snatch_edgedistance: "선원 낚아채기 - 뱃전과의 거리"
+mermaids_config_snatch_edgedistance_desc: "선체 가장자리에서 안쪽으로 잰 최대 거리(m)입니다."
+mermaids_config_snatch_enabled: "선원 낚아채기 - 활성화"
+mermaids_config_snatch_enabled_desc: "뱃전 근처에서 아무것도 잡지 않은 선원을 낚아챕니다."
+mermaids_config_snatch_pullspeed: "선원 낚아채기 - 당기는 속도"
+mermaids_config_snatch_pullspeed_desc: "수평으로 당기는 최대 속도(m/s)입니다."
+
+# Song
+mermaids_config_song_atrail: "노래 - 뱃전에서 노래"
+mermaids_config_song_atrail_desc: "뱃전을 잡고 선원 가까이에서 노래합니다."
+mermaids_config_song_brake: "노래 - 감속"
+mermaids_config_song_brake_desc: "노래하는 세이렌 근처와 뱃전을 잡은 동안의 최대 감속도입니다."
+mermaids_config_song_cooldown: "노래 - 재사용 대기시간"
+mermaids_config_song_cooldown_desc: "노래 간격(초)입니다."
+mermaids_config_song_driftspeed: "노래 - 표류 속도"
+mermaids_config_song_driftspeed_desc: "옆으로 움직이거나 정지한 상태에서의 목표 표류 속도(m/s)입니다."
+mermaids_config_song_enabled: "노래 - 활성화"
+mermaids_config_song_enabled_desc: "물가와 뱃전에서 4초 동안 유혹합니다. 배를 유인하려면 필요합니다."
+mermaids_config_song_pullspeed: "노래 - 당기는 속도"
+mermaids_config_song_pullspeed_desc: "수평으로 당기는 최대 속도(m/s)입니다."
+mermaids_config_song_radius: "노래 - 반경"
+mermaids_config_song_radius_desc: "노래가 들리는 거리(m)입니다."
+mermaids_config_song_shipattraction: "노래 - 배 유인"
+mermaids_config_song_shipattraction_desc: "물가에서 노래로 배를 끌어당기고 뱃전을 잡으면 감속시킵니다. 돛에는 영향이 없습니다."
+
+# Tail
+mermaids_config_tail_cooldown: "꼬리치기 - 재사용 대기시간"
+mermaids_config_tail_cooldown_desc: "공격 간격(초)입니다."
+mermaids_config_tail_damage: "꼬리치기 - 피해"
+mermaids_config_tail_damage_desc: "방어력 적용 전 둔기 피해입니다."
+mermaids_config_tail_enabled: "꼬리치기 - 활성화"
+mermaids_config_tail_enabled_desc: "근처에서 헤엄치는 대상을 꼬리로 칩니다."
+mermaids_config_tail_push: "꼬리치기 - 밀치기"
+mermaids_config_tail_push_desc: "수영자를 밀어내는 힘입니다. 0이면 피해만 줍니다."
+mermaids_config_tail_radius: "꼬리치기 - 반경"
+mermaids_config_tail_radius_desc: "공격 거리(m)입니다. 1.85m를 넘으면 꼬리가 닿지 않아도 맞을 수 있습니다."
+
+# Wail
+mermaids_config_wail_cooldown: "울음소리 - 재사용 대기시간"
+mermaids_config_wail_cooldown_desc: "호출 간격(초)입니다."
+mermaids_config_wail_enabled: "울음소리 - 활성화"
+mermaids_config_wail_enabled_desc: "지정한 생물을 전투에 부릅니다."
+mermaids_config_wail_healthpercent: "울음소리 - 체력 (%)"
+mermaids_config_wail_healthpercent_desc: "체력이 이 비율 이하면 긴급 지원을 요청합니다."
+mermaids_config_wail_maxcreatures: "울음소리 - 최대 생물 수"
+mermaids_config_wail_maxcreatures_desc: "야생 생물을 포함한 호출당 총 생물 수입니다."
+mermaids_config_wail_offensivecall: "울음소리 - 공격 지원"
+mermaids_config_wail_offensivecall_desc: "체력이 가득 차도 수영자를 공격할 지원군을 부릅니다."
+mermaids_config_wail_prefabs: "울음소리 - 생물 목록"
+mermaids_config_wail_prefabs_desc: "프리팹:수량(1–12), 예: Leech:3, Serpent:1. 비워 두면 호출하지 않습니다."
+mermaids_config_wail_radius: "울음소리 - 반경"
+mermaids_config_wail_radius_desc: "생물 탐색 반경(m)입니다."
+mermaids_config_wail_spawnifmissing: "울음소리 - 부족한 생물 생성"
+mermaids_config_wail_spawnifmissing_desc: "근처에 같은 생물이 없을 때만 먼 물속에 생성합니다."
+
+# Creature
+mermaids_siren: "세이렌"
+
+# Items
+mermaids_trophysirentail: "세이렌의 꼬리"
+mermaids_trophysirentail_desc: "아이템 거치대에 전시할 수 있는 세이렌 전리품입니다."
+mermaids_trophysirentail_lore: "세이렌의 노래는 뱃사람들을 미치게 했다지. 그들은 파도 아래 고향 집 등불이 보인다고 맹세하며 바다로 뛰어들었다네."
+mermaids_sirennecklace: "세이렌의 목걸이"
+mermaids_sirennecklace_desc: "금구슬을 꿴 줄에 달린 청록색 펜던트."
+
+# Status effects
+mermaids_drying_name: "빠른 건조"
+mermaids_drying: "기본 건조 속도가 두 배가 됩니다."
+mermaids_secondwind: "두 번째 숨결"
+mermaids_secondwind_desc: "젖은 상태에서 두 번째 숨결이 기력을 35 회복합니다."
+
+# Connection errors
+mermaids_requires_ccs: "이 서버에서 Mermaids를 사용하려면 ConditionalConfigSync가 필요합니다. 설치하거나 활성화한 후 Valheim을 다시 시작하세요."

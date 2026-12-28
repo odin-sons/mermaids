@@ -1,0 +1,30 @@
+name: Feature request
+description: Suggest a new feature or an improvement to Mermaids.
+title: "[Feature] "
+type: Feature
+projects: ["odin-sons/3"]
+body:
+  - type: textarea
+    id: goal
+    attributes:
+      label: What would you like to do?
+      description: Describe a moment in the game where this would help.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: How should it work?
+      description: Describe what the player would see or do.
+    validations:
+      required: true
+  - type: textarea
+    id: references
+    attributes:
+      label: Context and references
+      description: Add relevant links, screenshots, sketches or short clips. Explain what you would like us to notice.
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives or trade-offs
+      description: Mention related mods, balance concerns or other approaches.

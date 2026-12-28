@@ -1,0 +1,181 @@
+# Categories
+mermaids_category_general: "常规"
+mermaids_category_logging: "1 - 日志"
+mermaids_category_siren: "海妖"
+
+# Audio
+mermaids_config_audio_interrupted_kiss: "音效 - 亲吻中断"
+mermaids_config_audio_interrupted_kiss_desc: "亲吻前抓取被打断时的尖叫声。本地音量按百分比设置，设为 0 静音。"
+mermaids_config_audio_leech_call: "音效 - 呼唤水蛭"
+mermaids_config_audio_leech_call_desc: "呼叫增援的声音。本地音量按百分比设置，设为 0 静音。"
+mermaids_config_audio_net_cast: "音效 - 撒网"
+mermaids_config_audio_net_cast_desc: "海妖将带有坠子的渔网抛出时的声音。本地音量按百分比设置，设为 0 静音。"
+mermaids_config_audio_net_catch: "音效 - 网住目标"
+mermaids_config_audio_net_catch_desc: "渔网收紧缠住目标时的声音。本地音量按百分比设置，设为 0 静音。"
+mermaids_config_audio_sailor_snatch: "音效 - 拖人落水"
+mermaids_config_audio_sailor_snatch_desc: "海妖扑向船舷，将水手拖下水时的声音。本地音量按百分比设置，设为 0 静音。"
+mermaids_config_audio_ship_rocking: "音效 - 摇船"
+mermaids_config_audio_ship_rocking_desc: "摇晃船只时的发力声和木板吱嘎声。本地音量按百分比设置，设为 0 静音。"
+mermaids_config_audio_shore_humming: "音效 - 岸边哼唱"
+mermaids_config_audio_shore_humming_desc: "在浅水中等待时的轻声哼唱。本地音量按百分比设置，设为 0 静音。"
+mermaids_config_audio_siren_song: "音效 - 海妖之歌"
+mermaids_config_audio_siren_song_desc: "在岸边和船舷旁引诱目标的歌声。本地音量按百分比设置，设为 0 静音。"
+mermaids_config_audio_swimmer_grab: "音效 - 抓取泳者"
+mermaids_config_audio_swimmer_grab_desc: "抓住游泳者并将其拖入水中时的声音。本地音量按百分比设置，设为 0 静音。"
+mermaids_config_audio_tail_strike: "音效 - 扫尾"
+mermaids_config_audio_tail_strike_desc: "在水下用尾巴横扫时的声音。本地音量按百分比设置，设为 0 静音。"
+mermaids_config_audio_tidal_kiss: "音效 - 潮汐之吻"
+mermaids_config_audio_tidal_kiss_desc: "在水下施展毒吻时的声音。本地音量按百分比设置，设为 0 静音。"
+mermaids_config_audio_underwater_kiss: "音效 - 水下之吻"
+mermaids_config_audio_underwater_kiss_desc: "播放水下混音。关闭后轮流播放五种原始亲吻音效。"
+
+# Encounter
+mermaids_config_encounter_biomes: "遭遇 - 生态群系"
+mermaids_config_encounter_biomes_desc: "海妖自然生成的区域。取消全部选择可关闭自然生成。所有区域都需要靠近陆地。"
+mermaids_config_encounter_chancepercent: "遭遇 - 概率 (%)"
+mermaids_config_encounter_chancepercent_desc: "在符合条件的水域中，每 30 秒出现一次的概率。"
+mermaids_config_encounter_faction: "遭遇 - 阵营"
+mermaids_config_encounter_faction_desc: "决定海妖与其他生物关系的游戏阵营。海妖仍会追猎玩家。更改阵营可能使水蛭对海妖产生敌意。"
+mermaids_config_encounter_shoreambush: "遭遇 - 岸边伏击"
+mermaids_config_encounter_shoreambush_desc: "追击前在近岸浅水中等待和歌唱。"
+mermaids_config_encounter_swimspeed: "遭遇 - 游泳速度"
+mermaids_config_encounter_swimspeed_desc: "游泳速度，单位为米/秒。"
+
+# Flank
+mermaids_config_flank_duration: "包抄 - 持续时间"
+mermaids_config_flank_duration_desc: "最长追击时间，单位为秒。"
+mermaids_config_flank_enabled: "包抄 - 启用"
+mermaids_config_flank_enabled_desc: "受到攻击后绕到玩家身后，尝试从背后抓住玩家。"
+
+# General
+mermaids_config_general_lock_configuration: "锁定配置"
+mermaids_config_general_lock_configuration_desc: "只有服务器及其管理员可以修改已锁定的设置。"
+
+# Grab
+mermaids_config_grab_cooldown: "抓取 - 冷却时间"
+mermaids_config_grab_cooldown_desc: "松开目标后需要等待的秒数。"
+mermaids_config_grab_enabled: "抓取 - 启用"
+mermaids_config_grab_enabled_desc: "将游泳者拖入水下。亲吻需要启用此项。"
+mermaids_config_grab_interruptshriek: "抓取 - 打断时尖叫"
+mermaids_config_grab_interruptshriek_desc: "亲吻前抓取被打断时发出尖叫。"
+mermaids_config_grab_resistanceseconds: "抓取 - 挣脱时间"
+mermaids_config_grab_resistanceseconds_desc: "挣脱所需的持续挣扎时间。旧配置中超过 2.15 秒的数值会缩减至原来的 60%，上限为 2.15 秒。"
+mermaids_config_grab_shoregrab: "抓取 - 岸上抓取"
+mermaids_config_grab_shoregrab_desc: "海妖搁浅时，抓住附近的玩家并将其拖向水中。"
+
+# Kiss
+mermaids_config_kiss_drainresource: "亲吻 - 消耗资源"
+mermaids_config_kiss_drainresource_desc: "接触时消耗氧气或耐力。"
+mermaids_config_kiss_enabled: "亲吻 - 启用"
+mermaids_config_kiss_enabled_desc: "在水下亲吻被抓住的目标一次。"
+mermaids_config_kiss_lockyaw: "亲吻 - 面向海妖"
+mermaids_config_kiss_lockyaw_desc: "让目标的身体转向海妖，镜头仍可自由转动。"
+mermaids_config_kiss_oxygenpercent: "亲吻 - 氧气 (%)"
+mermaids_config_kiss_oxygenpercent_desc: "使用兼容的潜水模组时，接触瞬间损失的空气占最大储气量的百分比。"
+mermaids_config_kiss_poison: "亲吻 - 毒素"
+mermaids_config_kiss_poison_desc: "每次亲吻造成的毒素伤害。"
+mermaids_config_kiss_stamina: "亲吻 - 耐力"
+mermaids_config_kiss_stamina_desc: "没有兼容的供氧系统时损失的耐力。"
+
+# Logging
+mermaids_config_logging_enabled: "启用"
+mermaids_config_logging_enabled_desc: "在本客户端启用 Mermaids 日志。"
+mermaids_config_logging_encounter_diagnostics: "遭遇诊断"
+mermaids_config_logging_encounter_diagnostics_desc: "以 Info 级别记录技能时机、招架、拖拽速度、镜头处的水位和雾效。测试后请关闭。"
+mermaids_config_logging_log_level: "日志级别"
+mermaids_config_logging_log_level_desc: "记录此级别及以上的消息。BepInEx 监听器的过滤规则仍然生效。"
+
+# Net
+mermaids_config_net_enabled: "渔网 - 启用"
+mermaids_config_net_enabled_desc: "向浅水中停滞或逃跑的目标撒网。可以招架渔网。劈砍、穿刺、伐木、镐击或闪电伤害均可破网。"
+
+# Rock
+mermaids_config_rock_breakgrip: "摇船 - 使船员松手"
+mermaids_config_rock_breakgrip_desc: "船只剧烈倾斜时，使舵手脱离船舵，并让船员更难抓稳。"
+mermaids_config_rock_cooldown: "摇船 - 冷却时间"
+mermaids_config_rock_cooldown_desc: "两次尝试之间的间隔秒数。"
+mermaids_config_rock_damagepercycle: "摇船 - 每轮伤害"
+mermaids_config_rock_damagepercycle_desc: "每完成一轮推拉，对船体造成的钝击伤害。共三轮。"
+mermaids_config_rock_enabled: "摇船 - 启用"
+mermaids_config_rock_enabled_desc: "近距离来回推拉有乘员的船只。"
+mermaids_config_rock_rolldegrees: "摇船 - 横摇角度 (°)"
+mermaids_config_rock_rolldegrees_desc: "目标横摇幅度。接近极限时减速。"
+mermaids_config_rock_slidespeed: "摇船 - 滑动速度"
+mermaids_config_rock_slidespeed_desc: "船只剧烈倾斜时，站立的乘客沿甲板向下滑动的最高速度。"
+
+# Snatch
+mermaids_config_snatch_cooldown: "拖人落水 - 冷却时间"
+mermaids_config_snatch_cooldown_desc: "两次尝试之间的间隔秒数。"
+mermaids_config_snatch_edgedistance: "拖人落水 - 距船舷距离"
+mermaids_config_snatch_edgedistance_desc: "从船体边缘向内计算的最大距离，单位为米。"
+mermaids_config_snatch_enabled: "拖人落水 - 启用"
+mermaids_config_snatch_enabled_desc: "尝试抓住船舷附近未抓稳的水手。"
+mermaids_config_snatch_pullspeed: "拖人落水 - 拖拽速度"
+mermaids_config_snatch_pullspeed_desc: "最大水平拖拽速度，单位为米/秒。"
+
+# Song
+mermaids_config_song_atrail: "歌声 - 船舷歌唱"
+mermaids_config_song_atrail_desc: "攀住船舷，近距离对船员歌唱。"
+mermaids_config_song_brake: "歌声 - 制动"
+mermaids_config_song_brake_desc: "靠近歌唱的海妖或海妖攀住船舷时的最大减速度。"
+mermaids_config_song_cooldown: "歌声 - 冷却时间"
+mermaids_config_song_cooldown_desc: "两次歌唱之间的间隔秒数。"
+mermaids_config_song_driftspeed: "歌声 - 漂移速度"
+mermaids_config_song_driftspeed_desc: "侧向漂移或静止时的目标漂移速度，单位为米/秒。"
+mermaids_config_song_enabled: "歌声 - 启用"
+mermaids_config_song_enabled_desc: "在岸边或船舷旁引诱目标四秒。吸引船只需要启用此项。"
+mermaids_config_song_pullspeed: "歌声 - 牵引速度"
+mermaids_config_song_pullspeed_desc: "最大水平牵引速度，单位为米/秒。"
+mermaids_config_song_radius: "歌声 - 半径"
+mermaids_config_song_radius_desc: "能听到歌声的距离，单位为米。"
+mermaids_config_song_shipattraction: "歌声 - 吸引船只"
+mermaids_config_song_shipattraction_desc: "在岸边歌唱时吸引船只，攀住船舷时使船只减速。不影响船帆。"
+
+# Tail
+mermaids_config_tail_cooldown: "扫尾 - 冷却时间"
+mermaids_config_tail_cooldown_desc: "两次扫尾之间的间隔秒数。"
+mermaids_config_tail_damage: "扫尾 - 伤害"
+mermaids_config_tail_damage_desc: "护甲减免前的钝击伤害。"
+mermaids_config_tail_enabled: "扫尾 - 启用"
+mermaids_config_tail_enabled_desc: "用尾巴横扫附近的游泳者。"
+mermaids_config_tail_push: "扫尾 - 击退"
+mermaids_config_tail_push_desc: "扫尾击退力度。设为 0 只造成伤害。"
+mermaids_config_tail_radius: "扫尾 - 半径"
+mermaids_config_tail_radius_desc: "扫尾距离（米）。超过 1.85 米时可能隔空命中。"
+
+# Wail
+mermaids_config_wail_cooldown: "呼援 - 冷却时间"
+mermaids_config_wail_cooldown_desc: "两次呼援之间的间隔秒数。"
+mermaids_config_wail_enabled: "呼援 - 启用"
+mermaids_config_wail_enabled_desc: "呼唤指定生物加入战斗。"
+mermaids_config_wail_healthpercent: "呼援 - 生命值 (%)"
+mermaids_config_wail_healthpercent_desc: "生命值降至该百分比或更低时，允许紧急呼援。"
+mermaids_config_wail_maxcreatures: "呼援 - 生物数量上限"
+mermaids_config_wail_maxcreatures_desc: "每次呼援的生物总数，包括野生生物。"
+mermaids_config_wail_offensivecall: "呼援 - 进攻呼援"
+mermaids_config_wail_offensivecall_desc: "即使生命值已满，也可呼叫援军攻击游泳者。"
+mermaids_config_wail_prefabs: "呼援 - 生物类型"
+mermaids_config_wail_prefabs_desc: "预制体名:数量（1–12），如 Leech:3, Serpent:1。清空可禁用呼援。"
+mermaids_config_wail_radius: "呼援 - 半径"
+mermaids_config_wail_radius_desc: "搜索生物的半径，单位为米。"
+mermaids_config_wail_spawnifmissing: "呼援 - 生成缺少的生物"
+mermaids_config_wail_spawnifmissing_desc: "仅当附近没有对应生物时才在远处水域生成。"
+
+# Creature
+mermaids_siren: "海妖"
+
+# Items
+mermaids_trophysirentail: "海妖之尾"
+mermaids_trophysirentail_desc: "可以陈列在物品架上的海妖战利品。"
+mermaids_trophysirentail_lore: "相传海妖的歌声能让水手发疯。他们纵身跃入海中，信誓旦旦地说，自己看见了波涛下故乡的灯火。"
+mermaids_sirennecklace: "海妖项链"
+mermaids_sirennecklace_desc: "一串金珠上挂着一枚绿松石吊坠。"
+
+# Status effects
+mermaids_drying_name: "快速干燥"
+mermaids_drying: "使你的基础干燥速度翻倍。"
+mermaids_secondwind: "重振精神"
+mermaids_secondwind_desc: "处于潮湿状态时，重振精神可恢复 35 点耐力。"
+
+# Connection errors
+mermaids_requires_ccs: "此服务器的 Mermaids 需要 ConditionalConfigSync。请安装或启用它，然后重启 Valheim。"

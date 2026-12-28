@@ -20,10 +20,18 @@ if ($LASTEXITCODE) { throw 'TCLI build failed' }
 $name = "Odin_Sons-Mermaids-$version.zip"
 $zip = [IO.Compression.ZipFile]::OpenRead((Resolve-Path ".local/packages/$name"))
 try {
-    $expected = @('manifest.json','README.md','icon.png','plugins/Mermaids.dll','LICENSE.md','CCS-LICENSE.txt','CHANGELOG.md')
+    $expected = @('manifest.json','README.md','icon.png','plugins/Mermaids.dll','LICENSE.md','CHANGELOG.md')
     if (Compare-Object $expected $zip.Entries.FullName -CaseSensitive) { throw 'Unexpected ZIP contents' }
+    $reader = [IO.StreamReader]::new($zip.GetEntry('LICENSE.md').Open())
+    try { $license = $reader.ReadToEnd().ReplaceLineEndings() } finally { $reader.Dispose() }
+    if ($license -cne (Get-Content LICENSE.md -Raw).ReplaceLineEndings()) {
+        throw 'Packaged LICENSE.md differs from the repository copy'
+    }
     $reader = [IO.StreamReader]::new($zip.GetEntry('manifest.json').Open())
     try { $manifest = $reader.ReadToEnd() | ConvertFrom-Json } finally { $reader.Dispose() }
+    if (!($manifest.dependencies -cmatch '^ValheimModding-YamlDotNet-\d+\.\d+\.\d+$')) {
+        throw 'Missing ValheimModding-YamlDotNet dependency'
+    }
     if ($manifest.name -cne 'Mermaids' -or $manifest.namespace -cne 'Odin_Sons' -or $manifest.version_number -cne $version) {
         throw 'thunderstore.toml does not match the project'
     }

@@ -1,0 +1,181 @@
+# Categories
+mermaids_category_general: "Général"
+mermaids_category_logging: "1 - Journalisation"
+mermaids_category_siren: "Sirène"
+
+# Audio
+mermaids_config_audio_interrupted_kiss: "Son - Baiser interrompu"
+mermaids_config_audio_interrupted_kiss_desc: "Cri strident si la prise est interrompue avant le baiser. Volume local en pourcentage. Régler sur 0 pour couper le son."
+mermaids_config_audio_leech_call: "Son - Appel des sangsues"
+mermaids_config_audio_leech_call_desc: "Appel de renforts. Volume local en pourcentage. Régler sur 0 pour couper le son."
+mermaids_config_audio_net_cast: "Son - Lancer du filet"
+mermaids_config_audio_net_cast_desc: "Le filet lesté quitte les mains de la sirène. Volume local en pourcentage. Régler sur 0 pour couper le son."
+mermaids_config_audio_net_catch: "Son - Capture au filet"
+mermaids_config_audio_net_catch_desc: "Le filet se referme sur la cible. Volume local en pourcentage. Régler sur 0 pour couper le son."
+mermaids_config_audio_sailor_snatch: "Son - Enlèvement d’un marin"
+mermaids_config_audio_sailor_snatch_desc: "La sirène bondit par-dessus le bastingage et entraîne un marin dans l’eau. Volume local en pourcentage. Régler sur 0 pour couper le son."
+mermaids_config_audio_ship_rocking: "Son - Roulis du navire"
+mermaids_config_audio_ship_rocking_desc: "Efforts de la sirène et grincements du bois quand elle secoue le navire. Volume local en pourcentage. Régler sur 0 pour couper le son."
+mermaids_config_audio_shore_humming: "Son - Fredonnement sur la rive"
+mermaids_config_audio_shore_humming_desc: "Doux fredonnement pendant l’attente dans les hauts-fonds. Volume local en pourcentage. Régler sur 0 pour couper le son."
+mermaids_config_audio_siren_song: "Son - Chant de la sirène"
+mermaids_config_audio_siren_song_desc: "Chant envoûtant sur la rive et au bastingage. Volume local en pourcentage. Régler sur 0 pour couper le son."
+mermaids_config_audio_swimmer_grab: "Son - Capture d’un nageur"
+mermaids_config_audio_swimmer_grab_desc: "La sirène saisit un nageur et l’entraîne sous l’eau. Volume local en pourcentage. Régler sur 0 pour couper le son."
+mermaids_config_audio_tail_strike: "Son - Coup de queue"
+mermaids_config_audio_tail_strike_desc: "Balayage de la queue sous l’eau. Volume local en pourcentage. Régler sur 0 pour couper le son."
+mermaids_config_audio_tidal_kiss: "Son - Baiser des marées"
+mermaids_config_audio_tidal_kiss_desc: "Baiser empoisonné sous l’eau. Volume local en pourcentage. Régler sur 0 pour couper le son."
+mermaids_config_audio_underwater_kiss: "Son - Baiser sous l’eau"
+mermaids_config_audio_underwater_kiss_desc: "Utiliser le mixage sous-marin. Désactiver pour alterner entre les cinq sons de baiser d’origine."
+
+# Encounter
+mermaids_config_encounter_biomes: "Rencontre - Biomes"
+mermaids_config_encounter_biomes_desc: "Biomes d’apparition naturelle. Tout décocher pour la désactiver. La terre ferme doit être proche dans tous les biomes."
+mermaids_config_encounter_chancepercent: "Rencontre - Probabilité (%)"
+mermaids_config_encounter_chancepercent_desc: "Probabilité toutes les 30 secondes dans les eaux propices."
+mermaids_config_encounter_faction: "Rencontre - Faction"
+mermaids_config_encounter_faction_desc: "Faction de Valheim régissant les relations avec les créatures. La sirène continue de traquer les joueurs. D’autres factions peuvent rendre les sangsues hostiles."
+mermaids_config_encounter_shoreambush: "Rencontre - Embuscade côtière"
+mermaids_config_encounter_shoreambush_desc: "Attendre et chanter près du rivage avant de poursuivre la cible."
+mermaids_config_encounter_swimspeed: "Rencontre - Vitesse de nage"
+mermaids_config_encounter_swimspeed_desc: "Vitesse de nage en mètres par seconde."
+
+# Flank
+mermaids_config_flank_duration: "Contournement - Durée"
+mermaids_config_flank_duration_desc: "Durée maximale de la poursuite en secondes."
+mermaids_config_flank_enabled: "Contournement - Activer"
+mermaids_config_flank_enabled_desc: "Après avoir reçu un coup, contourner le joueur pour tenter de le saisir par derrière."
+
+# General
+mermaids_config_general_lock_configuration: "Verrouiller les paramètres"
+mermaids_config_general_lock_configuration_desc: "Seuls le serveur et ses administrateurs peuvent modifier les paramètres verrouillés."
+
+# Grab
+mermaids_config_grab_cooldown: "Prise - Temps de recharge"
+mermaids_config_grab_cooldown_desc: "Délai en secondes après avoir lâché la victime."
+mermaids_config_grab_enabled: "Prise - Activer"
+mermaids_config_grab_enabled_desc: "Entraîner un nageur sous l’eau. Nécessaire pour le baiser."
+mermaids_config_grab_interruptshriek: "Prise - Cri d’interruption"
+mermaids_config_grab_interruptshriek_desc: "Pousser un cri si la prise est interrompue avant le baiser."
+mermaids_config_grab_resistanceseconds: "Prise - Durée de résistance"
+mermaids_config_grab_resistanceseconds_desc: "Effort continu nécessaire pour se libérer. Les anciennes valeurs supérieures à 2,15 secondes sont ramenées à 60 % et plafonnées à 2,15 secondes."
+mermaids_config_grab_shoregrab: "Prise - Prise sur la rive"
+mermaids_config_grab_shoregrab_desc: "Si la sirène est échouée, saisir un joueur à proximité et le tirer vers l’eau."
+
+# Kiss
+mermaids_config_kiss_drainresource: "Baiser - Drain de ressources"
+mermaids_config_kiss_drainresource_desc: "Réduire l’oxygène ou l’endurance au contact."
+mermaids_config_kiss_enabled: "Baiser - Activer"
+mermaids_config_kiss_enabled_desc: "Embrasser une fois la victime immergée."
+mermaids_config_kiss_lockyaw: "Baiser - Orientation de la victime"
+mermaids_config_kiss_lockyaw_desc: "Tourner le corps de la victime vers la sirène en laissant la caméra libre."
+mermaids_config_kiss_oxygenpercent: "Baiser - Oxygène (%)"
+mermaids_config_kiss_oxygenpercent_desc: "Pourcentage de la réserve d’air maximale perdu au contact avec un mod de plongée compatible."
+mermaids_config_kiss_poison: "Baiser - Poison"
+mermaids_config_kiss_poison_desc: "Dégâts de poison par baiser."
+mermaids_config_kiss_stamina: "Baiser - Endurance"
+mermaids_config_kiss_stamina_desc: "Endurance perdue en l’absence de système d’oxygène compatible."
+
+# Logging
+mermaids_config_logging_enabled: "Activer"
+mermaids_config_logging_enabled_desc: "Activer les messages de journal de Mermaids sur ce client."
+mermaids_config_logging_encounter_diagnostics: "Diagnostic des rencontres"
+mermaids_config_logging_encounter_diagnostics_desc: "Consigner au niveau Info le chronométrage des capacités, les parades, les vitesses de traction, le niveau de l’eau à la caméra et le brouillard. Désactiver après les tests."
+mermaids_config_logging_log_level: "Niveau de journalisation"
+mermaids_config_logging_log_level_desc: "Inclure ce niveau de gravité et les niveaux supérieurs. Les filtres des écouteurs BepInEx restent actifs."
+
+# Net
+mermaids_config_net_enabled: "Filet - Activer"
+mermaids_config_net_enabled_desc: "Lancer un filet que l’on peut parer sur les cibles immobiles ou en fuite dans les hauts-fonds. Les dégâts tranchants, perforants, de coupe de bois, de pioche ou de foudre déchirent le filet."
+
+# Rock
+mermaids_config_rock_breakgrip: "Roulis - Faire lâcher prise"
+mermaids_config_rock_breakgrip_desc: "Déloger le timonier et affaiblir la prise de l’équipage en cas de fort roulis."
+mermaids_config_rock_cooldown: "Roulis - Temps de recharge"
+mermaids_config_rock_cooldown_desc: "Secondes entre deux tentatives."
+mermaids_config_rock_damagepercycle: "Roulis - Dégâts par cycle"
+mermaids_config_rock_damagepercycle_desc: "Dégâts contondants à la coque par cycle complet de poussée et de traction. Trois cycles."
+mermaids_config_rock_enabled: "Roulis - Activer"
+mermaids_config_rock_enabled_desc: "Pousser et tirer à courte distance un navire avec des passagers à bord."
+mermaids_config_rock_rolldegrees: "Roulis - Inclinaison (°)"
+mermaids_config_rock_rolldegrees_desc: "Amplitude de roulis visée. Le mouvement ralentit à l’approche de la limite."
+mermaids_config_rock_slidespeed: "Roulis - Vitesse de glissade"
+mermaids_config_rock_slidespeed_desc: "Vitesse maximale à laquelle les passagers debout glissent vers le bas du pont en cas de fort roulis."
+
+# Snatch
+mermaids_config_snatch_cooldown: "Enlèvement - Temps de recharge"
+mermaids_config_snatch_cooldown_desc: "Secondes entre deux tentatives."
+mermaids_config_snatch_edgedistance: "Enlèvement - Distance du bord"
+mermaids_config_snatch_edgedistance_desc: "Distance maximale en mètres depuis le bord de la coque vers l’intérieur."
+mermaids_config_snatch_enabled: "Enlèvement - Activer"
+mermaids_config_snatch_enabled_desc: "Tenter de saisir un marin près du bastingage s’il ne se tient à rien."
+mermaids_config_snatch_pullspeed: "Enlèvement - Vitesse de traction"
+mermaids_config_snatch_pullspeed_desc: "Vitesse horizontale maximale de traction en mètres par seconde."
+
+# Song
+mermaids_config_song_atrail: "Chant - Au bastingage"
+mermaids_config_song_atrail_desc: "S’accrocher au bastingage et chanter tout près de l’équipage."
+mermaids_config_song_brake: "Chant - Freinage"
+mermaids_config_song_brake_desc: "Décélération maximale près de la sirène qui chante et lorsqu’elle s’accroche au bastingage."
+mermaids_config_song_cooldown: "Chant - Temps de recharge"
+mermaids_config_song_cooldown_desc: "Secondes entre deux chants."
+mermaids_config_song_driftspeed: "Chant - Vitesse de dérive"
+mermaids_config_song_driftspeed_desc: "Vitesse de dérive visée en mètres par seconde, latéralement ou à l’arrêt."
+mermaids_config_song_enabled: "Chant - Activer"
+mermaids_config_song_enabled_desc: "Attirer les cibles pendant quatre secondes sur la rive ou au bastingage. Nécessaire pour attirer les navires."
+mermaids_config_song_pullspeed: "Chant - Vitesse de traction"
+mermaids_config_song_pullspeed_desc: "Vitesse horizontale maximale de traction en mètres par seconde."
+mermaids_config_song_radius: "Chant - Rayon"
+mermaids_config_song_radius_desc: "Portée du chant en mètres."
+mermaids_config_song_shipattraction: "Chant - Attraction des navires"
+mermaids_config_song_shipattraction_desc: "Attirer les navires en chantant depuis la rive et les ralentir en s’accrochant au bastingage. Les voiles restent inchangées."
+
+# Tail
+mermaids_config_tail_cooldown: "Coup de queue - Temps de recharge"
+mermaids_config_tail_cooldown_desc: "Secondes entre deux coups."
+mermaids_config_tail_damage: "Coup de queue - Dégâts"
+mermaids_config_tail_damage_desc: "Dégâts contondants avant réduction par l’armure."
+mermaids_config_tail_enabled: "Coup de queue - Activer"
+mermaids_config_tail_enabled_desc: "Frapper les nageurs proches d’un balayage de la queue."
+mermaids_config_tail_push: "Coup de queue - Recul"
+mermaids_config_tail_push_desc: "Force de recul du coup de queue. À 0, seuls les dégâts s’appliquent."
+mermaids_config_tail_radius: "Coup de queue - Rayon"
+mermaids_config_tail_radius_desc: "Portée en mètres. Au-delà de 1,85 m, le coup peut toucher sans contact visible."
+
+# Wail
+mermaids_config_wail_cooldown: "Appel - Temps de recharge"
+mermaids_config_wail_cooldown_desc: "Secondes entre deux appels."
+mermaids_config_wail_enabled: "Appel - Activer"
+mermaids_config_wail_enabled_desc: "Appeler les créatures choisies au combat."
+mermaids_config_wail_healthpercent: "Appel - Santé (%)"
+mermaids_config_wail_healthpercent_desc: "Autoriser un appel de détresse lorsque la santé atteint ce pourcentage ou passe en dessous."
+mermaids_config_wail_maxcreatures: "Appel - Limite de créatures"
+mermaids_config_wail_maxcreatures_desc: "Nombre total de créatures par appel, y compris les créatures sauvages."
+mermaids_config_wail_offensivecall: "Appel - Appel offensif"
+mermaids_config_wail_offensivecall_desc: "Appeler à l’aide contre les nageurs même en pleine santé."
+mermaids_config_wail_prefabs: "Appel - Types de créatures"
+mermaids_config_wail_prefabs_desc: "Prefab:nombre (1–12), par exemple Leech:3, Serpent:1. Vider pour désactiver les appels."
+mermaids_config_wail_radius: "Appel - Rayon"
+mermaids_config_wail_radius_desc: "Rayon de recherche des créatures en mètres."
+mermaids_config_wail_spawnifmissing: "Appel - Faire apparaître les créatures manquantes"
+mermaids_config_wail_spawnifmissing_desc: "Faire apparaître les créatures au large si aucune de la même espèce n’est à proximité."
+
+# Creature
+mermaids_siren: "Sirène"
+
+# Items
+mermaids_trophysirentail: "Queue de sirène"
+mermaids_trophysirentail_desc: "Un trophée de sirène à exposer sur un support à objets."
+mermaids_trophysirentail_lore: "On dit que le chant de la sirène rendait les marins fous. Ils se jetaient par-dessus bord en jurant voir sous les vagues les lumières de leur foyer."
+mermaids_sirennecklace: "Collier de sirène"
+mermaids_sirennecklace_desc: "Un pendentif turquoise sur un fil de perles d’or."
+
+# Status effects
+mermaids_drying_name: "Séchage rapide"
+mermaids_drying: "Double votre vitesse de séchage de base."
+mermaids_secondwind: "Second souffle"
+mermaids_secondwind_desc: "Second souffle vous rend 35 points d’endurance lorsque vous êtes mouillé."
+
+# Connection errors
+mermaids_requires_ccs: "Sur ce serveur, Mermaids nécessite ConditionalConfigSync. Installez-le ou activez-le, puis redémarrez Valheim."

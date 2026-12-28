@@ -303,16 +303,14 @@ namespace Siren
                 Math.Sqrt(2 * Math.Abs(gravity) * (Math.Min(1.6f, Math.Max(0, railHeight)) + .27f));
 
         // The animated fluke reaches about 1.4 m from the root, plus the swimmer's body radius.
-        internal const float TailLimit = 1.85f;
-
-        internal static float TailReach(float configured) => Math.Min(configured, TailLimit);
+        internal const float DefaultTailRadius = 1.85f;
 
         internal static bool TailContact(
             float distance,
             float range,
             float alignment,
             float height
-        ) => distance <= TailReach(range) && alignment >= .64f && Math.Abs(height) <= 1.05f;
+        ) => distance <= range && alignment >= .64f && Math.Abs(height) <= 1.05f;
 
         internal static float ContactWeight(float seconds) =>
             Smooth(seconds / .24f) * Smooth((Release * .001f - seconds) / .30f);
@@ -326,9 +324,6 @@ namespace Siren
 
         internal static float ResistanceTime(float configured) =>
             configured > 2.15f ? Math.Min(2.15f, configured * .6f) : configured;
-
-        internal static bool TimedGuard(float elapsed, float bonus) =>
-            elapsed >= 0 && elapsed < .25f && bonus > 1;
 
         // A larger vanilla impulse lasts longer as Valheim dissipates push force each tick.
         internal static float TailPush(float configured) => configured * 3f;
@@ -372,6 +367,19 @@ namespace Siren
         }
 
         internal const int RockDuration = 6000;
+
+        // Use the vanilla longship as the upper limit for mass and beam.
+        internal const float MaxRockMass = 2000f;
+        internal const float MaxRockBeam = 8f;
+        internal const float MaxGripHeight = 1.15f;
+
+        internal static bool CanRock(float mass, float beam) =>
+            mass > 0 && mass <= MaxRockMass && beam > 0 && beam <= MaxRockBeam;
+
+        internal static bool ReachableGrip(float height) => height >= 0 && height <= MaxGripHeight;
+
+        // Allow a rounded lip, but never follow a sloped collider into the deck.
+        internal static bool OnOuterRail(float inset) => inset >= 0 && inset <= .1f;
 
         // The tall posts at either end do not provide a usable grip.
         internal static float RailLimit(float length) => length * .25f;
@@ -466,6 +474,10 @@ namespace Siren
         internal static bool HullRelativePose(ActionId id) =>
             id == ActionId.RailSong || id == ActionId.Rock || id == ActionId.Snatch;
 
+        const float WadingDepth = .8f;
+
+        internal static bool BankHeight(float height) => height >= -WadingDepth && height <= 1.25f;
+
         internal static bool Shallow(float depth) => depth >= 1 && depth <= 2;
 
         internal static bool Dislodge(bool helm, long age, float roll) =>
@@ -477,25 +489,40 @@ namespace Siren
         internal static float Slide(float slope, float speed) =>
             -Math.Sign(slope) * speed * Smooth((Math.Abs(slope) - .208f) / .134f);
 
-        internal static float Roll(long age, float angle, float speed, float limit, float side)
+        // A pull and a push share a two-second cycle with the grip animation and sound.
+        internal static float RockSwing(float seconds)
         {
-            if (age < 0 || age >= RockDuration)
+            float strength = .22f + .78f * Smooth(seconds / 4.4f);
+            return strength * (float)Math.Sin(seconds * Math.PI);
+        }
+
+        internal static float RollTorque(
+            long age, float angle, float speed, float limit, float side,
+            float inverseInertia, float lever
+        )
+        {
+            if (age < 0 || age >= RockDuration || !(inverseInertia > 0) || !(lever > 0))
                 return 0;
-            // Damped roll servo with a soft stop and an eased final return.
-            float envelope = Smooth(age / 450f) * Smooth((RockDuration - age) / 850f);
-            float target = side * limit * envelope * (float)Math.Sin(age * Math.PI / 1000);
-            float torque = (target - angle) * .82f - speed * 8.5f;
-            if (Math.Abs(angle) >= limit && torque * angle > 0)
-                torque = 0;
-            return Math.Max(-16, Math.Min(16, torque));
+
+            float target = side * limit * RockSwing(age * .001f);
+            // Roll is in degrees, angular velocity in radians per second.
+            float drive = (target - angle) * .82f - speed * 8.5f;
+            if (Math.Abs(angle) >= limit && drive * angle > 0)
+                return 0;
+
+            // Limit both hand force and acceleration on light hulls. Blend out the
+            // grip without resetting the ship's angular velocity on release.
+            const float maxForce = 4000f;
+            float grip = Smooth(age / 450f) * Smooth((RockDuration - age) / 550f);
+            float maxTorque = Math.Min(maxForce * lever, 16f / inverseInertia);
+            float torque = drive / (inverseInertia + 1f / (2000f * lever));
+            return grip * Math.Max(-maxTorque, Math.Min(maxTorque, torque));
         }
 
         internal const float Reach = 2.15f;
         internal const float Radius = 18f;
         internal const float WaterDepth = 1.36f;
         internal const float GripDepth = 3.55f;
-        internal const long Cooldown = 240000;
-        internal const long Attempt = 30000;
         internal const long Bite = 2400;
         internal const long Release = 3000;
 
@@ -523,8 +550,85 @@ namespace Siren
         internal static bool Approach(long elapsed, float dot, float range) =>
             elapsed >= CircleTime && (Behind(dot) || range > 5f);
 
-        internal static bool Habitat(bool biome, float depth, int openRays, bool shore) =>
-            biome && depth >= 3.25f && openRays >= 3 && shore;
+        internal const float SpawnDepth = 2f;
+        internal const float PassageDepth = 1.6f;
+        internal const float ExitDepth = 3.25f;
+        internal const int ExitDistance = 36;
+
+        internal const float MaxSpawnDepth = 12f;
+        internal const int ShoreRadius = 48;
+
+        // Longship Upgrades also uses Ladder for climbing storage boxes on deck.
+        internal static bool BoardingLadder(string name, float useDistance, float distanceSquared) =>
+            name != "$lu_box_name" && useDistance > 0 && distanceSquared <= ShoreRadius * ShoreRadius;
+
+        // Sample actual terrain regardless of the biome ID or who supplied the spawn rule.
+        internal static bool CoastalHabitat(float x, float z, Func<float, float, float> depth) =>
+            depth(x, z) <= MaxSpawnDepth
+            && HasExit(x, z, depth)
+            && HasShallows(x, z, depth, requireShore: true);
+
+        // Keep the same circular grid for every query, checking the closest footholds first.
+        static readonly (int x, int z)[] ShoreSamples = BuildShoreSamples();
+
+        static (int x, int z)[] BuildShoreSamples()
+        {
+            const int step = 2;
+            var samples = new System.Collections.Generic.List<(int x, int z)>();
+            for (int x = -ShoreRadius; x <= ShoreRadius; x += step)
+                for (int z = -ShoreRadius; z <= ShoreRadius; z += step)
+                    if (x * x + z * z <= ShoreRadius * ShoreRadius)
+                        samples.Add((x, z));
+            samples.Sort((a, b) => (a.x * a.x + a.z * a.z).CompareTo(b.x * b.x + b.z * b.z));
+            return samples.ToArray();
+        }
+
+        // A bend or an obstacle between samples does not rule out a place to rest.
+        internal static bool HasShallows(
+            float x, float z, Func<float, float, float> depth, bool requireShore = false
+        )
+        {
+            bool shore = !requireShore, shallows = false;
+            foreach (var offset in ShoreSamples)
+            {
+                float sample = depth(x + offset.x, z + offset.z);
+                // Level terrain may interpolate a few micrometres above the waterline.
+                if (Math.Abs(sample) < .0001f)
+                    sample = 0;
+                shore |= sample < 0;
+                shallows |= sample >= 0 && sample <= WadingDepth;
+                if (shore && shallows)
+                    return true;
+            }
+            return false;
+        }
+
+        // A straight, two-metre-wide corridor suits the local steering used by Sirens.
+        internal static bool HasExit(float x, float z, Func<float, float, float> depth)
+        {
+            bool Clear(float u, float v) =>
+                depth(u + 1, v) >= PassageDepth && depth(u - 1, v) >= PassageDepth
+                && depth(u, v + 1) >= PassageDepth && depth(u, v - 1) >= PassageDepth;
+
+            if (!(depth(x, z) >= SpawnDepth) || !Clear(x, z))
+                return false;
+            for (int i = 0; i < 12; i++)
+            {
+                float dx = (float)Math.Sin(i * Math.PI / 6);
+                float dz = (float)Math.Cos(i * Math.PI / 6);
+                if (!(depth(x + dx * ExitDistance, z + dz * ExitDistance) >= ExitDepth))
+                    continue;
+                for (int step = 1; step <= ExitDistance; step++)
+                {
+                    float u = x + dx * step, v = z + dz * step;
+                    if (!(depth(u, v) >= PassageDepth) || !Clear(u, v))
+                        break;
+                    if (step == ExitDistance)
+                        return true;
+                }
+            }
+            return false;
+        }
 
         internal static ActionId Choose(
             float distance,

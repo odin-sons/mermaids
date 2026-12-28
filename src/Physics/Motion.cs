@@ -32,12 +32,14 @@ namespace Siren
             )
                 return false;
             var z = captor.View.GetZDO();
-            return Siren.State(z) == ActionId.Dive
+            return SirenAI.MayTarget(z, p)
+                && Siren.State(z) == ActionId.Dive
                 && Rules.Face(Siren.Age(z))
                 && z.GetZDOID(NetworkState.Target) == p.GetZDOID()
                 && !captor.Escaped(p, z)
                 && Siren.Flat(captor.transform.position - p.transform.position).sqrMagnitude
-                    < 3.8f * 3.8f;
+                    < 3.8f * 3.8f
+                && WaterHabitat.CanPull(p);
         }
 
         internal static Motion Start(Player p, float dt, ref Rigidbody ground)
@@ -58,16 +60,19 @@ namespace Siren
                 if (!SirenAI.MayTarget(data, p))
                     continue;
                 var action = Siren.State(data);
-                var d = s.transform.position - p.transform.position;
                 if (action == ActionId.Swim)
-                    s.Part(p, data);
-                if (action == ActionId.Net)
-                    s.CheckNetGuard(p, data);
-                if (
-                    (action == ActionId.Net || action == ActionId.Haul)
-                    && s.NetPull(p, data, out tow)
-                )
                 {
+                    s.Part(p, data);
+                    continue;
+                }
+                if (action == ActionId.Net || action == ActionId.Haul)
+                {
+                    if (data.GetZDOID(NetworkState.Target) != p.GetZDOID() || !WaterHabitat.CanPull(p))
+                        continue;
+                    if (action == ActionId.Net)
+                        s.CheckNetGuard(p, data);
+                    if (!s.NetPull(p, data, out tow))
+                        continue;
                     singer = s;
                     break;
                 }
@@ -120,21 +125,26 @@ namespace Siren
                         step = dt,
                     };
                 }
-                if (
-                    Settings.Grab.Value
-                    && action == ActionId.Dive
-                    && data.GetZDOID(NetworkState.Target) == p.GetZDOID()
-                    && Siren.Age(data) < Rules.Release
-                    && Siren.Age(data) >= 0
-                    && Siren.Flat(d).magnitude < 3.8f
-                    && !s.ContactBlocked(p)
-                    && !Siren.Aboard(p)
-                    && !s.Escaped(p, data)
-                )
+                if (action == ActionId.Dive)
                 {
-                    singer = s;
-                    dive = true;
-                    break;
+                    if (!Settings.Grab.Value || data.GetZDOID(NetworkState.Target) != p.GetZDOID())
+                        continue;
+                    long age = Siren.Age(data);
+                    if (
+                        age >= 0
+                        && age < Rules.Release
+                        && Siren.Flat(s.transform.position - p.transform.position).sqrMagnitude < 3.8f * 3.8f
+                        && !s.ContactBlocked(p)
+                        && !Siren.Aboard(p)
+                        && !s.Escaped(p, data)
+                        && WaterHabitat.CanPull(p)
+                    )
+                    {
+                        singer = s;
+                        dive = true;
+                        break;
+                    }
+                    continue;
                 }
                 if (!Settings.Song.Value || !Siren.Singing(data))
                     continue;
@@ -144,7 +154,6 @@ namespace Siren
                         s.TraceNoPull(p, Siren.Braced(p) ? "braced" : "escaped");
                     continue;
                 }
-                float range = Siren.Flat(d).magnitude;
                 if (
                     action == ActionId.Song
                     && !data.GetBool(NetworkState.Ambush)
@@ -158,15 +167,15 @@ namespace Siren
                     s.TraceNoPull(p, "not-target");
                     continue;
                 }
-                if (action == ActionId.RailSong)
+                if (action == ActionId.RailSong && !s.RailPassenger(data, p))
                 {
-                    if (!s.RailPassenger(data, p))
-                    {
-                        s.TraceNoPull(p, "not-rail-passenger");
-                        continue;
-                    }
-                    range = Mathf.Max(range, 3.2f);
+                    s.TraceNoPull(p, "not-rail-passenger");
+                    continue;
                 }
+                var d = s.transform.position - p.transform.position;
+                float range = Siren.Flat(d).magnitude;
+                if (action == ActionId.RailSong)
+                    range = Mathf.Max(range, 3.2f);
                 float speed = Rules.Song(
                     Siren.Age(data),
                     range,
@@ -179,6 +188,8 @@ namespace Siren
                     s.TraceNoPull(p, speed > 0 ? "stronger-song" : "zero-force");
                     continue;
                 }
+                if (!WaterHabitat.CanPull(p))
+                    continue;
                 best = speed;
                 singer = s;
             }
@@ -192,6 +203,7 @@ namespace Siren
                     || p.IsAttached()
                     || p.GetControlledShip()
                     || !ground.TryGetComponent<Ship>(out var vessel)
+                    || !Siren.CanRock(vessel)
                 )
                     return default;
                 foreach (var s in Siren.Active)

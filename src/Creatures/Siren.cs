@@ -20,9 +20,6 @@ namespace Siren
         internal float Resistance;
         internal bool OnDeck;
 
-        internal static bool Near(Vector3 pos, float range) =>
-            Active.Exists(s => s && (s.transform.position - pos).sqrMagnitude < range * range);
-
         internal Vector3 HeadOffset()
         {
             var state = State(View.GetZDO());
@@ -49,8 +46,6 @@ namespace Siren
 
         void Start()
         {
-            foreach (var r in GetComponentsInChildren<Renderer>(true))
-                r.forceRenderingOff = true;
             if (SystemInfo.graphicsDeviceType != UnityEngine.Rendering.GraphicsDeviceType.Null)
                 rig = gameObject.AddComponent<Rig>();
         }
@@ -368,7 +363,8 @@ namespace Siren
                     victim = p;
                     break;
                 }
-            if (victim && (victim.IsRiding() || victim.IsAttached()))
+            if (victim && (victim.IsRiding() || victim.IsAttached() || !SirenAI.MayTarget(z, victim)
+                || !WaterHabitat.CanPull(victim)))
             {
                 Release(z);
                 return;
@@ -528,7 +524,7 @@ namespace Siren
 
         void Grab(ZDO z, Player target, Vector3 dir)
         {
-            if (ContactBlocked(target))
+            if (ContactBlocked(target) || !WaterHabitat.CanPull(target))
             {
                 Begin(z, ActionId.Swim);
                 return;
@@ -590,6 +586,23 @@ namespace Siren
             lastKickPoint;
         int stuckKicks;
         float shoreCheck;
+
+        static bool OnBank(Player player)
+        {
+            if (!player || player.IsAttached() || player.IsRiding() || Aboard(player))
+                return false;
+            var feet = player.transform.position;
+            if (!Rules.BankHeight(feet.y - ZoneSystem.instance.m_waterLevel))
+                return false;
+            if (player.IsOnGround() && player.GetLastGroundCollider())
+                return true;
+            // Remote characters may not simulate ground contacts on the AI owner.
+            return player != Player.m_localPlayer
+                && Physics.Raycast(feet + Vector3.up * .15f, Vector3.down, out var hit, .35f,
+                    WaterHabitat.Obstacles, QueryTriggerInteraction.Ignore)
+                && hit.normal.y >= .55f
+                && !hit.collider.GetComponentInParent<Ship>();
+        }
 
         bool BankGrab(ZDO z)
         {
@@ -958,6 +971,10 @@ namespace Siren
             var target = TargetSelection.Select(z, transform.position, out float nearest);
             if (!target)
             {
+                if (z.GetBool(NetworkState.Ambush))
+                    z.Set(NetworkState.Ambush, false);
+                if (State(z) == ActionId.Wait)
+                    Begin(z, ActionId.Swim);
                 Awareness(null, false);
                 body.SetMoveDir(Vector3.zero);
                 return;
@@ -967,14 +984,37 @@ namespace Siren
                 dir = transform.forward;
             body.SetLookDir(dir);
 
-            bool waiting =
-                z.GetBool(NetworkState.Ambush) && Settings.Shore.Value && Settings.Song.Value;
+            bool waiting = SingingSite(z, transform.position);
+            if (z.GetBool(NetworkState.Ambush) && !waiting)
+                z.Set(NetworkState.Ambush, false);
+            if (
+                !waiting
+                && state == ActionId.Swim
+                && Settings.Shore.Value
+                && Settings.Song.Value
+                && nearest >= 3.2f
+                && nearest <= Settings.SongRadius.Value
+                && !Aboard(target)
+                && !target.IsAttached()
+                && (Submerged(target) <= .08f || OnBank(target))
+                && now >= z.GetLong(NetworkState.Song)
+                && now >= z.GetLong(NetworkState.Recover)
+                && now >= z.GetLong(NetworkState.Retreat)
+                && now >= z.GetLong(NetworkState.Finish)
+                && LureSite(transform.position, target)
+                && !Blocked(transform.position + Vector3.up * 1.6f, target.GetCenterPoint())
+            )
+            {
+                z.Set(NetworkState.Ambush, true);
+                waiting = true;
+            }
             if (
                 waiting
                 && !Aboard(target)
+                && !OnBank(target)
                 && Submerged(target) > .08f
                 && (
-                    nearest <= Rules.TailReach(Settings.TailRange.Value)
+                    nearest <= Settings.TailRange.Value
                     || z.GetLong(NetworkState.Song) > 0 && nearest <= Settings.SongRadius.Value
                 )
             )
@@ -991,6 +1031,7 @@ namespace Siren
                 swimming
                 && Settings.Grab.Value
                 && now < z.GetLong(NetworkState.Finish)
+                && WaterHabitat.CanPull(target)
                 && target.GetZDOID() == z.GetZDOID(NetworkState.Target)
                 && WaterHabitat.Depth(target.transform.position) > 3.15f
                 && !Blocked(transform.position + Vector3.up * 1.5f, target.GetCenterPoint())
@@ -1022,14 +1063,17 @@ namespace Siren
                     Begin(z, ActionId.Swim);
                     Awareness(target, true);
                 }
-                bool ready = swimming && now >= z.GetLong(NetworkState.Retreat);
+                bool ready = now >= z.GetLong(NetworkState.Retreat);
+                if (ready && Settings.ShoreGrab.Value && TryHaul(z, target, nearest, now, true))
+                    return;
                 bool overboard =
                     z.GetZDOID(NetworkState.Rider) == target.GetZDOID()
                     && now - z.GetLong(NetworkState.YankTime) < 2400;
-                if (now >= z.GetLong(NetworkState.Retreat) && TryHaul(z, target, nearest, now))
+                if (ready && TryHaul(z, target, nearest, now))
                     return;
                 if (
                     ready
+                    && swimming
                     && WaterAttack(z, target, nearest, now, overboard || !Escort(z, now, target))
                 )
                     return;

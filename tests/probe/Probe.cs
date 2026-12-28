@@ -9,6 +9,34 @@ using UnityEngine.SceneManagement;
 [BepInPlugin("local.contact.preview", "Contact", "1.0.0")]
 public class Probe : BaseUnityPlugin
 {
+    void CheckSettings()
+    {
+        var config = BepInEx
+            .Bootstrap
+            .Chainloader
+            .PluginInfos["Odin_Sons.Mermaids"]
+            .Instance
+            .Config;
+        if (config.Count == 0)
+            throw new System.Exception("No Mermaids settings");
+        foreach (var entry in config.Select(pair => pair.Value))
+        {
+            var tag = entry.Description.Tags.Single(t =>
+                t.GetType().DeclaringType?.FullName == "Siren.Settings" &&
+                t.GetType().Name == "ConfigurationManagerAttributes"
+            );
+            foreach (var property in new[] { "Category", "DispName", "Description" })
+            {
+                var text = (string)tag.GetType().GetProperty(property).GetValue(tag);
+                if (string.IsNullOrWhiteSpace(text) || text.StartsWith("[mermaids_"))
+                    throw new System.Exception($"Missing {entry.Definition.Key} {property}");
+            }
+        }
+        Logger.LogInfo(
+            $"Verified {config.Count} settings for {Localization.instance.Localize("$mermaids_siren")}"
+        );
+    }
+
     IEnumerator Start()
     {
         while (!ZNetScene.instance || !ZoneSystem.instance || !ZNet.instance || !ObjectDB.instance)
@@ -17,9 +45,17 @@ public class Probe : BaseUnityPlugin
         try
         {
             var loc = Localization.instance;
-            var expected = loc.GetSelectedLanguage() == "Russian" ? "Сирена" : "Siren";
-            if (loc.Localize("$mermaids_siren") != expected)
-                throw new System.Exception("Missing Siren translation");
+            CheckSettings();
+            foreach (var key in new[] { "mermaids_siren", "mermaids_config_song_radius_desc" })
+            {
+                var value = loc.Localize("$" + key);
+                if (
+                    string.IsNullOrWhiteSpace(value)
+                    || value == "$" + key
+                    || value == "[" + key + "]"
+                )
+                    throw new System.Exception("Missing translation for " + key);
+            }
             foreach (var method in Harmony.GetAllPatchedMethods())
             {
                 if (
@@ -32,6 +68,13 @@ public class Probe : BaseUnityPlugin
             }
             VersionProbe.Verify();
             Logger.LogInfo("Mermaids version exchange passed");
+            var expected = System.Environment.GetEnvironmentVariable("MERMAIDS_PROBE_PROVIDER");
+            if (!string.IsNullOrEmpty(expected))
+            {
+                SettingsProbe.Verify(expected);
+                Logger.LogInfo("Settings probe passed for " + expected);
+                yield break;
+            }
             Sample();
         }
         catch (System.Exception e)
@@ -377,6 +420,41 @@ public class Probe : BaseUnityPlugin
 
     void Advance(double t) => ZNet.instance.SetNetTime(ZNet.instance.GetTimeSeconds() + t);
 
+    void CheckVisibleRail(Ship ship, Vector3 contact, float side)
+    {
+        var type = AccessTools.TypeByName("Siren.VisibleRail");
+        var locate = AccessTools.Method(type, "Locate");
+        var clear = AccessTools.Method(type, "Clear");
+        var shield = GameObject.CreatePrimitive(PrimitiveType.Cube);
+        shield.GetComponent<Collider>().enabled = false;
+        shield.transform.SetParent(ship.transform, false);
+        shield.transform.localScale = new Vector3(.06f, .6f, .6f);
+        shield.transform.localPosition = contact + Vector3.right * (side * .14f);
+        var profile = AccessTools.Constructor(type, new[] { typeof(Ship) })
+            .Invoke(new object[] { ship });
+        bool Free() => (bool)clear.Invoke(profile, new object[] { ship.transform, contact, side });
+        var objects = ship.GetComponentsInChildren<MeshRenderer>().Where(r => r.enabled).ToArray();
+        try
+        {
+            if (Free())
+                throw new System.Exception("A decorative shield must obstruct the palm");
+            shield.SetActive(false);
+            if (!Free())
+                throw new System.Exception("A hidden shield must not obstruct the palm");
+            foreach (var renderer in objects)
+                renderer.enabled = false;
+            if ((bool)locate.Invoke(profile, new object[] { contact, side, null }))
+                throw new System.Exception("An invisible hull cannot support the palm");
+            Logger.LogInfo("Visible rail and shield checks passed");
+        }
+        finally
+        {
+            foreach (var renderer in objects)
+                renderer.enabled = true;
+            Destroy(shield);
+        }
+    }
+
     void Sample()
     {
         var scene = SceneManager.CreateScene(
@@ -594,7 +672,8 @@ public class Probe : BaseUnityPlugin
             }
         Logger.LogInfo($"Snatch maximum palm error {maxMiss} m");
         tr.Field("hasGrip").SetValue(false);
-        var roll = AccessTools.Method("Siren.Rules:Roll");
+        var roll = AccessTools.Method("Siren.Rules:RollTorque");
+        var inverseInertia = AccessTools.Method("Siren.Siren:InverseInertia");
         rb.constraints =
             RigidbodyConstraints.FreezeRotationX
             | RigidbodyConstraints.FreezeRotationY
@@ -613,7 +692,8 @@ public class Probe : BaseUnityPlugin
         var found = AccessTools.Method("Siren.Rail:Find").Invoke(null, args);
         Logger.LogInfo($"Rail {found} {args[2]} {args[3]}");
         if (!(bool)found)
-            return;
+            throw new System.Exception("No visible Karve handholds");
+        CheckVisibleRail(ship, (Vector3)args[2], (float)args[4]);
         tr.Field("rail").SetValue(ship.transform);
         tr.Field("leftGrip").SetValue(args[2]);
         tr.Field("rightGrip").SetValue(args[3]);
@@ -754,12 +834,15 @@ public class Probe : BaseUnityPlugin
                         );
                     }
                 }
-                float acc = (float)
+                var handhold = ((Vector3)args[2] + (Vector3)args[3]) * .5f;
+                float lever = Mathf.Abs(handhold.x - rb.centerOfMass.x);
+                float inverse = (float)inverseInertia.Invoke(null, new object[] { rb, Vector3.forward });
+                float torque = (float)
                     roll.Invoke(
                         null,
-                        new object[] { (long)frame * 20, angle, rb.angularVelocity.z, 20f, 1f }
+                        new object[] { (long)frame * 20, angle, rb.angularVelocity.z, 20f, 1f, inverse, lever }
                     );
-                rb.AddTorque(Vector3.forward * acc, ForceMode.Acceleration);
+                rb.AddTorque(Vector3.forward * torque, ForceMode.Force);
                 world.Simulate(0.02f);
             }
         }
@@ -784,6 +867,34 @@ public class Probe : BaseUnityPlugin
         var sea = Vector3.up * ZoneSystem.instance.m_waterLevel;
         var testShip = Instantiate(ZNetScene.instance.GetPrefab("Karve"), sea, Quaternion.identity)
             .GetComponent<Ship>();
+        var rockCheck = AccessTools.Method("Siren.Siren:CanRock");
+        bool Eligible() => (bool)rockCheck.Invoke(null, new object[] { testShip });
+        var body = testShip.GetComponent<Rigidbody>();
+        var originalMass = body.mass;
+        var originalSize = testShip.m_floatCollider.size;
+        try
+        {
+            if (!Eligible())
+                throw new System.Exception("Stock Karve rejected");
+            body.mass = 2500;
+            if (Eligible())
+                throw new System.Exception("Heavy narrow Karve accepted");
+            body.mass = 500;
+            testShip.m_floatCollider.size = new Vector3(9, originalSize.y, originalSize.z);
+            if (Eligible())
+                throw new System.Exception("Light wide Karve accepted");
+            var reach = AccessTools.Method("Siren.Rail:WithinReach");
+            bool Grip(float left, float right) =>
+                (bool)reach.Invoke(null, new object[] { testShip, Vector3.up * left, Vector3.up * right });
+            if (!Grip(.8f, .8f) || Grip(2, .8f) || Grip(.8f, 2))
+                throw new System.Exception("Both handholds must be reachable");
+            Logger.LogInfo("Rock mass, beam and grip checks passed");
+        }
+        finally
+        {
+            body.mass = originalMass;
+            testShip.m_floatCollider.size = originalSize;
+        }
         var rider = Instantiate(
                 ZNetScene.instance.GetPrefab("Player"),
                 sea + Vector3.up,
@@ -1105,12 +1216,11 @@ public class Probe : BaseUnityPlugin
             throw new System.Exception("Siren lost its network view");
         rider.transform.position = actor.transform.position + Vector3.right * 4;
         CheckCombat(actor, rider, z, mob);
-        var find = AccessTools.Method("Siren.CoastSearch:Find");
-        var coastArgs = new object[] { sea, Vector3.zero };
+        var find = AccessTools.Method("Siren.WaterHabitat:CoastalHabitat");
         var timer = System.Diagnostics.Stopwatch.StartNew();
-        find.Invoke(null, coastArgs);
+        find.Invoke(null, new object[] { sea });
         timer.Stop();
-        Logger.LogInfo($"Coast search cold sample {timer.Elapsed.TotalMilliseconds:F3} ms");
+        Logger.LogInfo($"Coastal habitat cold sample {timer.Elapsed.TotalMilliseconds:F3} ms");
         var vis = rider.GetComponent<VisEquipment>();
         var updateVisuals = AccessTools.Method(typeof(VisEquipment), "UpdateEquipmentVisuals");
         var wornItems = Traverse.Create(vis).Field("m_trinketItemInstances");
@@ -1245,8 +1355,23 @@ public class Probe : BaseUnityPlugin
             z.Set("siren.snatchOut", testShip.transform.InverseTransformDirection(Vector3.right));
             return (bool)guard.Invoke(mob, new object[] { rider, z, attempt, testShip });
         }
-        if (Defend(.26f, Vector3.right) || Defend(.1f, Vector3.left))
-            throw new System.Exception("Invalid grip parry accepted");
+        if (Defend(.1f, Vector3.left))
+            throw new System.Exception("Blocked a grip from behind");
+        sailor.Field("m_stamina").SetValue(0f);
+        if (Defend(.5f, Vector3.right))
+            throw new System.Exception("Exhausted guard stopped a grip");
+        sailor.Field("m_stamina").SetValue(100f);
+        if (!Defend(.5f, Vector3.right) || z.GetInt("siren.state") != 8)
+            throw new System.Exception("Ordinary block must stop the grip without stunning");
+        float remaining = rider.GetStamina();
+        float durability = shield.m_durability;
+        if (
+            !(bool)guard.Invoke(mob, new object[] { rider, z, attempt, testShip })
+            || remaining != rider.GetStamina()
+            || durability != shield.m_durability
+        )
+            throw new System.Exception("Repeated grip contact charged the defender twice");
+        Logger.LogInfo("Ordinary grip block, exhaustion and direction verified");
         if (!Defend(.1f, Vector3.right) || z.GetInt("siren.state") != 10)
             throw new System.Exception(
                 $"Snatch parry failed blocking={rider.IsBlocking()} state={z.GetInt("siren.state")}"
@@ -1267,8 +1392,16 @@ public class Probe : BaseUnityPlugin
         z.Set("siren.aim", rider.GetCenterPoint());
         z.Set("siren.origin", actor.transform.position + Vector3.up * 1.5f);
         Physics.SyncTransforms();
-        AccessTools.Method("Siren.Siren:CheckNetGuard").Invoke(mob, new object[] { rider, z });
+        var checkNet = AccessTools.Method("Siren.Siren:CheckNetGuard");
         var result = rider.GetComponent<ZNetView>().GetZDO();
+        sailor.Field("m_blockTimer").SetValue(.5f);
+        checkNet.Invoke(mob, new object[] { rider, z });
+        if (result.GetBool("siren.netGuard") || result.GetLong("siren.escape") != netStart)
+            throw new System.Exception("Ordinary net block must escape without stunning");
+        Logger.LogInfo("Ordinary net block verified");
+        sailor.Field("m_blockTimer").SetValue(.1f);
+        z.Set("siren.start", ++netStart);
+        checkNet.Invoke(mob, new object[] { rider, z });
         if (!result.GetBool("siren.netGuard") || result.GetLong("siren.escape") != netStart)
             throw new System.Exception(
                 $"Net parry failed blocking={rider.IsBlocking()} standing={rider.GetStandingOnShip()} attached={rider.IsAttached()} blocked={AccessTools.Method("Siren.Siren:NetBlocked").Invoke(mob, new object[] { z, rider })} age={AccessTools.Method("Siren.Siren:Age").Invoke(null, new object[] { z })}"

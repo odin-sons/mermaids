@@ -1,0 +1,181 @@
+# Categories
+mermaids_category_general: "Общие"
+mermaids_category_logging: "1 - Журнал"
+mermaids_category_siren: "Сирена"
+
+# Audio
+mermaids_config_audio_interrupted_kiss: "Звук - Срыв поцелуя"
+mermaids_config_audio_interrupted_kiss_desc: "Крик при срыве захвата до поцелуя. Громкость на этом клиенте в процентах. Ноль отключает звук."
+mermaids_config_audio_leech_call: "Звук - Призыв"
+mermaids_config_audio_leech_call_desc: "Призыв подкрепления. Громкость на этом клиенте в процентах. Ноль отключает звук."
+mermaids_config_audio_net_cast: "Звук - Бросок сети"
+mermaids_config_audio_net_cast_desc: "Бросок утяжелённой сети. Громкость на этом клиенте в процентах. Ноль отключает звук."
+mermaids_config_audio_net_catch: "Звук - Захлопывание сети"
+mermaids_config_audio_net_catch_desc: "Захлопывание сети вокруг цели. Громкость на этом клиенте в процентах. Ноль отключает звук."
+mermaids_config_audio_sailor_snatch: "Звук - Захват с корабля"
+mermaids_config_audio_sailor_snatch_desc: "Рывок через борт за моряком. Громкость на этом клиенте в процентах. Ноль отключает звук."
+mermaids_config_audio_ship_rocking: "Звук - Раскачивание"
+mermaids_config_audio_ship_rocking_desc: "Усилие сирены и скрип корпуса при раскачивании. Громкость на этом клиенте в процентах. Ноль отключает звук."
+mermaids_config_audio_shore_humming: "Звук - Напевание у берега"
+mermaids_config_audio_shore_humming_desc: "Тихое напевание в засаде на мелководье. Громкость на этом клиенте в процентах. Ноль отключает звук."
+mermaids_config_audio_siren_song: "Звук - Пение"
+mermaids_config_audio_siren_song_desc: "Манящая песня на берегу и у борта. Громкость на этом клиенте в процентах. Ноль отключает звук."
+mermaids_config_audio_swimmer_grab: "Звук - Захват пловца"
+mermaids_config_audio_swimmer_grab_desc: "Захват пловца и погружение под воду. Громкость на этом клиенте в процентах. Ноль отключает звук."
+mermaids_config_audio_tail_strike: "Звук - Удар хвостом"
+mermaids_config_audio_tail_strike_desc: "Взмах хвоста под водой. Громкость на этом клиенте в процентах. Ноль отключает звук."
+mermaids_config_audio_tidal_kiss: "Звук - Поцелуй"
+mermaids_config_audio_tidal_kiss_desc: "Ядовитый поцелуй под водой. Громкость на этом клиенте в процентах. Ноль отключает звук."
+mermaids_config_audio_underwater_kiss: "Звук - Подводная обработка"
+mermaids_config_audio_underwater_kiss_desc: "Отключите для воспроизведения исходных вариантов."
+
+# Encounter
+mermaids_config_encounter_biomes: "Встреча - Биомы"
+mermaids_config_encounter_biomes_desc: "Отметьте биомы появления. Снимите все отметки для отключения. Во всех биомах рядом должна быть суша."
+mermaids_config_encounter_chancepercent: "Встреча - Шанс, %"
+mermaids_config_encounter_chancepercent_desc: "Вероятность появления за одну попытку каждые 30 секунд."
+mermaids_config_encounter_faction: "Встреча - Фракция"
+mermaids_config_encounter_faction_desc: "Фракция определяет отношение других существ. Пиявки нейтральны к Undead. Сирена продолжает охоту на игроков."
+mermaids_config_encounter_shoreambush: "Встреча - Засада на мелководье"
+mermaids_config_encounter_shoreambush_desc: "Петь на мелководье, когда игрок подходит к берегу."
+mermaids_config_encounter_swimspeed: "Встреча - Скорость плавания"
+mermaids_config_encounter_swimspeed_desc: "Скорость плавания в метрах в секунду."
+
+# Flank
+mermaids_config_flank_duration: "Обход - Длительность, с"
+mermaids_config_flank_duration_desc: "Максимальная длительность преследования в секундах."
+mermaids_config_flank_enabled: "Обход - Включить"
+mermaids_config_flank_enabled_desc: "После удара обойти игрока и попытаться схватить его со спины."
+
+# General
+mermaids_config_general_lock_configuration: "Блокировка настроек"
+mermaids_config_general_lock_configuration_desc: "Изменять защищённые параметры смогут только сервер и администраторы."
+
+# Grab
+mermaids_config_grab_cooldown: "Захват - Перезарядка, с"
+mermaids_config_grab_cooldown_desc: "Задержка после освобождения в секундах."
+mermaids_config_grab_enabled: "Захват - Включить"
+mermaids_config_grab_enabled_desc: "Утащить пловца под воду. Требуется для поцелуя."
+mermaids_config_grab_interruptshriek: "Захват - Крик при срыве"
+mermaids_config_grab_interruptshriek_desc: "Издать крик, если захват прерван до поцелуя."
+mermaids_config_grab_resistanceseconds: "Захват - Время сопротивления, с"
+mermaids_config_grab_resistanceseconds_desc: "Удерживайте прыжок или двигайтесь от сирены, чтобы вырваться. Предел 2,15 с."
+mermaids_config_grab_shoregrab: "Захват - С берега"
+mermaids_config_grab_shoregrab_desc: "Утащить игрока с берега в воду."
+
+# Kiss
+mermaids_config_kiss_drainresource: "Поцелуй - Расход ресурса"
+mermaids_config_kiss_drainresource_desc: "При поцелуе расходуется воздух или выносливость."
+mermaids_config_kiss_enabled: "Поцелуй - Включить"
+mermaids_config_kiss_enabled_desc: "Один раз поцеловать жертву под водой."
+mermaids_config_kiss_lockyaw: "Поцелуй - Разворот жертвы"
+mermaids_config_kiss_lockyaw_desc: "Повернуть персонажа к сирене, сохраняя управление камерой."
+mermaids_config_kiss_oxygenpercent: "Поцелуй - Потеря воздуха, %"
+mermaids_config_kiss_oxygenpercent_desc: "Доля максимального запаса воздуха, теряемая при поцелуе с совместимым модом на ныряние."
+mermaids_config_kiss_poison: "Поцелуй - Урон ядом"
+mermaids_config_kiss_poison_desc: "Урон ядом за один поцелуй."
+mermaids_config_kiss_stamina: "Поцелуй - Потеря выносливости"
+mermaids_config_kiss_stamina_desc: "Расход выносливости без совместимого мода на ныряние."
+
+# Logging
+mermaids_config_logging_enabled: "Включить"
+mermaids_config_logging_enabled_desc: "Отключает или включает все сообщения Mermaids на этом клиенте."
+mermaids_config_logging_encounter_diagnostics: "Диагностика боя и камеры"
+mermaids_config_logging_encounter_diagnostics_desc: "На уровне Info записывает атаки, парирование, скорость притяжения, уровень воды у камеры и туман. Отключите после теста."
+mermaids_config_logging_log_level: "Уровень журнала"
+mermaids_config_logging_log_level_desc: "Записывать события выбранного уровня и более важные. Учитываются фильтры BepInEx."
+
+# Net
+mermaids_config_net_enabled: "Сеть - Включить"
+mermaids_config_net_enabled_desc: "Бросать сеть в остановившихся или убегающих на мелководье игроков. Бросок можно парировать. Сеть разрушается от рубящего и колющего урона, топора, кирки или молнии."
+
+# Rock
+mermaids_config_rock_breakgrip: "Раскачивание - Срыв с опоры"
+mermaids_config_rock_breakgrip_desc: "Срывать моряков с опор при сильном крене."
+mermaids_config_rock_cooldown: "Раскачивание - Перезарядка, с"
+mermaids_config_rock_cooldown_desc: "Время между попытками раскачать корабль в секундах."
+mermaids_config_rock_damagepercycle: "Раскачивание - Урон за цикл"
+mermaids_config_rock_damagepercycle_desc: "Дробящий урон корпусу за один из трёх полных циклов раскачивания."
+mermaids_config_rock_enabled: "Раскачивание - Включить"
+mermaids_config_rock_enabled_desc: "Раскачивать корабль с экипажем на близком расстоянии."
+mermaids_config_rock_rolldegrees: "Раскачивание - Угол крена"
+mermaids_config_rock_rolldegrees_desc: "Целевой угол крена в градусах. При приближении к пределу раскачивание замедляется."
+mermaids_config_rock_slidespeed: "Раскачивание - Скорость скольжения"
+mermaids_config_rock_slidespeed_desc: "Максимальная скорость скольжения стоящих пассажиров при сильном крене."
+
+# Snatch
+mermaids_config_snatch_cooldown: "Рывок с борта - Перезарядка, с"
+mermaids_config_snatch_cooldown_desc: "Время между попытками захвата с корабля в секундах."
+mermaids_config_snatch_edgedistance: "Рывок с борта - Отступ от борта, м"
+mermaids_config_snatch_edgedistance_desc: "Максимальное расстояние от края борта внутрь корабля в метрах."
+mermaids_config_snatch_enabled: "Рывок с борта - Включить"
+mermaids_config_snatch_enabled_desc: "Схватить у борта моряка, который ни за что не держится."
+mermaids_config_snatch_pullspeed: "Рывок с борта - Скорость притяжения"
+mermaids_config_snatch_pullspeed_desc: "Максимальная горизонтальная скорость рывка в метрах в секунду."
+
+# Song
+mermaids_config_song_atrail: "Пение - У борта"
+mermaids_config_song_atrail_desc: "Дотянуться до борта и петь экипажу вблизи."
+mermaids_config_song_brake: "Пение - Торможение"
+mermaids_config_song_brake_desc: "Максимальное замедление рядом с сиреной и во время удержания за борт."
+mermaids_config_song_cooldown: "Пение - Перезарядка, с"
+mermaids_config_song_cooldown_desc: "Время между песнями в секундах."
+mermaids_config_song_driftspeed: "Пение - Скорость сноса"
+mermaids_config_song_driftspeed_desc: "Целевая скорость бокового сноса или дрейфа с места в метрах в секунду."
+mermaids_config_song_enabled: "Пение - Включить"
+mermaids_config_song_enabled_desc: "Включает четырёхсекундное притягивание песней на берегу и у борта. Требуется и для притягивания кораблей."
+mermaids_config_song_pullspeed: "Пение - Скорость притяжения"
+mermaids_config_song_pullspeed_desc: "Максимальная горизонтальная скорость притяжения в метрах в секунду."
+mermaids_config_song_radius: "Пение - Радиус, м"
+mermaids_config_song_radius_desc: "Дальность слышимости в метрах."
+mermaids_config_song_shipattraction: "Пение - Притяжение лодок"
+mermaids_config_song_shipattraction_desc: "Притягивать лодки пением и замедлять их у борта."
+
+# Tail
+mermaids_config_tail_cooldown: "Хвост - Перезарядка, с"
+mermaids_config_tail_cooldown_desc: "Время между взмахами хвоста в секундах."
+mermaids_config_tail_damage: "Хвост - Урон"
+mermaids_config_tail_damage_desc: "Дробящий урон до учёта брони."
+mermaids_config_tail_enabled: "Хвост - Включить"
+mermaids_config_tail_enabled_desc: "Бить хвостом по пловцам поблизости."
+mermaids_config_tail_push: "Хвост - Отталкивание"
+mermaids_config_tail_push_desc: "Сила отталкивания пловца при ударе хвостом. При 0 — только урон."
+mermaids_config_tail_radius: "Хвост - Радиус, м"
+mermaids_config_tail_radius_desc: "Дальность удара в метрах. Свыше 1,85 м возможны попадания без видимого касания."
+
+# Wail
+mermaids_config_wail_cooldown: "Призыв - Перезарядка, с"
+mermaids_config_wail_cooldown_desc: "Время между призывами в секундах."
+mermaids_config_wail_enabled: "Призыв - Включить"
+mermaids_config_wail_enabled_desc: "Призывать указанных существ на помощь в бою."
+mermaids_config_wail_healthpercent: "Призыв - Порог здоровья, %"
+mermaids_config_wail_healthpercent_desc: "Разрешить экстренный призыв, когда процент здоровья не превышает этот порог."
+mermaids_config_wail_maxcreatures: "Призыв - Общий предел"
+mermaids_config_wail_maxcreatures_desc: "Общий предел за один призыв с учётом диких существ."
+mermaids_config_wail_offensivecall: "Призыв - В бою"
+mermaids_config_wail_offensivecall_desc: "Призывать помощников против пловцов даже при полном здоровье."
+mermaids_config_wail_prefabs: "Призыв - Существа и количество"
+mermaids_config_wail_prefabs_desc: "Префаб:количество (1–12), например Leech:3, Serpent:1. Пустое поле отключает призыв."
+mermaids_config_wail_radius: "Призыв - Радиус, м"
+mermaids_config_wail_radius_desc: "Радиус поиска существ в метрах."
+mermaids_config_wail_spawnifmissing: "Призыв - Создавать недостающих существ"
+mermaids_config_wail_spawnifmissing_desc: "Создавать существ в воде поодаль, только если таких нет рядом."
+
+# Creature
+mermaids_siren: "Сирена"
+
+# Items
+mermaids_trophysirentail: "Хвост сирены"
+mermaids_trophysirentail_desc: "Трофей для размещения на стойке."
+mermaids_trophysirentail_lore: "Говорят, от песен сирены моряки теряли рассудок. Они клялись, что видят под волнами огни родного дома, и бросались за борт."
+mermaids_sirennecklace: "Ожерелье сирены"
+mermaids_sirennecklace_desc: "Бирюзовая подвеска на нити золотых бусин."
+
+# Status effects
+mermaids_drying_name: "Быстрое высыхание"
+mermaids_drying: "Удваивает базовую скорость высыхания."
+mermaids_secondwind: "Второе дыхание"
+mermaids_secondwind_desc: "Второе дыхание восстанавливает 35 выносливости в состоянии «Мокрый»."
+
+# Connection errors
+mermaids_requires_ccs: "Для Mermaids на этом сервере нужен ConditionalConfigSync. Установите или включите его и перезапустите Valheim."

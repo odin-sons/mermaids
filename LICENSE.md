@@ -6,8 +6,6 @@ Mermaids is free software. You can redistribute it and/or modify it under the te
 
 Mermaids is distributed without any warranty, including the implied warranties of merchantability and fitness for a particular purpose.
 
-The ConditionalConfigSync adapter retains its separate license in src/third-party/ConditionalConfigSync/LICENSE.txt.
-
 ```text
                     GNU GENERAL PUBLIC LICENSE
                        Version 3, 29 June 2007

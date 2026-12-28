@@ -4,13 +4,14 @@ schemaVersion = "0.0.1"
 [package]
 namespace = "Odin_Sons"
 name = "Mermaids"
-versionNumber = "1.0.0"
+versionNumber = "1.1.0"
 description = "Adds the Siren to Valheim. She lures players with song, rocks ships, casts nets and drags swimmers underwater. Configure spawn biomes, attacks, summons and audio. Supports solo and multiplayer."
 websiteUrl = "https://github.com/odin-sons/mermaids"
 containsNsfwContent = false
 
 [package.dependencies]
 denikson-BepInExPack_Valheim = "5.4.2333"
+ValheimModding-YamlDotNet = "16.3.1"
 
 [build]
 icon = "./package/icon.png"
@@ -24,10 +25,6 @@ target = "plugins/Mermaids.dll"
 [[build.copy]]
 source = "./LICENSE.md"
 target = "LICENSE.md"
-
-[[build.copy]]
-source = "./src/third-party/ConditionalConfigSync/LICENSE.txt"
-target = "CCS-LICENSE.txt"
 
 [[build.copy]]
 source = "./CHANGELOG.md"

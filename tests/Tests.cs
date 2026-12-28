@@ -154,6 +154,16 @@ class Tests
                 }
             }
         }
+        Check(Rules.CanRock(2000, 8), "longship mass and beam");
+        Check(!Rules.CanRock(2001, 4), "heavy narrow ship");
+        Check(!Rules.CanRock(500, 8.01f), "light wide ship");
+        Check(!Rules.CanRock(0, 4) && !Rules.CanRock(500, float.NaN), "invalid hull");
+        Check(Rules.ReachableGrip(0) && Rules.ReachableGrip(1.15f), "grip limits");
+        Check(!Rules.ReachableGrip(1.16f) && !Rules.ReachableGrip(-.01f), "high or submerged rail");
+        Check(!Rules.ReachableGrip(float.NaN), "invalid water height");
+        Check(Rules.OnOuterRail(0) && Rules.OnOuterRail(.1f), "rounded outer lip");
+        Check(!Rules.OnOuterRail(.11f) && !Rules.OnOuterRail(1.66f), "recessed deck");
+        Check(!Rules.OnOuterRail(float.NaN), "invalid rail offset");
         Check(
             Rules.RockCycle(0) == 0
                 && Rules.RockCycle(1.99f) == 0
@@ -593,11 +603,6 @@ class Tests
                 && Rules.ResistanceTime(1.4f) == 1.4f,
             "legacy escape window"
         );
-        Check(Rules.TimedGuard(0, 1.5f) && Rules.TimedGuard(.249f, 2), "timed guard");
-        Check(
-            !Rules.TimedGuard(.25f, 2) && !Rules.TimedGuard(-1, 2) && !Rules.TimedGuard(.1f, 1),
-            "no passive parry"
-        );
         Check(
             Rules.TailImpact == 740 && Rules.SnatchContact == 600 && Rules.StunDuration == 1600,
             "telegraphs"
@@ -643,8 +648,13 @@ class Tests
             );
         }
         Check(
-            !Rules.TailContact(3.4f, 3.4f, 1, 0) && !Rules.TailContact(1.86f, 6, 1, 0),
-            "legacy radius capped"
+            Rules.TailContact(3.4f, 3.4f, 1, 0) && Rules.TailContact(6, 6, 1, 0),
+            "custom tail radius extends beyond the animation"
+        );
+        Check(
+            !Rules.TailContact(1.86f, Rules.DefaultTailRadius, 1, 0)
+                && !Rules.TailContact(3.41f, 3.4f, 1, 0),
+            "tail misses beyond the configured radius"
         );
         Check(!Rules.TailContact(1.4f, 1.3f, 1, 0), "shorter custom radius respected");
         Check(
@@ -766,6 +776,7 @@ class Tests
 
     static void Main(string[] args)
     {
+        TranslationTests.Run(Check);
         var actions =
             "Swim Dive Death Song Rock Tail Wail Wait Snatch RailSong Stunned Stranded Net Haul Swipe Evade".Split(
                 ' '
@@ -790,14 +801,48 @@ class Tests
             !Rules.Fresh(101, 0, 100) && !Rules.Fresh(10, 10, 100),
             "reject future or duplicate effects"
         );
-        var handshake = new PeerVersion();
+        Check(PeerVersion.DependencyNotice("local.required16", "1.0.0") == "local.required16 ≥ 1.0.0",
+            "show additional ServerSync minimum");
+        Check(PeerVersion.DependencyNotice("optional", "0.0.0") == null, "skip zero minimum");
+        Check(PeerVersion.DependencyNotice("<b>spoof</b>", "1.0") == null, "reject rich text");
+        Check(PeerVersion.DependencyNotice("bad", "one") == null, "ignore invalid version");
+        Check(PeerVersion.DependencyNotice(new string('a', 81), "1.0") == null, "limit identifier length");
+        foreach (var provider in Enum.GetValues<SyncProvider>())
+        {
+            foreach (var other in Enum.GetValues<SyncProvider>())
+            {
+                var peer = new PeerVersion(server: true);
+                peer.Receive(PeerVersion.Hello("1.1.0", other));
+                Check(peer.Matches("1.1.0") && !peer.Matches("1.0.0"), "independent version check");
+                var client = new PeerVersion(server: false);
+                client.Receive(PeerVersion.Hello("1.1.0", provider));
+                bool allowed = provider == SyncProvider.ServerSync || provider == other;
+                Check(peer.AcceptsProvider(provider) == allowed, $"server {provider} vs {other}");
+                Check(client.AcceptsProvider(other) == allowed, $"client {other} vs {provider}");
+                Check(client.NeedsCcs("1.1.0", other) == !allowed, "CCS notice only for incompatible clients");
+                Check(!client.NeedsCcs("1.0.0", other), "preserve real version errors");
+                Check(!peer.NeedsCcs("1.1.0", provider), "server never queues client notice");
+                Check(!peer.Receive(PeerVersion.Hello("1.1.0", provider)) && peer.RemoteProvider == other,
+                    "duplicate cannot replace provider");
+            }
+        }
+        foreach (var hello in new[] { null, "1.1.0", "1.1.0|", "1.1.0|0", "1.1.0|Local", "1.1.0|Local|ServerSync" })
+        {
+            var peer = new PeerVersion(server: true);
+            peer.Receive(hello);
+            Check(!Enum.GetValues<SyncProvider>().Any(peer.AcceptsProvider), "invalid provider rejected");
+            var client = new PeerVersion(server: false);
+            client.Receive(hello);
+            Check(!client.NeedsCcs("1.1.0", SyncProvider.ServerSync), "no CCS notice for unknown provider");
+        }
+        var handshake = new PeerVersion(server: false);
         Check(!handshake.Matches("1.0.0"), "client missing handshake");
         Check(handshake.Receive("1.0.0") && handshake.Matches("1.0.0"), "client version accepted");
         Check(
             !handshake.Receive("1.0.1") && handshake.Matches("1.0.0"),
             "duplicate cannot replace version"
         );
-        Check(!new PeerVersion().Matches("1.0.0"), "new connections start unverified");
+        Check(!new PeerVersion(server: false).Matches("1.0.0"), "new connections start unverified");
         Check(
             !Rules.ActiveWindow(-1, 500)
                 && Rules.ActiveWindow(0, 500)
@@ -851,12 +896,61 @@ class Tests
         Diving();
         Audio();
         RailApproach();
-        Check(Rules.Habitat(true, 5, 4, true), "open coast");
-        Check(!Rules.Habitat(false, 5, 4, true), "wrong biome");
-        Check(!Rules.Habitat(true, -1, 4, true), "dry");
-        Check(!Rules.Habitat(true, 3.1f, 4, true), "shallows");
-        Check(!Rules.Habitat(true, 5, 2, true), "small pool");
-        Check(!Rules.Habitat(true, 5, 4, false), "no shore");
+        bool Coast(float water, float shore) =>
+            Rules.CoastalHabitat(0, 0, (x, z) => x >= shore ? -.1f : x >= shore - 2 ? .5f : water);
+        Check(Coast(12, 48), "coast at both limits");
+        Check(!Coast(12.01f, 20), "deep ocean next to land");
+        Check(!Coast(4, 49), "submerged shelf without nearby land");
+        Check(!Coast(26, 100), "open ocean");
+        Check(!Coast(1.9f, 12), "shallow coastline");
+        Check(Rules.CoastalHabitat(0, 0, (x, z) => Math.Min(6, Math.Abs(x - 20) * .4f - .1f)), "island");
+        Check(!Rules.CoastalHabitat(0, 0, (x, z) => Math.Max(0, 6 - x * .5f)), "level shelf");
+        Check(!Rules.CoastalHabitat(0, 0, (x, z) => Math.Max(-.000002f, 6 - x * .5f)), "level interpolation");
+        Check(!Rules.CoastalHabitat(0, 0, (x, z) => x >= 20 ? -1 : 6), "cliff");
+        Check(Rules.HasShallows(0, 0, (x, z) => x == 48 ? .8f : 24), "rest at range limit");
+        int probes = 0;
+        Check(Rules.HasShallows(0, 0, (x, z) =>
+        {
+            probes++;
+            return x == 0 && z == 0 ? .4f : 24;
+        }) && probes == 1, "check nearest foothold first");
+        var visited = new System.Collections.Generic.HashSet<(float, float)>();
+        bool ordered = true;
+        float previousDistance = -1;
+        Check(!Rules.HasShallows(0, 0, (x, z) =>
+        {
+            float distance = x * x + z * z;
+            ordered &= distance >= previousDistance && visited.Add((x, z));
+            previousDistance = distance;
+            return 24;
+        }), "no foothold");
+        Check(ordered, "shore grid visits each sample once in distance order");
+        for (int x = -48; x <= 48; x += 2)
+            for (int z = -48; z <= 48; z += 2)
+                if (x * x + z * z <= 48 * 48)
+                    ordered &= visited.Remove((x, z));
+        Check(ordered && visited.Count == 0, "no points beyond original shore grid");
+        Check(!Rules.HasShallows(0, 0, (x, z) => x >= 48 && z >= 2 ? .2f : 24), "outside radius");
+        Check(!Rules.HasShallows(0, 0, (x, z) => .81f), "too deep to rest");
+        Check(!Rules.HasShallows(0, 0, (x, z) => -3), "land alone is not shallow water");
+        Check(Rules.HasShallows(0, 0, (x, z) => x > 12 ? .1f : 24), "vertical shelf");
+        Check(Rules.HasShallows(0, 0, (x, z) => x == 16 && z == 8 ? .2f : x == 8 ? -3 : 24),
+            "shoal behind an obstacle");
+        Check(Rules.BoardingLadder("Ladder", 2, 48 * 48), "boarding ladder at range limit");
+        Check(Rules.BoardingLadder("Hull", 3, 10), "custom boarding ladder");
+        Check(!Rules.BoardingLadder("$lu_box_name", 1.5f, 10), "deck storage is not a boarding ladder");
+        Check(!Rules.BoardingLadder("Ladder", 0, 10), "unusable ladder");
+        Check(!Rules.BoardingLadder("Ladder", 2, 48 * 48 + 1), "ladder beyond range");
+        Check(Rules.BankHeight(-.8f) && Rules.BankHeight(1.25f), "low support");
+        Check(!Rules.BankHeight(1.26f) && !Rules.BankHeight(-.81f), "out of reach");
+        Check(!Rules.CoastalHabitat(0, 0, (x, z) => x*x + z*z < 49 ? 5 : -1), "pond");
+        Check(Rules.HasExit(0, 0, (x, z) => 4), "open water");
+        Check(!Rules.HasExit(0, 0, (x, z) => 2), "no deep endpoint");
+        Check(!Rules.HasExit(0, 0, (x, z) => x*x + z*z < 49 ? 5 : 0), "isolated pit");
+        Check(!Rules.HasExit(0, 0, (x, z) => x*x + z*z < 4 ? 1.99f : 5), "shallow origin");
+        Check(!Rules.HasExit(0, 0, (x, z) => Math.Abs(x) < .8 ? 5 : 0), "narrow ditch");
+        Check(!Rules.HasExit(0, 0, (x, z) => x*x + z*z > 50 && x*x + z*z < 100 ? 1.59f : 5), "shoal");
+        Check(Rules.HasExit(0, 0, (x, z) => z >= 36 ? 3.25f : z < 1 ? 2 : 1.6f), "passage boundaries");
         Check(Rules.Choose(2, true, 0, 0, 0) == ActionId.Dive, "close swimmer");
         Check(Rules.Choose(2, false, 0, 0, 0) == ActionId.Song, "pull from deck");
         Check(Rules.Choose(16, false, 10, 11, 0) == ActionId.Swim, "song cooldown");
@@ -903,7 +997,8 @@ class Tests
             "shore bounds"
         );
         Check(
-            Rules.Roll(-1, 1, 1, 20, 1) == 0 && Rules.Roll(6000, 1, 1, 20, 1) == 0,
+            Rules.RollTorque(-1, 1, 1, 20, 1, .001f, 2) == 0
+                && Rules.RollTorque(6000, 1, 1, 20, 1, .001f, 2) == 0,
             "stop controller"
         );
         Check(
@@ -916,15 +1011,34 @@ class Tests
                 rate = 0,
                 low = 0,
                 high = 0;
+            var peaks = new float[6];
+            float maxTorque = 0;
             for (int t = 0; t < 6000; t += 20)
             {
-                rate += .02f * Rules.Roll(t, angle, rate, 20, side);
+                float torque = Rules.RollTorque(t, angle, rate, 20, side, 1f / 1320, 2);
+                rate += .02f * torque / 1320;
+                maxTorque = Math.Max(maxTorque, Math.Abs(torque));
+                peaks[t / 1000] = Math.Max(peaks[t / 1000], Math.Abs(angle));
                 angle += rate * .02f * 57.29578f;
                 low = Math.Min(angle, low);
                 high = Math.Max(angle, high);
             }
-            Check(low < -15 && high > 15 && high < 25 && low > -25, "bounded alternating roll");
+            Check(maxTorque <= 8000, "limited grip force");
+            Check(peaks[0] < peaks[2] && peaks[2] < peaks[4], "successive roll peaks");
+            Check(low < -14 && high > 14 && high < 23 && low > -23, "bounded alternating roll");
+            Check(
+                Rules.RollTorque(500, 0, 0, 20, side, .001f, 2) * side / 1000
+                    > Rules.RollTorque(500, 0, 0, 20, side, .0005f, 2) * side / 2000,
+                "same beam and grip, heavier hull accelerates less"
+            );
         }
+        Check(
+            Rules.RockSwing(.5f) < Rules.RockSwing(2.5f)
+                && Rules.RockSwing(2.5f) < Rules.RockSwing(4.5f),
+            "pulls build up over three cycles"
+        );
+        Check(Rules.RollTorque(500, 0, 0, 20, 1, 0, 2) == 0, "locked axis");
+        Check(Rules.RollTorque(500, 0, 0, 20, 1, .001f, 0) == 0, "no leverage");
         Check(Rules.Exposed(false, 2) && !Rules.Exposed(false, 2.2f), "arm reach");
         Check(!Rules.Exposed(true, 1), "secured rider");
         Check(

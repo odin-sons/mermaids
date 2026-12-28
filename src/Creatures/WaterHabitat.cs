@@ -6,48 +6,66 @@ namespace Siren
     {
         internal static float Depth(Vector3 p)
         {
-            float h;
-            if (!ZoneSystem.instance.GetGroundHeight(p, out h))
+            if (!ZoneSystem.instance.GetGroundHeight(p, out float h))
                 h = WorldGenerator.instance.GetHeight(p.x, p.z);
             return ZoneSystem.instance.m_waterLevel - h;
         }
 
-        internal static bool Habitat(Vector3 point) => WaterSite(point, false);
+        internal static bool CoastalHabitat(Vector3 point) =>
+            Rules.CoastalHabitat(point.x, point.z, SampleDepth);
 
-        internal static bool WaterSite(Vector3 point, bool shallow)
+        internal static readonly int Obstacles = LayerMask.GetMask(
+            "Default", "static_solid", "Default_small", "piece", "vehicle", "terrain"
+        );
+
+        static readonly System.Collections.Generic.List<Ladder> ladders = new();
+
+        static bool NearbyShip(Vector3 point)
         {
-            var biome = WorldGenerator.instance.GetBiome(point);
-            if (!Settings.Allows(biome))
+            var ships = Ship.Instances;
+            if (ships.Count == 0)
                 return false;
-            bool ocean = biome == Heightmap.Biome.Ocean;
-            if (ocean && shallow)
-                return false;
-            float depth = Depth(point);
-            if (shallow ? !Rules.Shallow(depth) : depth < 3.25f)
-                return false;
-            int open = 0;
-            bool shore = false;
-            for (int i = 0; i < 12; i++)
+            foreach (var item in ships)
             {
-                var ray = Quaternion.Euler(0, i * 30, 0) * Vector3.forward;
-                bool deep = true;
-                for (int r = 4; r <= 60; r += 4)
-                {
-                    Vector3 sample = point + ray * r;
-                    float d = Depth(sample);
-                    if (d <= .12f)
-                    {
-                        if (ocean || Settings.Allows(WorldGenerator.instance.GetBiome(sample)))
-                            shore = true;
-                        break;
-                    }
-                    if (d < 1.05f)
-                        deep = false;
-                    if (r == 36 && deep)
-                        open++;
-                }
+                if (item is not Ship ship || !ship || !ship.isActiveAndEnabled)
+                    continue;
+                ship.GetComponentsInChildren(false, ladders);
+                foreach (var ladder in ladders)
+                    if (ladder && ladder.isActiveAndEnabled && ladder.m_targetPos
+                        && Rules.BoardingLadder(ladder.m_name, ladder.m_useDistance,
+                            Siren.Flat(ladder.transform.position - point).sqrMagnitude))
+                        return true;
             }
-            return (ocean || shore) && open >= 3;
+            return false;
         }
+
+        sealed class Landing
+        {
+            internal Vector3 position;
+            internal float expires;
+            internal bool reachable;
+        }
+
+        static readonly System.Runtime.CompilerServices.ConditionalWeakTable<Player, Landing>
+            landings = new();
+
+        // Both the attacking peer and the victim check forced movement.
+        internal static bool CanPull(Player player)
+        {
+            if (!Siren.Swimmer(player))
+                return true;
+            var point = player.transform.position;
+            var landing = landings.GetOrCreateValue(player);
+            if (Time.time >= landing.expires || (point - landing.position).sqrMagnitude > 4)
+            {
+                landing.position = point;
+                landing.expires = Time.time + .5f;
+                landing.reachable = NearbyShip(point)
+                    || Rules.HasShallows(point.x, point.z, SampleDepth);
+            }
+            return landing.reachable;
+        }
+
+        static float SampleDepth(float x, float z) => Depth(new Vector3(x, 0, z));
     }
 }

@@ -155,7 +155,7 @@ namespace Siren
                     Flat(delta).normalized,
                     z.GetVec3(NetworkState.SweepDir, transform.forward)
                 );
-                float limit = Rules.TailReach(Settings.TailRange.Value);
+                float limit = Settings.TailRange.Value;
                 bool contact =
                     Swimmer(player)
                     && Rules.TailContact(delta.magnitude, limit, alignment, delta.y)
@@ -244,6 +244,20 @@ namespace Siren
             return null;
         }
 
+        internal static bool CanRock(Ship ship)
+        {
+            if (
+                !Settings.Rock.Value
+                || !ship
+                || !ship.m_floatCollider
+                || !ship.TryGetComponent<Rigidbody>(out var hull)
+            )
+                return false;
+            var box = ship.m_floatCollider;
+            float beam = box.transform.TransformVector(Vector3.right * box.size.x).magnitude;
+            return Rules.CanRock(hull.mass, beam);
+        }
+
         Ship RockTarget(ZDO z)
         {
             var obj = ZNetScene.instance.FindInstance(z.GetZDOID(NetworkState.Hull));
@@ -284,7 +298,7 @@ namespace Siren
                 (
                     song
                         ? !AtRail() || age >= Rules.SongDurationMs
-                        : !Settings.Rock.Value || age >= Rules.RockDuration
+                        : !CanRock(ship) || age >= Rules.RockDuration
                 ) || !ship
             )
             {
@@ -341,6 +355,16 @@ namespace Siren
             FollowRail(ship, station, false);
         }
 
+        // Unity stores the principal moments in a rotated body-local frame.
+        static float InverseInertia(Rigidbody hull, Vector3 axis)
+        {
+            var local = Quaternion.Inverse(hull.rotation * hull.inertiaTensorRotation) * axis;
+            var inertia = hull.inertiaTensor;
+            return (inertia.x > 0 ? local.x * local.x / inertia.x : 0)
+                + (inertia.y > 0 ? local.y * local.y / inertia.y : 0)
+                + (inertia.z > 0 ? local.z * local.z / inertia.z : 0);
+        }
+
         // Only the hull owner applies grip drag and roll torque.
         void FixedUpdate()
         {
@@ -374,6 +398,7 @@ namespace Siren
             var ship = RockTarget(z);
             if (
                 !ship
+                || (!rail && !CanRock(ship))
                 || !ship.IsPlayerInBoat(z.GetZDOID(NetworkState.Rider))
                 || Flat(Station(ship, z) - transform.position).magnitude > .88f
             )
@@ -398,8 +423,15 @@ namespace Siren
                 return;
             float rate = Vector3.Dot(hull.angularVelocity, axis);
             float side = z.GetFloat(NetworkState.Bank, 1);
-            float accel = Rules.Roll(age, roll, rate, Settings.RockAngle.Value, side);
-            hull.AddTorque(axis * accel, ForceMode.Acceleration);
+            var grip = ship.transform.TransformPoint(
+                (z.GetVec3(NetworkState.Left, Vector3.zero)
+                    + z.GetVec3(NetworkState.Right, Vector3.zero)) * .5f
+            );
+            float lever = Mathf.Abs(Vector3.Dot(grip - hull.worldCenterOfMass, ship.transform.right));
+            float torque = Rules.RollTorque(
+                age, roll, rate, Settings.RockAngle.Value, side, InverseInertia(hull, axis), lever
+            );
+            hull.AddTorque(axis * torque, ForceMode.Force);
             int cycle = (int)(age / 2000);
             long stamp = z.GetLong(NetworkState.Start) + cycle;
             var data = view.GetZDO();
@@ -421,6 +453,7 @@ namespace Siren
         }
 
         Ship lastShip;
+        bool hasContact;
         Ship approachShip;
         float approachSide;
 
@@ -548,17 +581,16 @@ namespace Siren
                 left = leftContact;
                 right = rightContact;
                 side = lastSide;
-                return true;
+                return hasContact;
             }
-            if (!Rail.Find(ship, transform.position, out left, out right, out side))
-                return false;
+            hasContact = Rail.Find(ship, transform.position, out left, out right, out side);
             lastShip = ship;
             lastPoint = point;
             refresh = Time.time + .35f;
             leftContact = left;
             rightContact = right;
             lastSide = side;
-            return true;
+            return hasContact;
         }
 
         // Follow successive corners outside the float box between rail attacks.
@@ -612,6 +644,9 @@ namespace Siren
                 var ship = Vessel(p);
                 if (!ship || !ship.m_floatCollider)
                     return false;
+                bool canRock = CanRock(ship);
+                if (!canRock && !Settings.Snatch.Value && !AtRail())
+                    return false;
                 float gap = HullDistance(ship, out _);
                 bool row = Rowing(ship) && gap <= 9;
                 if (
@@ -644,7 +679,7 @@ namespace Siren
                         z.Set(NetworkState.Ambush, false);
                     if (State(z) == ActionId.Wait)
                         Begin(z, ActionId.Swim);
-                    bool ready = Settings.Rock.Value && now >= z.GetLong(NetworkState.RockNext);
+                    bool ready = canRock && now >= z.GetLong(NetworkState.RockNext);
                     bool sing =
                         AtRail()
                         && now >= z.GetLong(NetworkState.Song)
@@ -653,6 +688,8 @@ namespace Siren
                             || !z.GetBool(NetworkState.LastRailSong)
                                 && (Secured(p) || z.GetLong(NetworkState.RockNext) > 0)
                         );
+                    if (!canRock && !sing)
+                        return false;
                     if (!ready && !sing && Settings.Flank.Value)
                     {
                         Patrol(ship);
@@ -662,12 +699,12 @@ namespace Siren
                     if (RoundHull(ship))
                         return true;
                     if (!Contact(ship, out var left, out var right, out var side))
+                        return false;
+                    if (ready && !sing && !Rail.WithinReach(ship, left, right))
                     {
-                        var box = ship.m_floatCollider;
-                        var fallback =
-                            box.center + Vector3.right * (approachSide * (box.size.x * .5f + .38f));
-                        FollowRail(ship, box.transform.TransformPoint(fallback), true);
-                        return true;
+                        if (!AtRail() || now < z.GetLong(NetworkState.Song))
+                            return false;
+                        sing = true;
                     }
                     var target = Stand(ship, left, right, side);
                     var toRail = Flat(target - transform.position);

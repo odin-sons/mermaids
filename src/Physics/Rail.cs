@@ -10,6 +10,21 @@ namespace Siren
                 ? -frame.forward * Mathf.Sign(right.x - left.x)
                 : frame.right * side;
 
+        // Check both hands against the local wave before committing to a rock.
+        internal static bool WithinReach(Ship ship, Vector3 left, Vector3 right)
+        {
+            bool Reachable(Vector3 local)
+            {
+                var point = ship.transform.TransformPoint(local);
+                float y = point.y;
+                point.y = ZoneSystem.instance.m_waterLevel;
+                float water = Floating.GetLiquidLevel(point, 1f, LiquidType.Water);
+                // A server can lack a loaded water volume at the hull.
+                return Rules.ReachableGrip(y - (water <= -10000f ? point.y : water));
+            }
+            return Reachable(left) && Reachable(right);
+        }
+
         internal static bool Find(
             Ship ship,
             Vector3 from,
@@ -30,16 +45,20 @@ namespace Siren
             var parts = ship.GetComponentsInChildren<Collider>();
             float width = box.size.x * .5f;
             float mid = local.z * side;
+            var model = VisibleRail.For(ship);
+            float bank = side;
             bool Trace(float z, out Vector3 result)
             {
                 result = default;
                 float high = -1;
+                float closest = float.PositiveInfinity;
                 Vector3 start = center + along * z + outward * (width + 1);
+                float limit = 1 + width * .84f;
                 for (float h = -.35f; h < 2.1f; h += .025f)
                 {
                     var ray = new Ray(start + frame.up * h, -outward);
-                    float best = 1 + width * .84f;
-                    bool found = false;
+                    float best = limit;
+                    Vector3 candidate = default;
                     foreach (var c in parts)
                     {
                         if (
@@ -50,12 +69,18 @@ namespace Siren
                         )
                             continue;
                         best = hit.distance;
-                        result = hit.point;
-                        high = h;
-                        found = true;
+                        candidate = hit.point;
                     }
-                    if (!found && high > 0)
-                        break;
+                    // A deck or cabin behind the hull is not a handhold. Keep scanning
+                    // across gaps so a raised gunwale cannot be mistaken for empty air.
+                    if (best >= limit)
+                        continue;
+                    closest = Mathf.Min(closest, best);
+                    if (Rules.OnOuterRail(best - closest))
+                    {
+                        high = h;
+                        result = candidate;
+                    }
                 }
                 if (high < 0)
                     return false;
@@ -75,8 +100,8 @@ namespace Siren
                         min = hit.distance;
                         ok = true;
                     }
-                result = frame.InverseTransformPoint(result);
-                return ok;
+                return ok && model.Locate(frame.InverseTransformPoint(result), bank, out result)
+                    && model.Clear(frame, result, bank);
             }
             bool Pair(float center, out Vector3 a, out Vector3 b)
             {
@@ -87,12 +112,19 @@ namespace Siren
                     && (a - b).sqrMagnitude < .21f;
             }
             float extent = Rules.RailLimit(box.size.z);
-            if (Pair(Mathf.Clamp(mid, -extent, extent), out left, out right))
+            mid = Mathf.Clamp(mid, -extent, extent);
+            if (Pair(mid, out left, out right))
                 return true;
-            for (float d = extent - .32f; d > .1f; d -= .32f)
-                if (Mathf.Abs(mid) > d && Pair(Mathf.Sign(mid) * d, out left, out right))
+            // Look on both sides of a blocked grip without moving the Siren across the ship.
+            for (int step = 1; step <= 3; step++)
+            {
+                float offset = step * .32f;
+                if (mid - offset >= -extent && Pair(mid - offset, out left, out right))
                     return true;
-            return Pair(0, out left, out right);
+                if (mid + offset <= extent && Pair(mid + offset, out left, out right))
+                    return true;
+            }
+            return false;
         }
     }
 }

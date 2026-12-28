@@ -1,0 +1,181 @@
+# Categories
+mermaids_category_general: "Általános"
+mermaids_category_logging: "1 - Naplózás"
+mermaids_category_siren: "Szirén"
+
+# Audio
+mermaids_config_audio_interrupted_kiss: "Hang - Félbeszakított csók"
+mermaids_config_audio_interrupted_kiss_desc: "Sikoly, ha a fogás a csók előtt megszakad. Helyi hangerő (%). A 0 elnémítja."
+mermaids_config_audio_leech_call: "Hang - Piócák hívása"
+mermaids_config_audio_leech_call_desc: "Erősítés hívása. Helyi hangerő (%). A 0 elnémítja."
+mermaids_config_audio_net_cast: "Hang - Hálóvetés"
+mermaids_config_audio_net_cast_desc: "A nehezékes háló elhagyja a szirén kezét. Helyi hangerő (%). A 0 elnémítja."
+mermaids_config_audio_net_catch: "Hang - Hálóba ejtés"
+mermaids_config_audio_net_catch_desc: "A háló a célpont köré szorul. Helyi hangerő (%). A 0 elnémítja."
+mermaids_config_audio_sailor_snatch: "Hang - Matróz lerántása"
+mermaids_config_audio_sailor_snatch_desc: "A szirén átnyúl a korláton, és vízbe ránt egy matrózt. Helyi hangerő (%). A 0 elnémítja."
+mermaids_config_audio_ship_rocking: "Hang - Hajó ringatása"
+mermaids_config_audio_ship_rocking_desc: "Erőlködés és a fa recsegése. Helyi hangerő (%). A 0 elnémítja."
+mermaids_config_audio_shore_humming: "Hang - Parti dúdolás"
+mermaids_config_audio_shore_humming_desc: "Halk dúdolás a sekély vízben várakozva. Helyi hangerő (%). A 0 elnémítja."
+mermaids_config_audio_siren_song: "Hang - A szirén éneke"
+mermaids_config_audio_siren_song_desc: "Csábító ének a parton és a korlátnál. Helyi hangerő (%). A 0 elnémítja."
+mermaids_config_audio_swimmer_grab: "Hang - Úszó megragadása"
+mermaids_config_audio_swimmer_grab_desc: "A szirén a víz alá húz egy úszót. Helyi hangerő (%). A 0 elnémítja."
+mermaids_config_audio_tail_strike: "Hang - Farokcsapás"
+mermaids_config_audio_tail_strike_desc: "Víz alatti faroksuhintás. Helyi hangerő (%). A 0 elnémítja."
+mermaids_config_audio_tidal_kiss: "Hang - Az ár csókja"
+mermaids_config_audio_tidal_kiss_desc: "Mérgező csók a víz alatt. Helyi hangerő (%). A 0 elnémítja."
+mermaids_config_audio_underwater_kiss: "Hang - Víz alatti csók"
+mermaids_config_audio_underwater_kiss_desc: "Víz alatti hangkeverés. Kikapcsolva az öt eredeti csókhang váltakozik."
+
+# Encounter
+mermaids_config_encounter_biomes: "Találkozás - Életközösségek"
+mermaids_config_encounter_biomes_desc: "Természetes előfordulási területek. Üresen nincs megjelenés. Minden biomban szárazföldnek kell lennie a közelben."
+mermaids_config_encounter_chancepercent: "Találkozás - Esély (%)"
+mermaids_config_encounter_chancepercent_desc: "Megjelenési esély megfelelő vízben 30 másodpercenként."
+mermaids_config_encounter_faction: "Találkozás - Frakció"
+mermaids_config_encounter_faction_desc: "A többi lényhez fűződő viszonyt szabályozza. A szirén továbbra is játékosokra vadászik. Más frakciók ellenségessé tehetik a piócákat."
+mermaids_config_encounter_shoreambush: "Találkozás - Parti les"
+mermaids_config_encounter_shoreambush_desc: "Üldözés előtt a sekély vízben vár és énekel."
+mermaids_config_encounter_swimspeed: "Találkozás - Úszási sebesség"
+mermaids_config_encounter_swimspeed_desc: "Úszási sebesség m/s-ban."
+
+# Flank
+mermaids_config_flank_duration: "Bekerítés - Időtartam"
+mermaids_config_flank_duration_desc: "Az üldözés maximális ideje másodpercben."
+mermaids_config_flank_enabled: "Bekerítés - Engedélyezés"
+mermaids_config_flank_enabled_desc: "Találat után megkerüli a játékost, és hátulról próbálja elkapni."
+
+# General
+mermaids_config_general_lock_configuration: "Beállítások zárolása"
+mermaids_config_general_lock_configuration_desc: "A zárolt beállításokat csak a szerver és rendszergazdái módosíthatják."
+
+# Grab
+mermaids_config_grab_cooldown: "Megragadás - Újratöltési idő"
+mermaids_config_grab_cooldown_desc: "Várakozás az elengedés után (mp)."
+mermaids_config_grab_enabled: "Megragadás - Engedélyezés"
+mermaids_config_grab_enabled_desc: "Víz alá húzza az úszót. A csókhoz szükséges."
+mermaids_config_grab_interruptshriek: "Megragadás - Sikoly megszakításkor"
+mermaids_config_grab_interruptshriek_desc: "A szirén felsikolt, ha a fogás a csók előtt megszakad."
+mermaids_config_grab_resistanceseconds: "Megragadás - Ellenállás ideje"
+mermaids_config_grab_resistanceseconds_desc: "A szabaduláshoz szükséges folyamatos küzdelem. A 2,15 mp feletti régi értékek 60 %-ra csökkennek, legfeljebb 2,15 mp-re."
+mermaids_config_grab_shoregrab: "Megragadás - Parti fogás"
+mermaids_config_grab_shoregrab_desc: "A partra vetődött szirén megragad egy közeli játékost, és a víz felé húzza."
+
+# Kiss
+mermaids_config_kiss_drainresource: "Csók - Erőforrás elvonása"
+mermaids_config_kiss_drainresource_desc: "Érintéskor oxigént vagy állóképességet von el."
+mermaids_config_kiss_enabled: "Csók - Engedélyezés"
+mermaids_config_kiss_enabled_desc: "Egyszer megcsókolja a víz alá húzott áldozatot."
+mermaids_config_kiss_lockyaw: "Csók - Irány rögzítése"
+mermaids_config_kiss_lockyaw_desc: "Az áldozat testét a szirén felé fordítja. A kamera szabadon mozog."
+mermaids_config_kiss_oxygenpercent: "Csók - Oxigén (%)"
+mermaids_config_kiss_oxygenpercent_desc: "Támogatott búvármod esetén érintéskor elvesztett levegő a teljes készlet százalékában."
+mermaids_config_kiss_poison: "Csók - Méreg"
+mermaids_config_kiss_poison_desc: "Méregsebzés csókonként."
+mermaids_config_kiss_stamina: "Csók - Állóképesség"
+mermaids_config_kiss_stamina_desc: "Támogatott oxigénrendszer hiányában elvesztett állóképesség."
+
+# Logging
+mermaids_config_logging_enabled: "Engedélyezés"
+mermaids_config_logging_enabled_desc: "A Mermaids üzeneteinek naplózása ezen a kliensen."
+mermaids_config_logging_encounter_diagnostics: "Találkozás diagnosztikája"
+mermaids_config_logging_encounter_diagnostics_desc: "Képességek időzítése, hárítások, húzási sebesség, vízszint a kameránál és köd naplózása Info szinten. Teszt után kapcsold ki."
+mermaids_config_logging_log_level: "Naplózási szint"
+mermaids_config_logging_log_level_desc: "Ez a szint és a magasabbak. A BepInEx figyelőinek szűrői továbbra is érvényesek."
+
+# Net
+mermaids_config_net_enabled: "Háló - Engedélyezés"
+mermaids_config_net_enabled_desc: "Hárítható hálót vet a sekély vízben álló vagy menekülő célpontokra. Vágás, szúrás, favágás, csákány vagy villám szétszakítja."
+
+# Rock
+mermaids_config_rock_breakgrip: "Ringatás - Fogás megtörése"
+mermaids_config_rock_breakgrip_desc: "Erős dőléskor lerántja a kormányost a kormányról, és gyengíti a legénység kapaszkodását."
+mermaids_config_rock_cooldown: "Ringatás - Újratöltési idő"
+mermaids_config_rock_cooldown_desc: "A próbálkozások közti idő (mp)."
+mermaids_config_rock_damagepercycle: "Ringatás - Sebzés ciklusonként"
+mermaids_config_rock_damagepercycle_desc: "Zúzósebzés a hajótesten egy teljes lökés és húzás alatt. Három ciklus."
+mermaids_config_rock_enabled: "Ringatás - Engedélyezés"
+mermaids_config_rock_enabled_desc: "Közelről lökdösi és húzza a legénységgel utazó hajót."
+mermaids_config_rock_rolldegrees: "Ringatás - Dőlésszög (°)"
+mermaids_config_rock_rolldegrees_desc: "Kívánt dőlésszög. A határ közelében lassít."
+mermaids_config_rock_slidespeed: "Ringatás - Csúszási sebesség"
+mermaids_config_rock_slidespeed_desc: "Az álló utasok legnagyobb lecsúszási sebessége erős dőléskor."
+
+# Snatch
+mermaids_config_snatch_cooldown: "Lerántás - Újratöltési idő"
+mermaids_config_snatch_cooldown_desc: "A próbálkozások közti idő (mp)."
+mermaids_config_snatch_edgedistance: "Lerántás - Távolság a peremtől"
+mermaids_config_snatch_edgedistance_desc: "Legnagyobb távolság a hajó szélétől befelé (m)."
+mermaids_config_snatch_enabled: "Lerántás - Engedélyezés"
+mermaids_config_snatch_enabled_desc: "Megpróbálja elkapni a korlát közelében álló, nem kapaszkodó matrózt."
+mermaids_config_snatch_pullspeed: "Lerántás - Húzási sebesség"
+mermaids_config_snatch_pullspeed_desc: "Legnagyobb vízszintes húzási sebesség (m/s)."
+
+# Song
+mermaids_config_song_atrail: "Ének - A korlátnál"
+mermaids_config_song_atrail_desc: "A korlátba kapaszkodva közelről énekel a legénységnek."
+mermaids_config_song_brake: "Ének - Fékezés"
+mermaids_config_song_brake_desc: "Legnagyobb lassulás az éneklő szirén közelében és a korlátba kapaszkodáskor."
+mermaids_config_song_cooldown: "Ének - Újratöltési idő"
+mermaids_config_song_cooldown_desc: "A dalok közti idő (mp)."
+mermaids_config_song_driftspeed: "Ének - Sodródás"
+mermaids_config_song_driftspeed_desc: "Kívánt sodródási sebesség oldalirányban vagy álló helyzetben (m/s)."
+mermaids_config_song_enabled: "Ének - Engedélyezés"
+mermaids_config_song_enabled_desc: "Négy másodpercig csábít a parton és a korlátnál. A hajók odavonzásához szükséges."
+mermaids_config_song_pullspeed: "Ének - Húzási sebesség"
+mermaids_config_song_pullspeed_desc: "Legnagyobb vízszintes húzási sebesség (m/s)."
+mermaids_config_song_radius: "Ének - Sugár"
+mermaids_config_song_radius_desc: "Hallótávolság méterben."
+mermaids_config_song_shipattraction: "Ének - Hajók vonzása"
+mermaids_config_song_shipattraction_desc: "A partról énekelve odavonzza a hajókat, a korlátba kapaszkodva lassítja őket. A vitorlákat nem érinti."
+
+# Tail
+mermaids_config_tail_cooldown: "Farokcsapás - Újratöltési idő"
+mermaids_config_tail_cooldown_desc: "A csapások közti idő (mp)."
+mermaids_config_tail_damage: "Farokcsapás - Sebzés"
+mermaids_config_tail_damage_desc: "Zúzósebzés a páncél hatása előtt."
+mermaids_config_tail_enabled: "Farokcsapás - Engedélyezés"
+mermaids_config_tail_enabled_desc: "Farkával megüti a közeli úszókat."
+mermaids_config_tail_push: "Farokcsapás - Hátralökés"
+mermaids_config_tail_push_desc: "Az úszók hátralökésének ereje. 0 esetén csak sebez."
+mermaids_config_tail_radius: "Farokcsapás - Sugár"
+mermaids_config_tail_radius_desc: "Hatótáv méterben. 1,85 m felett látható érintés nélkül is találhat."
+
+# Wail
+mermaids_config_wail_cooldown: "Kiáltás - Újratöltési idő"
+mermaids_config_wail_cooldown_desc: "A hívások közti idő (mp)."
+mermaids_config_wail_enabled: "Kiáltás - Engedélyezés"
+mermaids_config_wail_enabled_desc: "Harcba hívja a kiválasztott lényeket."
+mermaids_config_wail_healthpercent: "Kiáltás - Életerő (%)"
+mermaids_config_wail_healthpercent_desc: "Ennyi vagy ennél kevesebb életerőnél segítséget hívhat."
+mermaids_config_wail_maxcreatures: "Kiáltás - Lények korlátja"
+mermaids_config_wail_maxcreatures_desc: "Lények száma hívásonként a vadakkal együtt."
+mermaids_config_wail_offensivecall: "Kiáltás - Támadó hívás"
+mermaids_config_wail_offensivecall_desc: "Teljes életerőnél is segítséget hív az úszók ellen."
+mermaids_config_wail_prefabs: "Kiáltás - Lények"
+mermaids_config_wail_prefabs_desc: "Prefab:mennyiség (1–12), pl. Leech:3, Serpent:1. Üresen nincs hívás."
+mermaids_config_wail_radius: "Kiáltás - Sugár"
+mermaids_config_wail_radius_desc: "A lények keresési sugara (m)."
+mermaids_config_wail_spawnifmissing: "Kiáltás - Hiányzó lények létrehozása"
+mermaids_config_wail_spawnifmissing_desc: "Csak akkor jelennek meg távolabb a vízben, ha nincs a közelben hasonló lény."
+
+# Creature
+mermaids_siren: "Szirén"
+
+# Items
+mermaids_trophysirentail: "Szirénfarok"
+mermaids_trophysirentail_desc: "Tárgytartón kiállítható sziréntrófea."
+mermaids_trophysirentail_lore: "Azt mondják, a szirén éneke megőrjítette a hajósokat. A tengerbe vetették magukat, és esküdtek rá, hogy a hullámok alatt otthonuk fényeit látták."
+mermaids_sirennecklace: "A szirén nyaklánca"
+mermaids_sirennecklace_desc: "Türkiz medál aranygyöngyökből fűzött láncon."
+
+# Status effects
+mermaids_drying_name: "Gyors száradás"
+mermaids_drying: "Megduplázza a száradás alapsebességét."
+mermaids_secondwind: "Új erő"
+mermaids_secondwind_desc: "Az Új erő vizesen 35 állóképességpontot ad vissza."
+
+# Connection errors
+mermaids_requires_ccs: "Ezen a szerveren a Mermaids használatához ConditionalConfigSync szükséges. Telepítsd vagy engedélyezd, majd indítsd újra a Valheimet."
