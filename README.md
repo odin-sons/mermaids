@@ -85,20 +85,17 @@ Valheim uses one Spanish translation for Spain and Latin America.
 
 [Send a correction, share a review or add a language](https://github.com/odin-sons/mermaids/issues/new?template=translation.yml) or message **fogrew** directly. You can write in your own language and paste the text or a screenshot. No YAML editing is required.
 
-<details>
-<summary>Customize translations for a local installation</summary>
+#### Custom translations
 
-The keys and comments in the generated `.cfg` stay in English.
+Create `BepInEx/config/Mermaids.<Language>.yml` to change a few lines or replace an entire translation. The keys and comments in the generated `.cfg` stay in English.
 
-To add a language, copy the [English template](https://github.com/odin-sons/mermaids/blob/main/src/translations/English.yml) to `BepInEx/config/Mermaids.Romanian.yml`, replacing `Romanian` with the language name used by Valheim. Keep the keys unchanged, translate the values and restart the game. Each player can use a different file.
+For a full translation or a new language, copy the [English template](https://github.com/odin-sons/mermaids/blob/main/src/translations/English.yml) to `BepInEx/config/Mermaids.Romanian.yml`, replacing `Romanian` with the language name used by Valheim. Keep the keys unchanged, translate the values and restart the game. Each player can use a different file.
 
-For a partial override, include just the lines you want to change. Missing keys use the bundled translation for your language and then English. For example, this single line in `Mermaids.English.yml` renames the creature.
+For a partial override, include just the lines you want to change and restart the game. Missing keys use the bundled translation for your language and then English. For example, this single line in `Mermaids.English.yml` renames the creature.
 
 ```yaml
 mermaids_siren: "Sea Siren"
 ```
-
-</details>
 
 ### Configuration
 
