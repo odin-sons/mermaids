@@ -22,7 +22,10 @@ namespace Siren
 
         static bool NearbyShip(Vector3 point)
         {
-            foreach (var item in Ship.Instances)
+            var ships = Ship.Instances;
+            if (ships.Count == 0)
+                return false;
+            foreach (var item in ships)
             {
                 if (item is not Ship ship || !ship || !ship.isActiveAndEnabled)
                     continue;

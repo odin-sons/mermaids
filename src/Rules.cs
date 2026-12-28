@@ -568,27 +568,38 @@ namespace Siren
             && HasExit(x, z, depth)
             && HasShallows(x, z, depth, requireShore: true);
 
+        // Keep the same circular grid for every query, checking the closest footholds first.
+        static readonly (int x, int z)[] ShoreSamples = BuildShoreSamples();
+
+        static (int x, int z)[] BuildShoreSamples()
+        {
+            const int step = 2;
+            var samples = new System.Collections.Generic.List<(int x, int z)>();
+            for (int x = -ShoreRadius; x <= ShoreRadius; x += step)
+                for (int z = -ShoreRadius; z <= ShoreRadius; z += step)
+                    if (x * x + z * z <= ShoreRadius * ShoreRadius)
+                        samples.Add((x, z));
+            samples.Sort((a, b) => (a.x * a.x + a.z * a.z).CompareTo(b.x * b.x + b.z * b.z));
+            return samples.ToArray();
+        }
+
         // A bend or an obstacle between samples does not rule out a place to rest.
         internal static bool HasShallows(
             float x, float z, Func<float, float, float> depth, bool requireShore = false
         )
         {
             bool shore = !requireShore, shallows = false;
-            const int step = 2;
-            for (int dx = -ShoreRadius; dx <= ShoreRadius; dx += step)
-                for (int dz = -ShoreRadius; dz <= ShoreRadius; dz += step)
-                {
-                    if (dx * dx + dz * dz > ShoreRadius * ShoreRadius)
-                        continue;
-                    float sample = depth(x + dx, z + dz);
-                    // Level terrain may interpolate a few micrometres above the waterline.
-                    if (Math.Abs(sample) < .0001f)
-                        sample = 0;
-                    shore |= sample < 0;
-                    shallows |= sample >= 0 && sample <= WadingDepth;
-                    if (shore && shallows)
-                        return true;
-                }
+            foreach (var offset in ShoreSamples)
+            {
+                float sample = depth(x + offset.x, z + offset.z);
+                // Level terrain may interpolate a few micrometres above the waterline.
+                if (Math.Abs(sample) < .0001f)
+                    sample = 0;
+                shore |= sample < 0;
+                shallows |= sample >= 0 && sample <= WadingDepth;
+                if (shore && shallows)
+                    return true;
+            }
             return false;
         }
 
