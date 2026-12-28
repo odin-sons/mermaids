@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mermaids · Multiplayer performance · 1.1.0</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--base:#b8c5ff;--old:#ffbe72;--new:#56e0c3;--dim:#b1c6d6;--border:#29485b}
+body{margin:auto;max-width:1220px;padding:24px clamp(14px,4vw,48px) 80px;background:#071723;color:#f5fbff;font:16px/1.5 system-ui;font-variant-numeric:tabular-nums}
+a{color:var(--new)}h1,h2,h3,p{margin:0 0 .55em}h1{font-size:clamp(28px,4.6vw,52px);line-height:1.13;letter-spacing:-.04em}
+h2{font-size:25px;margin-top:1.4em}h3{font-size:17px}
+p,small,aside,legend{color:var(--dim)}small{font-size:13px}
+header{margin:20px 0 24px}header b{font-size:13px;letter-spacing:.14em;color:var(--new)}
+nav,.legend,.controls{display:flex;gap:8px 18px;flex-wrap:wrap;align-items:center}
+nav{font-size:14px;padding:12px 0;border-block:1px solid var(--border)}
+fieldset{min-width:0;padding:0;border:0;margin:0 0 10px;display:flex;gap:6px;flex-wrap:wrap}
+legend{font-size:13px;margin:6px 0}
+label{cursor:pointer;position:relative}input{opacity:0;position:absolute;width:1px}
+label span{display:inline-block;background:#10293b;padding:7px 12px;border:1px solid var(--border);border-radius:8px;font-size:15px}
+input:checked+span{background:var(--new);border-color:var(--new);font-weight:650;color:#072029}
+input:focus-visible+span{outline:2px solid white;outline-offset:3px}
+fieldset:disabled{opacity:.5}fieldset:disabled label{cursor:default}
+.legend{margin:14px 0}.legend b{font-size:14px}.c0{color:var(--base)}.c1{color:var(--old)}.c2{color:var(--new)}
+#plots{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:14px}
+article{border:1px solid var(--border);border-radius:14px;background:#0d2232;padding:18px}
+article p{font-size:14px;min-height:44px}
+.bar{display:grid;grid-template-columns:76px 1fr 94px;align-items:center;gap:8px;font-size:14px;margin:6px 0}
+.bar i{display:block;width:100%;height:10px;border-radius:4px;background:currentColor}
+.bar span:last-child{text-align:right;font-weight:650}
+.scroll{overflow:auto}table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:14px}
+td,th{padding:9px 10px;text-align:right;border-bottom:1px solid var(--border)}th:first-child,td:first-child{text-align:left}
+th{color:var(--dim)}tbody tr:hover{background:#10293b}
+aside{white-space:pre-wrap;overflow-wrap:anywhere;border-left:3px solid var(--new);padding-left:16px}
+summary{cursor:pointer;padding:12px 0;color:var(--new)}
+#note{min-height:48px}section{scroll-margin:20px}
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:16px}figure{margin:16px 0}figure img{width:100%;border-radius:8px}
+</style>
+<header><b>MERMAIDS &nbsp; / &nbsp; VALHEIM</b>
+<h1>One server, one crew member</h1>
+<p>Control without Mermaids · 1.0.0 · 1.1.0 candidate. Same PC, dedicated server and graphical client. One measured session per build. No crossplay or ownership transfer.</p>
+<nav><a href="#scenes">Scenarios</a><a href="#connection">Connection &amp; sync</a><a href="#collision">Collision callbacks</a><a href="#gc">Garbage collection</a><a href="#network">RPC traffic</a><a href="#followup">Grip check</a><a href="#method">Method</a></nav></header>
+<section><h2>Four shared scenes · 50 seconds</h2>
+<p>Starting area, 20 boars, swimming and the Karve at rest. Each frame has equal weight in the pooled percentiles. CPU uses total process time across the same windows. GC counts exclude loading.</p>
+<div id="pooled" class="scroll"></div></section>
+<section id="boars" hidden><h2>Server CPU with 20 boars</h2>
+<p>Each window lasts 16 s. The same 20 boars stay loaded between windows. The pooled figure divides total process CPU time by total elapsed time. The two 14 s idle checks bracket the test. The change is measured in percentage points relative to their combined CPU usage.</p>
+<div id="windows" class="scroll"></div>
+<p>Windows in one session share the same world and process. They reveal variation within a session. They are not independent launches. The four-scene comparison above uses only the first window for consistency with the original capture.</p>
+<div id="previous" class="scroll"></div></section>
+<section id="scenes"><h2>Gameplay scenarios</h2>
+<div class="controls"><fieldset id="metrics"><legend>Metric</legend></fieldset>
+<fieldset id="stats"><legend>Frame statistic</legend></fieldset></div>
+<p id="note" aria-live="polite"></p>
+<div id="plots"></div>
+<small>Each chart has its own scale. A dash means the scenario is unavailable. CPU is process time divided by wall time, so 100% means one logical core. Rate and total metrics use the whole window.</small></section>
+<section id="connection"><h2>From Join to local player</h2>
+<p>The client timer begins at Join and ends when the local player exists. World loading is included. PeerInfo is timed inside that window and includes other game work. The server column times its own PeerInfo call. These intervals overlap. Server CPU and peak working set during join use external samples inside the client window, excluding server startup.</p>
+<div id="connections" class="scroll"></div>
+<h3 style="margin-top:24px">First settings transfer · 1.1.0</h3>
+<p>1.0.0 runs without the optional CCS plugin. 1.1.0 uses built-in ServerSync. The server and client start with different values to verify application of the snapshot.</p>
+<div id="sync" class="scroll"></div>
+<p id="syncNote"></p>
+<small>Times span real calls during one connection. Server send to client arrival uses the shared system clock and includes queues and polling. It is not a network ping. All other timings use local monotonic clocks. Do not sum overlapping stages.</small></section>
+<section id="collision"><h2>Character.OnCollisionStay</h2>
+<p>While a character touches a surface, Unity reports ongoing contacts. Mermaids filters the local player’s contact with a Siren so she cannot serve as ground. All characters contribute to the total. The guard column covers only the Mermaids check on sampled local contacts.</p>
+<div id="contacts" class="scroll"></div>
+<small>The inclusive window runs from the first measurement prefix to the last postfix, including the original method when allowed and other patches between them. Once every 30 local contacts the probe also replays the guard 32 times outside this timer. Replays use the same live collision. They are a warm microbenchmark and are not added to the total. Filtered samples count replays that would reject a contact, once per batch. A nearby Siren does not guarantee direct contact. No contacts means no timing.</small></section>
+<section id="gc"><h2>Managed memory and collection</h2>
+<p>Collection counts use GC.CollectionCount(0) once. Unity may report the same collection across generations. Heap change is the difference between two GC.GetTotalMemory snapshots, not total allocation. The longest marked frame includes all work in the frame that saw a collection.</p>
+<div id="memory" class="scroll"></div></section>
+<section id="network"><h2>Incoming RPC traffic</h2>
+<p>Server receives client messages. Client receives server messages. Bytes include the RPC package, not the transport envelope. HandlePackage includes downstream work and Harmony handlers between the two markers. It covers game traffic from every source.</p>
+<div id="traffic" class="scroll"></div></section>
+<section id="followup"><h2>Direct contact and Karve grip</h2>
+<aside>@FOLLOWUP@</aside><div class="gallery">@IMAGES@</div></section>
+<section id="method"><h2>Method and limits</h2>
+<aside>@NOTES@</aside>
+<details><summary>Window lengths, state coverage and DLL hashes</summary>
+<div id="samples" class="scroll"></div>
+<aside id="hashes"></aside></details></section>
+<script>
+const runs=@DATA@;
+const previous=@PREVIOUS@;
+const by=id=>document.getElementById(id);
+const names=['Control','1.0.0','1.1.0'];
+const scenes={
+ idle:['Starting area','The player stands still near the spawn point. No Sirens or test creatures are present.'],
+ crowd:['20 boars','Twenty boars stand near the player. AI is disabled on these boars to emphasize physics and ongoing contacts.'],
+ contact:['Siren on land','One manually placed Siren near the player on land. This exercises the collision guard with a Siren loaded.'],
+ crowd2:['20 boars · second window','The same boars stay in place for another 16 s after the first window.'],
+ crowd3:['20 boars · third window','A final 16 s window with the same animals. No creatures are added.'],
+ rest:['After the boars','All test boars have been removed. The player remains in the same starting area for 14 s.'],
+ swim:['Open ocean','The player swims in deep water without a ship or Siren. This is the water control.'],
+ boat:['Karve at rest','One player sits on a Karve with no attacking Siren. This is the ship control.'],
+ rock:['Karve under attack','Two scripted rocking cycles. @GRIP@ See the separate grip check below.'],
+ song:['Lure song','A Siren starts a directed song about 5 m away. A ship ladder is nearby. The setup repeats every 1.5 s.'],
+ net:['Caught in a net','The Siren starts with the net already connected. Measures towing and escape checks, excluding projectile flight.'],
+ dive:['Underwater grab','A Siren starts a dive 2 m from the player with a ship in reach. The probe resets positions every 1.5 s.'],
+ group:['10 loaded Sirens','Stress test with ten manually placed Sirens. The probe periodically resets their positions and state. No natural population limit is implied.']
+};
+const f=(x,n=2)=>Number.isFinite(x)?x.toFixed(n):'—';
+function el(tag,parent,text,cls){
+ const node=document.createElement(tag);if(cls)node.className=cls;
+ if(text!==undefined)node.textContent=text;parent.append(node);return node;
+}
+function table(id,headers,rows){
+ const t=el('table',by(id)),head=t.createTHead().insertRow();
+ headers.forEach(x=>el('th',head,x).scope='col');
+ const body=t.createTBody();
+ for(const cells of rows){
+  const row=body.insertRow();
+  cells.forEach((v,i)=>{const c=el(i?'td':'th',row,v);if(!i)c.scope='row';if(names.includes(v))c.className='c'+names.indexOf(v);});
+ }
+}
+function select(id,options){
+ const group=by(id);
+ options.forEach(([key,title],i)=>{
+  const lab=el('label',group),input=el('input',lab);
+  input.type='radio';input.name=id;input.value=key;input.checked=i===0;el('span',lab,title);
+ });
+ group.onchange=draw;
+}
+const metrics=[
+ ['frames','Frame time','ms','Client wall time between frames. Lower is faster. Median describes a typical frame. P95 and P99 show the slow tail.'],
+ ['server','Server CPU','%','CPU consumed by the dedicated server across all its threads.'],
+ ['client','Client CPU','%','CPU consumed by the graphical client across all its threads.'],
+ ['tick','Server loop','ms','Wall time between server Update samples, including waiting for the next update. This is not CPU execution time.'],
+ ['memory','Server RAM','MiB','Median resident working set sampled by the host operating system roughly every 250 ms.'],
+ ['collisions','Contacts','ms/s','Client time inside all measured OnCollisionStay calls per second of gameplay.'],
+ ['gc','Client GC','events','Number of client collections during the window. Compare counts within the same scene.'],
+ ['servergc','Server GC','events','Number of dedicated server collections during the window.'],
+ ['net','Server inbound','KiB/s','Inbound RPC package volume at the dedicated server. Includes the rest of the game.']
+];
+function stat(times,mode){
+ const a=[...times].sort((a,b)=>a-b);
+ return mode==='avg'?a.reduce((s,v)=>s+v,0)/a.length:a[Math.ceil(a.length*Number(mode)/100)-1];
+}
+function cpu(...rows){
+ const sum=field=>rows.reduce((n,r)=>n+r[field],0);
+ return 100*sum('cpu')/sum('seconds');
+}
+if(runs.every(r=>r.host.crowd2 && r.host.crowd3 && r.host.rest)){
+ by('boars').hidden=false;
+ table('windows',['Build','Idle %','First %','Second %','Third %','Rest %','Pooled %','Change pp'],
+  runs.map(({host:h},i)=>{
+   const pooled=cpu(h.crowd,h.crowd2,h.crowd3);
+   return [names[i],...[h.idle,h.crowd,h.crowd2,h.crowd3,h.rest].map(row=>f(cpu(row))),
+    f(pooled),f(pooled-cpu(h.idle,h.rest))];
+  }));
+ if(previous.length)table('previous',['First window','Original %','Repeat %','Change pp'],
+  runs.map(({host:h},i)=>[names[i],f(previous[i]),f(cpu(h.crowd)),f(cpu(h.crowd)-previous[i])]));
+}
+table('pooled',['Build','Frames','Median ms','P95 ms','P99 ms','Host CPU %','Client GC','Host GC','Host RPC ms/s'],
+ runs.map((r,i)=>{
+  const codes=['idle','crowd','swim','boat'];
+  const times=codes.flatMap(key=>r.client[key].frames);
+  const sum=(role,field)=>codes.reduce((acc,key)=>acc+r[role][key][field],0);
+  const seconds=sum('host','seconds');
+  return [names[i],times.length,...['50','95','99'].map(mode=>f(stat(times,mode))),
+   f(sum('host','cpu')*100/seconds),sum('client','gc'),sum('host','gc'),f(sum('host','rpcUs')/1000/seconds)];
+ }));
+function draw(){
+ const key=by('metrics').querySelector(':checked').value;
+ const mode=by('stats').querySelector(':checked').value;
+ by('stats').disabled=!['frames','tick'].includes(key);
+ const [,,unit,explain]=metrics.find(m=>m[0]===key);
+ by('note').textContent=explain;
+ by('plots').replaceChildren();
+ for(const [code,[label,desc]] of Object.entries(scenes)){
+  if(!runs.some(r=>r.client[code]))continue;
+  const item=el('article',by('plots'));el('h3',item,label);el('p',item,desc);
+  const x=runs.map(run=>{
+   const c=run.client[code],s=run.host[code];if(!c||!s)return null;
+   switch(key){
+    case 'frames':return stat(c.frames,mode);
+    case 'tick':return stat(s.frames,mode);
+    case 'client':return 100*c.cpu/c.seconds;
+    case 'server':return 100*s.cpu/s.seconds;
+    case 'memory':return s.memory;
+    case 'collisions':return c.contactUs/1000/c.seconds;
+    case 'gc':return c.gc;
+    case 'servergc':return s.gc;
+    case 'net':return s.bytes/1024/s.seconds;
+   }
+  });
+  const peak=Math.max(...x.filter(Number.isFinite))||1;
+  x.forEach((v,i)=>{
+   const bar=el('div',item,undefined,'bar c'+i);el('span',bar,names[i]);
+   el('i',bar).style.width=(100*v/peak)+'%';
+   el('span',bar,!Number.isFinite(v)?'—':f(v,unit==='events'?0:2)+' '+unit);
+  });
+ }
+}
+select('metrics',metrics);select('stats',[['50','Median'],['avg','Mean'],['95','P95'],['99','P99']]);draw();
+
+function first(events,key){
+ return events[key]?.[0]??{value:[]};
+}
+table('connections',['Build','Join s','Client PeerInfo ms','Host PeerInfo ms','Client RPC ms','Received KiB','Client GC','Host CPU %','Host peak MiB'],
+ runs.map((r,i)=>[names[i],f(r.client.join.seconds),f(first(r.clientEvents,'RPC_PeerInfo').value[0]/1000),
+ f(first(r.hostEvents,'RPC_PeerInfo').value[0]/1000),f(r.client.join.rpcUs/1000),f(r.client.join.bytes/1024),r.client.join.gc,f(r.joinServerCpu),f(r.joinServerPeak,1)]));
+const {clientEvents:ce,hostEvents:he}=runs[2];
+const pack=first(he,'serialize'),arrival=first(ce,'config-arrive'),apply=first(ce,'Receive');
+table('sync',['Stage','Time ms','Scope'],[
+ ['Serialize',f(pack.value[0]/1000,3),f(pack.value[1],0)+' B of settings'],
+ ['Queue RPC',f(first(he,'queued').value[0]/1000,3),'Server ZRpc.Invoke'],
+ ['Send to receipt',f((arrival.utc-first(he,'send').utc)/10000),f(arrival.value[0],0)+' B at the receiving RPC'],
+ ['Receipt to applied',f((apply.at-arrival.at)*1000),'Includes waiting for game initialization'],
+ ['Process snapshot',f(apply.value[0]/1000,3),'ClientSession.Receive including decoding and application']
+]);
+by('syncNote').textContent='The first snapshot is shown. A dash indicates missing instrumentation.';
+const contacts=[],memory=[],traffic=[],samples=[];
+for(const [code,[scene]] of Object.entries({join:['Join'],...scenes})){
+ runs.forEach((r,i)=>{
+  const c=r.client[code],s=r.host[code];
+  if(!c)return;
+  const key=[scene,names[i]];
+  if(s){
+   contacts.push([...key,c.contacts,c.localContacts,f(c.contactUs/c.contacts,3),f(c.contactUs/1000/c.seconds,3),
+    f(c.guardUs*1000/c.guardCount,1),c.guardCount?c.suppressed+' / '+c.guardCount/32:'—',s.contacts,f(s.contactUs/s.contacts,3)]);
+   const inbound=row=>[f(row.packets/row.seconds,1),f(row.bytes/1024/row.seconds),f(row.rpcUs/1000/row.seconds,3)];
+   traffic.push([...key,...inbound(c),...inbound(s)]);
+  }
+  const gc=row=>row?[row.gc,f(row.heap),row.marked,row.marked?f(row.longest):'—']:['—','—','—','—'];
+  memory.push([...key,...gc(c),...gc(s)]);
+  samples.push([...key,f(c.seconds),c.count,f(100*c.focus/c.count,1),
+   ['join','idle','crowd','crowd2','crowd3','rest'].includes(code)?'—':f(100*c.active/c.count,1),f(s?.seconds),s?.count??'—']);
+ });
+}
+table('contacts',['Scenario','Build','Calls','Local','µs/call','ms/s','Guard ns','Filtered samples','Host calls','Host µs/call'],contacts);
+const gcTitles=role=>['GC','Δ MiB','Marked','Max ms'].map(x=>role+' '+x);
+table('memory',['Scenario','Build',...gcTitles('Client'),...gcTitles('Host')],memory);
+const inboundTitles=role=>['RPC/s','KiB/s','Handler ms/s'].map(x=>role+' '+x);
+table('traffic',['Scenario','Build',...inboundTitles('Client'),...inboundTitles('Host')],traffic);
+table('samples',['Scenario','Build','Client s','Frames','Focus %','State %','Host s','Host frames'],samples);
+by('hashes').textContent=runs.slice(1).map((r,i)=>names[i+1]+' SHA-256 · '+r.sha).join('\n');
+</script></html>

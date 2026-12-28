@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>@TITLE@</title>
+<style>
+body{max-width:1060px;margin:auto;padding:3vw;background:#0b1c28;color:#ecf6f7;font:16px/1.5 system-ui}
+h1{font-size:clamp(22px,4vw,36px);margin:8px 0}small,p,aside{color:#b4cbd7}
+input[type=search]{font:inherit;background:#153748;color:inherit;padding:5px;border:1px solid #61899a;border-radius:4px}
+label{display:inline-block;margin:8px 16px 8px 0}div{overflow:auto}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;white-space:nowrap}
+td,th{text-align:right;border-bottom:1px solid #284353;padding:8px}th:first-child{text-align:left}
+tbody tr:hover{background:#163646}i{display:block;height:7px;background:#ffc36f;margin:3px 0}
+i+i{background:#59daca}td:last-child{width:25%;min-width:120px}
+aside{white-space:pre-wrap;overflow-wrap:anywhere;margin:20px 0;border-left:3px solid #59daca;padding-left:16px}
+fieldset{min-width:0;max-width:100%;display:inline-flex;gap:4px;flex-wrap:wrap;border:0;padding:0;margin-right:24px}
+fieldset label{cursor:pointer;margin:0}fieldset input{position:absolute;opacity:0}
+fieldset span{display:inline-block;border:1px solid #61899a;padding:6px 12px;border-radius:6px}
+fieldset input:checked+span{background:#59daca;color:#0b1c28;font-weight:700}
+fieldset input:focus-visible+span{outline:2px solid white;outline-offset:3px}
+th small{display:block;white-space:normal;min-width:190px;font-weight:400;line-height:1.35}
+</style>
+<small>MERMAIDS &nbsp; / &nbsp; PERFORMANCE</small><h1>@TITLE@</h1>
+<fieldset id="stat"><legend>Statistic</legend>
+<label><input name="stat" type="radio" value="50" checked><span>Median</span></label>
+<label><input name="stat" type="radio" value="avg"><span>Mean</span></label>
+<label><input name="stat" type="radio" value="95"><span>P95</span></label>
+<label><input name="stat" type="radio" value="99"><span>P99</span></label>
+</fieldset>
+<label>Filter <input id="filter" type="search" placeholder="Scenario name"></label>
+<p id="info"></p>
+<div><table><thead><tr><th>Scenario</th><th>Calls / batch</th><th>Batches</th><th>Before µs</th><th>After µs</th><th>Δ ns / call</th><th>Change</th><th>Bytes / call<br>before → after</th><th><span style="color:#ffc36f">Before</span> / <span style="color:#59daca">After</span></th></tr></thead>
+<tbody id="rows"></tbody></table></div>
+<p>Bars scale independently per row. Lower is faster. Percentiles use nearest ranks of batch means. When fewer than 100 batches are sampled, P99 equals the maximum. Check the sample count and absolute difference before interpreting a percentage.</p>
+<h2>Method and limits</h2><aside>@NOTES@</aside>
+<script>
+const [a,b]=@DATA@;
+const byId=id=>document.getElementById(id);
+function value(row){
+  const times=[...row.times].sort((x,y)=>x-y), stat=byId('stat').querySelector(':checked').value;
+  return stat==='avg'?times.reduce((x,y)=>x+y,0)/times.length:times[Math.ceil(times.length*Number(stat)/100)-1];
+}
+function draw(){
+  const rows=byId('rows');
+  rows.replaceChildren();
+  for(const [name,first] of Object.entries(a)){
+    if(!name.toLowerCase().includes(byId('filter').value.toLowerCase()))continue;
+    const second=b[name], x=value(first),y=value(second),row=rows.insertRow();
+    const head=document.createElement('th');head.scope='row';head.textContent=name;row.append(head);
+    const description=document.createElement('small');
+    description.textContent=first.description;head.append(description);
+    if(first.times.length<100 && byId('stat').querySelector(':checked').value==='99'){
+      const note=document.createElement('small');
+      note.textContent='P99 is the slowest batch here.';head.append(note);
+    }
+    for(const text of [first.batch,first.times.length,x.toFixed(4),y.toFixed(4),((y-x)*1000).toFixed(2),x?((y/x-1)*100).toFixed(2)+'%':'—',first.allocated===null?'Unavailable':first.allocated+' → '+second.allocated])
+      row.insertCell().textContent=text;
+    const chart=row.insertCell();
+    for(const n of [x,y]){
+      const bar=document.createElement('i');bar.style.width=100*n/(Math.max(x,y)||1)+'%';chart.append(bar);
+    }
+  }
+  byId('info').textContent=rows.rows.length+' scenarios shown · time per call in microseconds';
+}
+byId('stat').onchange=draw;byId('filter').oninput=draw;draw();
+</script></html>

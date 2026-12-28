@@ -1,0 +1,19 @@
+{
+  "LocalBody": "Look up the swimmer’s Rigidbody and store its ID. Unchanged control.",
+  "Shallows4": "Search for a shallow shelf starting 4 m east of the swimmer.",
+  "Shallows16": "Search for a shallow shelf starting 16 m east of the swimmer.",
+  "Shallows32": "Search for a shallow shelf starting 32 m east of the swimmer.",
+  "Shallows99": "Scan the entire 48 m radius with no place to stand.",
+  "OtherWarm1": "Process 1 diving Siren targeting someone else. Keep the swimmer cache between calls.",
+  "OtherCold1": "Process 1 diving Siren targeting someone else. Clear the swimmer cache before each call.",
+  "OtherWarm5": "Process 5 diving Sirens targeting someone else. Keep the swimmer cache between calls.",
+  "OtherCold5": "Process 5 diving Sirens targeting someone else. Clear the swimmer cache before each call.",
+  "OtherWarm20": "Process 20 diving Sirens targeting someone else. Keep the swimmer cache between calls.",
+  "OtherCold20": "Process 20 diving Sirens targeting someone else. Clear the swimmer cache before each call.",
+  "HarborFar0Long": "Repeat the empty harbor check in larger batches to reduce the effect of timer noise.",
+  "HarborFar0": "Check for a ladder with no ships loaded.",
+  "HarborFar1": "Search 1 Karve with no ladder in range.",
+  "HarborNear1": "Check 1 Karve with the first ship’s ladder in range.",
+  "HarborFar20": "Search 20 Karves with no ladder in range.",
+  "HarborNear20": "Check 20 Karves with the first ship’s ladder in range."
+}
