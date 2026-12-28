@@ -908,7 +908,28 @@ class Tests
         Check(!Rules.CoastalHabitat(0, 0, (x, z) => Math.Max(-.000002f, 6 - x * .5f)), "level interpolation");
         Check(!Rules.CoastalHabitat(0, 0, (x, z) => x >= 20 ? -1 : 6), "cliff");
         Check(Rules.HasShallows(0, 0, (x, z) => x == 48 ? .8f : 24), "rest at range limit");
-        Check(!Rules.HasShallows(0, 0, (x, z) => 24), "no foothold");
+        int probes = 0;
+        Check(Rules.HasShallows(0, 0, (x, z) =>
+        {
+            probes++;
+            return x == 0 && z == 0 ? .4f : 24;
+        }) && probes == 1, "check nearest foothold first");
+        var visited = new System.Collections.Generic.HashSet<(float, float)>();
+        bool ordered = true;
+        float previousDistance = -1;
+        Check(!Rules.HasShallows(0, 0, (x, z) =>
+        {
+            float distance = x * x + z * z;
+            ordered &= distance >= previousDistance && visited.Add((x, z));
+            previousDistance = distance;
+            return 24;
+        }), "no foothold");
+        Check(ordered, "shore grid visits each sample once in distance order");
+        for (int x = -48; x <= 48; x += 2)
+            for (int z = -48; z <= 48; z += 2)
+                if (x * x + z * z <= 48 * 48)
+                    ordered &= visited.Remove((x, z));
+        Check(ordered && visited.Count == 0, "no points beyond original shore grid");
         Check(!Rules.HasShallows(0, 0, (x, z) => x >= 48 && z >= 2 ? .2f : 24), "outside radius");
         Check(!Rules.HasShallows(0, 0, (x, z) => .81f), "too deep to rest");
         Check(!Rules.HasShallows(0, 0, (x, z) => -3), "land alone is not shallow water");

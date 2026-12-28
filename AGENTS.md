@@ -22,6 +22,8 @@ Keep shared rules here and shared procedures in `.agents/skills/`. Claude Code s
 
 Follow [mermaids-review](.agents/skills/mermaids-review/SKILL.md) before handing off a code change and again across the full release delta before release. Read the procedure directly if skill discovery is unavailable. Use existing results for the same revision and environment where valid. Run checks relevant to the change. Questions, planning and status updates do not trigger this workflow.
 
+At task completion, check performance on the affected paths against the starting revision. Before each release, compare the full candidate with the previous published version, including dedicated server and client scenarios. Follow the [performance comparison procedure](tests/performance/README.md) and link the interactive HTML report with the existing task or release evidence. For changes with no runtime impact, record why measurements do not apply.
+
 ## Verification and delivery
 
 - For code changes, run `dotnet run --project tests/Tests.csproj` and the relevant [build and verification steps](CONTRIBUTING.md#build-the-plugin). Use [mermaids-playtest](.agents/skills/mermaids-playtest/SKILL.md) for runtime, multiplayer and profile checks.
