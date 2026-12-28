@@ -58,7 +58,7 @@ internal static class SettingsProbe
     }
 
     static void Switch(object sync, ConfigEntry<bool> song, byte[] ss, byte[] ccs,
-        Action reset, Func<bool> locked)
+        Action reset, Func<bool> locked, byte[] update)
     {
         var type = sync.GetType();
         var radius = (ConfigEntry<float>)song.ConfigFile["Siren", "Song - Radius"];
@@ -97,6 +97,10 @@ internal static class SettingsProbe
                 song.ConfigFile.Reload();
                 if (song.Value || !Locked())
                     throw new Exception("Reload changed server settings");
+            }, update: useSS ? update : null, updated: () =>
+            {
+                if (!song.Value || !Locked())
+                    throw new Exception("SS update missed on CCS client");
             });
             reset();
             if (!song.Value || Locked() || radius.Value != 11 || audio.Value != originalAudio - 1)
@@ -105,6 +109,33 @@ internal static class SettingsProbe
             UnityEngine.Debug.Log("Provider switch passed: " + name + " -> solo");
         }
         radius.Value = ccsRadius;
+    }
+
+    static byte[] Compressed(byte[] data)
+    {
+        using var buffer = new System.IO.MemoryStream();
+        using (var stream = new System.IO.Compression.DeflateStream(buffer, System.IO.Compression.CompressionLevel.Optimal, true))
+            stream.Write(data, 0, data.Length);
+        var packet = new ZPackage();
+        packet.Write((byte)4);
+        packet.Write(buffer.ToArray());
+        return packet.GetArray();
+    }
+
+    static void MeasureUpdates(Type type, object sync, byte[] bytes)
+    {
+        var receive = (Action<ZRpc, ZPackage>)AccessTools.Method(type, "RPC_FromServerConfigSync")
+            .CreateDelegate(typeof(Action<ZRpc, ZPackage>), sync);
+        var clock = new System.Diagnostics.Stopwatch();
+        for (int batch = 0; batch <= 5; batch++)
+        {
+            clock.Restart();
+            for (int i = 0; i < 50; i++)
+                receive(null, new ZPackage(bytes));
+            clock.Stop();
+            if (batch > 0)
+                UnityEngine.Debug.Log("timing4 " + (clock.Elapsed.TotalMilliseconds / 50).ToString("F4", System.Globalization.CultureInfo.InvariantCulture));
+        }
     }
 
     // Supply the same exemption metadata that ServerSync sends to an administrator.
@@ -146,6 +177,16 @@ internal static class SettingsProbe
             locking.Value = false;
             unlocked = Snapshot(entries);
             locking.Value = true;
+        }
+        byte[] update = null;
+        if (!ccs)
+        {
+            song.Value = true;
+            var edit = Snapshot(new ConfigEntryBase[] { song }, true).GetArray();
+            song.Value = false;
+            update = VersionProbe.VerifyEdits(sync, song, edit);
+            if (!string.IsNullOrEmpty(sample))
+                System.IO.File.WriteAllBytes(sample + ".delta", update);
         }
         var server = AccessTools.Field(type, "isServer");
         void Reset()
@@ -190,11 +231,15 @@ internal static class SettingsProbe
             ExpectRejection("incomplete", incomplete.GetArray());
             if (!ccs)
             {
+                ExpectRejection("decompressed size", Compressed(new byte[128 * 1024 + 1]));
+                ExpectRejection("oversized", new byte[128 * 1024 + 1]);
+                ExpectRejection("trailing bytes", packet.GetArray().Concat(new byte[] { 0 }).ToArray());
+                ExpectRejection("duplicate", Snapshot(entries.Concat(new[] { song }).ToArray()).GetArray());
                 ExpectRejection("truncated", packet.GetArray().Take(8).ToArray());
                 ExpectRejection("partial", Snapshot(entries, true).GetArray());
             }
             if (ccs && !string.IsNullOrEmpty(sample))
-                Switch(sync, song, System.IO.File.ReadAllBytes(sample), packet.GetArray(), Reset, Locked);
+                Switch(sync, song, System.IO.File.ReadAllBytes(sample), packet.GetArray(), Reset, Locked, System.IO.File.ReadAllBytes(sample + ".delta"));
             var sessions = ccs ? new[] { packet, packet } : new[] { packet, unlocked, administrator, packet };
             foreach (var snapshot in sessions)
             {
@@ -227,11 +272,20 @@ internal static class SettingsProbe
                     VerifyActive();
                 }
                 else
-                    VersionProbe.Join("ServerSync", snapshot.GetArray(), null, () =>
+                    VersionProbe.Join("ServerSync", snapshot == unlocked ? Compressed(snapshot.GetArray()) : snapshot.GetArray(), null, () =>
                     {
                         if (!song.Value)
                             throw new Exception("SS applied settings before PeerInfo");
-                    }, _ => VerifyActive());
+                    }, rpc =>
+                    {
+                        VerifyActive();
+                        if (snapshot == administrator && Environment.GetEnvironmentVariable("MERMAIDS_PROBE_TIMING") == "1")
+                            MeasureUpdates(type, sync, Snapshot(new ConfigEntryBase[] { song }, true).GetArray());
+                    }, update: update, updated: () =>
+                    {
+                        if (!song.Value || Locked() != expectLock)
+                            throw new Exception("SS live update failed");
+                    });
                 Reset();
                 if (!song.Value || Locked())
                     throw new Exception("Solo state not restored");

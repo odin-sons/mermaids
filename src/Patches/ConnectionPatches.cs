@@ -21,6 +21,7 @@ namespace Siren
         }
 
         private static System.Collections.Generic.Queue<ZPackage> pending;
+        private static int pendingBytes;
         private static ServerSync.ConfigSync.ClientSession session;
         private const string Hello = "Odin_Sons.Mermaids.Version";
         private static readonly ConditionalWeakTable<ZRpc, PeerVersion> Versions = new();
@@ -109,8 +110,12 @@ namespace Siren
                     RejectSession();
                 }
             }
-            else if (pending != null && pending.Count < 32)
+            else if (pending != null && pending.Count < 32
+                && package.Size() <= ServerSync.ConfigSync.MaxSettingsBytes - pendingBytes)
+            {
+                pendingBytes += package.Size();
                 pending.Enqueue(new ZPackage(package.GetArray()));
+            }
             else
                 RejectSession();
         }
@@ -126,7 +131,7 @@ namespace Siren
             {
                 if (pending != null)
                 {
-                    session = Settings.Sync.StartServerSyncClient();
+                    session = Settings.Sync.StartServerSyncClient(__0);
                     while (pending.Count > 0)
                         session.Receive(pending.Dequeue());
                     pending = null;
@@ -157,6 +162,7 @@ namespace Siren
         [HarmonyPrefix, HarmonyPatch(typeof(ZNet), "Shutdown")]
         internal static void EndSession()
         {
+            pendingBytes = 0;
             client = null;
             pending = null;
             session?.Dispose();

@@ -32,6 +32,7 @@ internal partial class ConfigSync
         }
 
         private readonly ConfigSync receiver;
+        private readonly ZRpc connection;
         private readonly bool temporary;
         private readonly ConfigFile file;
         private readonly Dictionary<ConfigEntryBase, object> applied = new();
@@ -39,9 +40,10 @@ internal partial class ConfigSync
         internal readonly Action<ConfigEntryBase, bool?> SetReadOnly;
         private bool reverting;
 
-        internal ClientSession(ConfigSync native, string guid, string version, IEnumerable<ConfigEntryBase> settings,
+        internal ClientSession(ZRpc connection, ConfigSync native, string guid, string version, IEnumerable<ConfigEntryBase> settings,
             ConfigEntry<bool> locking, Action<ConfigEntryBase, bool?> setReadOnly)
         {
+            this.connection = connection;
             temporary = native == null;
             receiver = native ?? new ConfigSync(guid, version);
             file = locking.ConfigFile;
@@ -74,7 +76,7 @@ internal partial class ConfigSync
                 applied[entry] = entry.BoxedValue;
         }
 
-        internal bool Complete => receiver.InitialSyncDone && receiver.configValueCache.Count == 0;
+        internal bool Complete => receiver.InitialSyncDone;
 
         private void Changed(object sender, SettingChangedEventArgs args)
         {
@@ -83,7 +85,7 @@ internal partial class ConfigSync
                 return;
             if (isWritableConfig(data))
             {
-                receiver.Broadcast(ZRoutedRpc.Everybody, entry);
+                connection.Invoke(receiver.Name + " ConfigSync", ConfigsToPackage(new[] { entry }));
                 return;
             }
             reverting = true;
@@ -108,8 +110,6 @@ internal partial class ConfigSync
             }
             finally
             {
-                receiver.configValueCache.Clear();
-                receiver.cacheExpirations.Clear();
                 receiver.InitialSyncDone = false;
                 receiver.IsSourceOfTruth = true;
                 session = null;
