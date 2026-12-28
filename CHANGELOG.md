@@ -4,26 +4,31 @@ This changelog is inspired by [Keep a Changelog](https://keepachangelog.com/en/1
 
 ## [1.1.0] - In development
 
-**Manual upgrades** require [ValheimModding-YamlDotNet](https://thunderstore.io/c/valheim/p/ValheimModding/YamlDotNet/). Copy its `plugins` contents into `BepInEx/plugins/` on the server and each client. Mod managers handle this automatically.
-
-Mermaids now supports 24 languages, custom translations and a wider range of tail strikes.
+**Update the server and all clients together.** For manual installs, copy the contents of the [ValheimModding-YamlDotNet](https://thunderstore.io/c/valheim/p/ValheimModding/YamlDotNet/) `plugins` folder into `BepInEx/plugins/` on each machine. Mod managers install this dependency automatically.
 
 ### Added
 
-- 🔌 **Connection details** — Missing CCS notices include additional unmatched ServerSync IDs when available.
-- ✨ **Server settings** Built-in ServerSync syncs gameplay by default. Active ConditionalConfigSync takes priority.
-- ✨ **Connection checks** Clients with CCS can also join ServerSync servers without restarting Valheim.
-- ✨ **22 new translations** In-game text and Configuration Manager now support 24 languages.
-- ✨ **Custom translations** Add or override text in `BepInEx/config/Mermaids.<Language>.yml`.
+- ✨ **Server settings** Clients automatically use the server’s sync method (ServerSync or ConditionalConfigSync) to apply its gameplay settings.
+- ✨ **22 new translations** Gameplay and Configuration Manager now support 24 languages.
+- ✨ **Custom translations** [Override a few lines or an entire translation](https://github.com/odin-sons/mermaids#custom-translations).
+- ✨ **Server guides** [Server setup, prefab IDs and mod guides](https://github.com/odin-sons/mermaids/blob/release/1.1.0/docs/server-guide.md)
 
 ### Changed
 
-- 🌊 **Swamp encounters** — Valheim spawns Sirens near shore with a deep-water exit. Stranded swimmers are safe from forced pulls.
-- 🧜 **Standalone Siren** — Sirens now use their own prefab and keep their existing spawn ID.
-- ⚓ **Ship rocking** — Sirens build up each swing and need a reachable rail on a light, narrow enough hull.
-- 🛡️ **Shield defense** — Block grabs and nets. Valheim and installed mods determine when a block becomes a parry.
-- 🔄 **New dependency** Mermaids now uses the shared `ValheimModding-YamlDotNet` package to load translations.
-- 🔄 **Tail strike range** Hits now use the full configured radius. Keep 1.85 m to match the animation.
+- 🔄 **World spawns** Valheim now manages Siren spawns. New configs default to Swamp only instead of Swamp and Mistlands.
+- 🔄 **Coastal habitat** Sirens spawn in water 2–12 m deep with nearby land, shallows and a clear path to deeper water.
+- 🔄 **Ship rocking** Sirens grip the boat’s edge and rock it harder with each pull. They can’t rock boats over 8 m wide or over 2,000 kg.
+- 🔄 **Swimmer safety** To give swimmers a chance to escape, Sirens won’t pull them in or under beyond 48 m from shallows or a ship ladder.
+- 🔄 **Shore attacks** Sirens can now start singing to lure you in when they reach shore, even if they spawned farther out.
+- 🔄 **Shield defense** A regular block can now stop nets and grabs from boats. Parries respect changes to the timing window from other mods.
+- 🔄 **Standalone Siren** The Siren prefab no longer depends on the Neck prefab. Existing worlds and commands keep the `Siren` ID.
+
+Existing biome settings still work. We’re leaving the Mistlands and other biomes open for future mermaids. [Which encounters would you like to see?](https://github.com/odin-sons/mermaids/discussions/44)
+
+### Fixed
+
+- 🐛 **Ocean encounters** Sirens no longer spawn in open ocean. If `Ocean` alone yields no encounters, add `Swamp` to `Encounter - Biomes`.
+- 🐛 **Tail strike range** Hits now use the full configured radius. Keep 1.85 m to match the animation.
 
 ### Removed
 
