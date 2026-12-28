@@ -2,7 +2,7 @@
 
 This changelog is inspired by [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Mermaids follows [Semantic Versioning 2.0.0](https://semver.org/).
 
-## [1.1.0] - In development
+## [1.1.0](https://github.com/odin-sons/mermaids/compare/v1.0.0...v1.1.0) - 2026-12-28
 
 **Update the server and all clients together.** For manual installs, copy the contents of the [ValheimModding-YamlDotNet](https://thunderstore.io/c/valheim/p/ValheimModding/YamlDotNet/) `plugins` folder into `BepInEx/plugins/` on each machine. Mod managers install this dependency automatically.
 
