@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using HarmonyLib;
 
 // Exercise the real Valheim RPC serializer without opening sockets or joining a world.
@@ -10,7 +11,7 @@ internal sealed class VersionProbe : ISocket
     private bool closed;
 
     internal static void Join(string provider, byte[] snapshot, Action<ZRpc, ZPackage> ccsReceiver,
-        Action beforePeerInfo, Action<ZRpc> afterPeerInfo, bool expectRejection = false)
+        Action beforePeerInfo, Action<ZRpc> afterPeerInfo, bool expectRejection = false, byte[] update = null, Action updated = null)
     {
         var client = new VersionProbe();
         var server = new VersionProbe { other = client };
@@ -35,7 +36,66 @@ internal sealed class VersionProbe : ISocket
         if (expectRejection)
             ZNet.SetExternalError(ZNet.ConnectionStatus.None);
         afterPeerInfo(a);
+        if (update != null)
+        {
+            b.Invoke(mod.GUID + method, new ZPackage(update));
+            a.Update(.01f);
+            updated();
+        }
         AccessTools.Method("Siren.ConnectionPatches:EndSession").Invoke(null, null);
+    }
+
+    internal static byte[] VerifyEdits(object sync, BepInEx.Configuration.ConfigEntry<bool> song, byte[] edit)
+    {
+        const string method = "Odin_Sons.Mermaids ConfigSync";
+        var apply = AccessTools.Method(sync.GetType(), "ApplyEdit");
+        var peers = (List<ZNetPeer>)AccessTools.Field(typeof(ZRoutedRpc), "m_peers").GetValue(ZRoutedRpc.instance);
+        var editor = new VersionProbe();
+        var observer = new VersionProbe();
+        editor.other = new VersionProbe { other = editor };
+        observer.other = new VersionProbe { other = observer };
+        using var a = new ZRpc(editor);
+        using var b = new ZRpc(observer);
+        using var first = new ZNetPeer(editor.other, false) { m_uid = 101 };
+        using var second = new ZNetPeer(observer.other, false) { m_uid = 102 };
+        byte[] feedback = null, received = null;
+        a.Register<ZPackage>(method, (_, p) => feedback = p.GetArray());
+        b.Register<ZPackage>(method, (_, p) => received = p.GetArray());
+        peers.Add(first);
+        peers.Add(second);
+        try
+        {
+            void Send(bool admin)
+            {
+                first.m_rpc.Register<ZPackage>(method, (source, data) =>
+                {
+                    if (admin)
+                        apply.Invoke(sync, new object[] { source, data, true });
+                    else
+                        AccessTools.Method(sync.GetType(), "ReceiveEdit").Invoke(sync, new object[] { first, source, data });
+                });
+                a.Invoke(method, new ZPackage(edit));
+                first.m_rpc.Update(.01f);
+                a.Update(.01f);
+                b.Update(.01f);
+            }
+            Send(false);
+            if (song.Value || feedback == null || received != null || feedback.SequenceEqual(edit))
+                throw new Exception("Rejected edit did not stay private");
+            feedback = null;
+            Send(true);
+            if (!song.Value || feedback == null || received == null ||
+                !feedback.SequenceEqual(edit) || !received.SequenceEqual(edit))
+                throw new Exception("Accepted edit did not reach both peers");
+            UnityEngine.Debug.Log("Server authority passed with two in-memory peers");
+            return received;
+        }
+        finally
+        {
+            peers.Remove(first);
+            peers.Remove(second);
+            song.Value = false;
+        }
     }
 
     internal static void Verify()

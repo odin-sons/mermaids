@@ -14,8 +14,8 @@ namespace Siren
 
         internal SyncProvider Provider { get; }
 
-        internal ServerSync.ConfigSync.ClientSession StartServerSyncClient() =>
-            new(server, Plugin.Id, Plugin.ModVersion, gameplay, locking, Settings.SetReadOnly);
+        internal ServerSync.ConfigSync.ClientSession StartServerSyncClient(ZRpc connection) =>
+            new(connection, server, Plugin.Id, Plugin.ModVersion, gameplay, locking, Settings.SetReadOnly);
 
         // CCS is optional for clients joining SS. When the server announces CCS,
         // each AlwaysServerControlled entry must have a saved local fallback.
